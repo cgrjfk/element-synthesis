@@ -1451,6 +1451,29 @@
     #kitty-live .k-close{width:24px;height:24px}
     #kitty-reopen{left:10px;width:46px;height:46px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   }
+
+  /* ---------- DLC 商店 ---------- */
+  .dlc-progress-note{margin-left:6px;font-size:11px;font-weight:700;color:var(--accent);
+    border:1px solid var(--line-strong);border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .dlc-card{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
+  .dlc-head{display:flex;gap:14px;align-items:flex-start}
+  .dlc-icon{width:56px;height:56px;flex:none;display:grid;place-items:center;font-size:34px;border-radius:14px;
+    background:color-mix(in srgb,var(--cat,#888) 16%,transparent)}
+  .dlc-main{flex:1;min-width:0}
+  .dlc-name{font-size:18px;font-weight:900;line-height:1.3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dlc-badge{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent);
+    border:1px solid var(--line-strong);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .dlc-price{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .dlc-desc{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+  .dlc-meta{margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.8}
+  .dlc-meta-item{display:inline-block;white-space:nowrap}
+  .dlc-card .chapter-targets{margin-top:12px}
+  .dlc-silhouette{filter:brightness(0);opacity:.38}
+  body.dark .dlc-silhouette{filter:brightness(0) invert(1);opacity:.32}
+  .dlc-prog{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .dlc-card .ach-prog-track{margin-top:6px}
+  .dlc-toggle{margin-top:14px;justify-content:center;text-align:center}
+  .dlc-note{margin:10px 2px 0;color:var(--faint);font-size:12px;line-height:1.6}
 </style>
 
 </head>
@@ -1510,7 +1533,7 @@
 
   <div class="hud">
     <section class="hud-mod progress-mod" aria-label="图鉴进度" data-i18n-aria="progress">
-      <div class="hud-label"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="progress">图鉴进度</span></div>
+      <div class="hud-label"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="progress">图鉴进度</span><span class="dlc-progress-note" id="dlc-progress-note" hidden></span></div>
       <div class="progress-nums">
         <span class="big" id="progress-count">4</span><span class="of" id="progress-total">/ 371</span>
         <span class="pct" id="progress-pct">4%</span><span class="rp-pill" id="rp-pill">🔬 20</span>
@@ -1566,7 +1589,7 @@
 </main>
 
 <footer class="wrap">
-  <span class="ver" data-i18n="footerVer">元素合成 v8.0.1</span>
+  <span class="ver" data-i18n="footerVer">元素合成 v8.1.0</span>
   <span data-i18n="footerInfo">371 种可发现物 · 483 条配方 · 进度保存在本机浏览器</span>
 </footer>
 
@@ -1841,9 +1864,10 @@
       <button class="menu-btn primary" id="ts-continue" type="button"><svg class="icon"><use href="#i-play"/></svg><span data-i18n="continueGame">继续游戏</span></button>
       <button class="menu-btn" id="ts-new" type="button"><svg class="icon"><use href="#i-spark"/></svg><span id="ts-new-label">新游戏</span></button>
       <button class="menu-btn" id="ts-settings" type="button"><svg class="icon"><use href="#i-gear"/></svg><span data-i18n="settings">设置</span></button>
+      <button class="menu-btn" id="ts-dlc" type="button"><svg class="icon"><use href="#i-layers"/></svg><span class="menu-txt"><span data-i18n="dlcShop">DLC 商店</span><span class="menu-desc" data-i18n="dlcMenuDesc">扩展内容包：启用后合并进元素库</span></span></button>
     </nav>
     <div class="title-foot">
-      <span>v8.0.1</span>
+      <span>v8.1.0</span>
       <button class="btn" type="button" data-theme-toggle="label" aria-label="夜间模式"></button>
       <select class="lang-select" data-lang-select aria-label="Language" data-i18n-aria="language"><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
     </div>
@@ -1885,6 +1909,7 @@
       <button class="menu-btn" id="pause-race" type="button"><svg class="icon"><use href="#i-flag"/></svg><span class="menu-txt"><span data-i18n="race">目标竞速</span><span class="menu-desc" data-i18n="raceDesc">随机目标，步数与用时越少越好</span></span></button>
       <button class="menu-btn" id="pause-puzzle" type="button"><svg class="icon"><use href="#i-target"/></svg><span class="menu-txt"><span data-i18n="puzzle">谜题关卡</span><span class="menu-desc" data-i18n="puzzleDesc">固定库存与步数预算，逐关挑战</span></span></button>
       <button class="menu-btn" id="pause-collection" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span class="menu-txt"><span data-i18n="collection">收藏册</span><span class="menu-desc" data-i18n="collectionDesc">章节三星与炼金术师段位</span></span></button>
+      <button class="menu-btn" id="pause-dlc" type="button"><svg class="icon"><use href="#i-layers"/></svg><span class="menu-txt"><span data-i18n="dlcShop">DLC 商店</span><span class="menu-desc" data-i18n="dlcMenuDesc">扩展内容包：启用后合并进元素库</span></span></button>
       <button class="menu-btn" id="pause-stats" type="button"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="statsPage">统计</span></button>
       <button class="menu-btn" id="pause-book" type="button"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="codex">图鉴</span></button>
       <button class="menu-btn" id="pause-ach" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span data-i18n="ach">成就</span></button>
@@ -2038,6 +2063,17 @@
       <button class="menu-btn" id="pz-res-retry" type="button"><svg class="icon"><use href="#i-reset"/></svg><span data-i18n="puzzleRetry">重试本关</span></button>
       <button class="menu-btn" id="pz-res-list" type="button"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="puzzleList">关卡列表</span></button>
       <button class="menu-btn" id="pz-res-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay menu-overlay" id="dlc-overlay" role="dialog" aria-modal="true" aria-label="DLC Shop" data-i18n-aria="dlcShop">
+  <div class="menu-card">
+    <h3><svg class="icon" style="width:22px;height:22px"><use href="#i-layers"/></svg><span data-i18n="dlcShop">DLC 商店</span></h3>
+    <p class="menu-sub" data-i18n="dlcShopDesc">内容包启用后，其元素、配方、章节与成就合并进游戏；停用不丢进度，重新启用即恢复。进度百分比只计算已启用的内容。</p>
+    <div id="dlc-list"></div>
+    <div class="menu-list" style="margin-top:18px">
+      <button class="menu-btn primary" id="dlc-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
     </div>
   </div>
 </div>
@@ -2478,7 +2514,7 @@ fishmarket:{n:"鱼市",e:"🐟",c:"fun",d:"由鱼与市场合成。主子表示�
 });
 RECIPES.push(["plasma","o","nitrogen"],["plant","fire","ash"],["fire","coal","smoke"],["earth","fire","lava"],["lava","water","stone"],["stone","en","dust"],["stone","water","sand"],["dust","water","clay"],["sand","fire","glass"],["clay","fire","ceramic"],["clay","en","brick"],["stone","fire","cement"],["cement","sand","concrete"],["earth","en","mountain"],["rain","mountain","ice"],["cloud","mountain","snow"],["plant","water","dew"],["dew","ice","frost"],["steam","ocean","fog"],["steam","en","wind"],["wind","rain","storm"],["lightning","rain","thunder"],["rain","ice","hail"],["ocean","sun","salt"],["co2","rain","acid"],["ash","water","alkali"],["nitrogen","h","ammonia"],["ocean","en","sodium"],["ash","electricity","potassium"],["sand","en","silicon"],["stone","electricity","aluminium"],["iron","lightning","copper"],["supernova","en","gold"],["moon","iron","silver"],["iron","rust","lead"],["steel","water","tin"],["iron","acid","zinc"],["magnet","iron","nickel"],["steel","o","chromium"],["steel","plasma","titanium"],["silver","water","mercury"],["iron","boom","uranium"],["volcano","fire","sulfur"],["salt","electricity","chlorine"],["ash","en","phosphorus"],["fossil","earth","calcium"],["ocean","lightning","magnesium"],["glass","en","crystal"],["crystal","fire","ruby"],["crystal","plant","emerald"],["coral","water","pearl"],["tree","time","amber"],["oil","alkali","soap"],["fire","paper","candle"],["flower","water","paint"],["plastic","plant","rubber"],["soup","water","bacteria"],["bacteria","light","algae"],["forest","rain","mushroom"],["plant","rain","flower"],["flower","earth","seed"],["seed","earth","tree"],["tree","wind","leaf"],["tree","tool","wood"],["tree","sun","fruit"],["plant","agriculture","vegetable"],["plant","sun","grassland"],["life","plant","insect"],["insect","flower","bee"],["insect","rainbow","butterfly"],["insect","earth","ant"],["insect","forest","spider"],["life","earth","worm"],["worm","stone","snail"],["dino","evolution","bird"],["bird","mountain","eagle"],["bird","moon","owl"],["bird","ice","penguin"],["bird","water","duck"],["evolution","forest","wolf"],["wolf","human","dog"],["wind","grassland","horse"],["human","grassland","cow"],["human","forest","pig"],["grassland","cloud","sheep"],["bird","farm","chicken"],["fish","rain","frog"],["sand","sun","desert"],["evolution","desert","snake"],["fish","stone","turtle"],["fish","ocean","shark"],["ocean","evolution","whale"],["coral","fish","octopus"],["evolution","tree","monkey"],["evolution","mountain","elephant"],["cat","evolution","lion"],["cat","forest","tiger"],["wolf","mountain","bear"],["evolution","flower","deer"],["evolution","cheese","mouse"],["mouse","grassland","rabbit"],["water","mountain","river"],["river","earth","lake"],["mountain","fire","volcano"],["ocean","volcano","island"],["ice","mountain","glacier"],["mountain","stone","cave"],["ocean","sand","beach"],["forest","water","swamp"],["grassland","rain","bamboo"],["plant","desert","cactus"],["flower","fire","rose"],["flower","sun","sunflower"],["tree","mountain","pine"],["tree","forest","oak"],["soup","light","protein"],["protein","life","dna"],["agriculture","grassland","wheat"],["agriculture","water","rice"],["agriculture","sun","corn"],["vegetable","earth","potato"],["vegetable","sun","tomato"],["tree","flower","apple"],["fruit","monkey","banana"],["plant","fruit","grape"],["fruit","acid","lemon"],["bee","sun","honey"],["cow","human","milk"],["bird","life","egg"],["milk","bacteria","cheese"],["wheat","fire","bread"],["leaf","water","tea"],["seed","fire","coffee"],["grape","time","wine"],["fruit","en","sugar"],["sugar","en","alcohol"],["gravity","en","time"],["planet","en","gravity"],["tool","stone","wheel"],["wood","ocean","boat"],["boat","steel","ship"],["steamengine","iron","train"],["machine","oil","car"],["wheel","human","bicycle"],["steel","wind","airplane"],["airplane","wind","helicopter"],["ship","ocean","submarine"],["steel","river","bridge"],["stone","wood","house"],["house","stone","castle"],["civilization","house","city"],["agriculture","house","village"],["wood","water","paper"],["human","human","language"],["paper","language","book"],["paper","human","letter"],["human","en","music"],["rainbow","human","art"],["glass","machine","camera"],["camera","art","movie"],["city","book","school"],["house","life","hospital"],["book","house","libraryb"],["city","art","museum"],["civilization","gold","money"],["gold","tool","coin"],["city","money","market"],["silicon","electricity","chip"],["chip","electricity","computer"],["computer","language","software"],["glass","electricity","screen"],["screen","electricity","television"],["emwave","machine","phone"],["emwave","steel","radio"],["tool","time","clock"],["fire","glass","lamp"],["glass","silver","mirror"],["iron","tool","key"],["house","wood","door"],["house","glass","window"],["plant","tool","cloth"],["cloth","human","clothes"],["wood","human","chair"],["wood","wood","table"],["wood","cloth","bed"],["cloth","stone","shoes"],["clothes","sun","hat"],["glass","human","glasses"],["cloth","rain","umbrella"],["steel","fire","sword"],["steel","wood","shield"],["gold","human","crown"],["paper","earth","map"],["magnet","tool","compass"],["glass","life","microscope"],["machine","fire","engine"],["agriculture","earth","farm"],["flower","house","garden"],["forest","city","park"],["stone","city","road"],["airplane","city","airport"],["train","city","station"],["house","light","lighthouse"],["wind","house","windmill"],["silicon","light","solarpanel"],["wind","electricity","windturbine"],["river","concrete","dam"],["machine","house","elevator"],["machine","ice","fridge"],["machine","water","washingmachine"],["fire","house","oven"],["computer","paper","printer"],["computer","tool","keyboard"],["software","human","game"],["human","plastic","toy"],["paper","wind","kite"],["he","cloth","balloon"],["boom","art","fireworks"],["star","light","sun"],["planet","rust","mars"],["planet","greenhouse","venus"],["planet","storm","jupiter"],["planet","ice","saturn"],["planet","ocean","neptune"],["moon","ice","pluto"],["planet","fire","mercuryplanet"],["planet","astronomy","exoplanet"],["star","cloud","nebula"],["ice","en","comet"],["stone","planet","asteroid"],["asteroid","earth","meteor"],["moon","sun","eclipse"],["planet","gravity","orbit"],["gravity","light","spacetime"],["blackhole","gravity","wormhole"],["blackhole","spacetime","singularity"],["universe","wormhole","multiverse"],["proton","electron","atom"],["h","plasma","proton"],["electricity","plasma","electron"],["atom","en","neutron"],["light","en","photon"],["supernova","light","neutrino"],["atom","light","quantum"],["atom","boom","antimatter"],["boom","universe","entropy"],["supernova","gravity","neutronstar"],["neutronstar","magnet","pulsar"],["star","ice","whitedwarf"],["star","fire","redgiant"],["star","astronomy","constellation"],["galaxy","earth","milkyway"],["supernova","emwave","cosmicray"],["sun","plasma","solarwind"],["satellite","human","spacestation"],["robot","mars","rover"],["human","rocket","spacesuit"],["cat","plant","catnip"],["cat","sand","litterbox"],["cat","wood","scratcher"],["cat","toy","cattoy"],["cat","tree","cattree"],["cat","music","purr"],["cat","cloth","kneading"],["cat","bread","loaf"],["cat","paper","boxcat"],["cat","keyboard","keyboardcat"],["cat","bed","naptime"],["cat","coffee","catcafe"],["human","catnip","servant"],["cat","clock","alarmcat"],["cat","moon","midnightconcert"],["cat","cat","hairball"],["cat","window","windowcat"],["goldfish","glass","goldfishbowl"],["fish","market","fishmarket"],["plasma","en","nitrogen"],["plant","en","ash"],["fire","en","smoke"],["lava","en","stone"],["dust","en","clay"],["cement","en","concrete"],["rain","en","ice"],["mountain","en","snow"],["dew","en","frost"],["steam","fire","fog"],["wind","en","storm"],["lightning","en","thunder"],["rain","fire","hail"],["sun","en","salt"],["co2","en","acid"],["ash","fire","alkali"],["nitrogen","en","ammonia"],["electricity","en","potassium"],["electricity","water","aluminium"],["lightning","water","copper"],["supernova","fire","gold"],["moon","en","silver"],["rust","en","lead"],["acid","en","zinc"],["magnet","fire","nickel"],["o","water","chromium"],["plasma","water","titanium"],["silver","en","mercury"],["boom","en","uranium"],["volcano","en","sulfur"],["salt","en","chlorine"],["fossil","fire","calcium"],["crystal","en","ruby"],["coral","en","pearl"],["tree","en","amber"],["alkali","en","soap"],["paper","en","candle"],["flower","en","paint"],["plastic","en","rubber"],["soup","fire","bacteria"],["bacteria","en","algae"],["forest","en","mushroom"],["rain","water","flower"],["earth","water","seed"],["seed","en","tree"],["tree","fire","leaf"],["tool","en","wood"],["sun","water","fruit"],["agriculture","en","vegetable"],["life","fire","insect"],["insect","en","bee"],["rainbow","en","butterfly"],["insect","fire","ant"],["worm","en","snail"],["dino","en","bird"],["bird","en","eagle"],["bird","fire","owl"],["ice","water","penguin"],["evolution","en","wolf"],["wolf","en","dog"],["grassland","en","horse"],["grassland","water","cow"],["grassland","fire","sheep"],["farm","en","chicken"],["fish","en","frog"],["desert","en","snake"],["fish","fire","turtle"],["ocean","water","shark"],["evolution","water","whale"],["coral","fire","octopus"],["evolution","fire","monkey"],["cat","fire","lion"],["wolf","fire","bear"],["cheese","en","mouse"],["mouse","en","rabbit"],["river","en","lake"],["volcano","water","island"],["ice","fire","glacier"],["sand","water","beach"],["forest","fire","swamp"],["desert","water","cactus"],["light","water","protein"],["protein","en","dna"],["agriculture","fire","wheat"],["vegetable","en","potato"],["vegetable","fire","tomato"],["monkey","en","banana"],["fruit","water","grape"],["fruit","fire","lemon"],["bee","en","honey"],["wood","fire","ash"],["book","human","language"],["cat","fishmarket","boss"],["earth","forest","carbonneutral"]);
 /*DATA_END*/
-const TOTAL = Object.keys(ITEMS).length;
+let TOTAL = Object.keys(ITEMS).length; /* DLC 框架：启用/停用内容包时重算（见 dlcSyncContent） */
 const INITIAL = ["h","o","c","en"];
 const recipeMap = new Map();
 for (const [a,b,r] of RECIPES) recipeMap.set([a,b].sort().join("+"), r);
@@ -7789,6 +7825,938 @@ if (typeof settings.kittyLive !== "boolean") settings.kittyLive = true;
 kittySyncUI();
 kittyToIdle();
 
+
+
+/* ================= DLC 内容包框架（v8.1.0） =================
+目标：之后加任何 DLC 只填数据，不改主程序。
+
+
+1. 在下方 DLC_REGISTRY 数组里加一个内容包对象（照抄示例包改字段）：
+- id：包 id，全局唯一，如 "myth-full"。
+- version：数据版本（整数，改内容时 +1，存档兼容判断用）。
+- icon：商店页图标（emoji）。
+- tag：可选角标，如 {zh:"示例包", en:"Sample",...}（8 语言，可缺省）。
+- price：价格标记。免费：{ type:"free"}；
+付费：{ type:"paid", amount:2.99, currency:"USD"}（商店页显示金额）。
+- steam：{ appId: 123456} —— Steamworks 后台建 DLC 应用后填 appId；
+网页版填 null。所有权检测见 dlcIsOwned()。
+- name / desc：包名与描述，8 语言对象 {zh,tw,en,ja,ko,es,fr,de}。
+- category：新类别（可选）。{ id:"myth", color:"#b388ff",
+colorLight:"#8357c9", colorDark:"#c4a6ff", name:{8 语言}}
+不写 category 的元素用 pack.category.id；元素也可单独写 cat
+指向本体已有类别（base/chem/cosmos/life/civ/fun）。
+- items：元素数组。每项 { id, emoji, cat?, name:{8}, desc:{8}, fact:{8}}
+id 必须全局唯一，建议前缀 dlc_<包>_<名>，如 dlc_myth_dragon。
+fact 是冷知识（详情页/发现卡展示），可缺省。
+- recipes：配方数组 [[原料A, 原料B, 结果],...]。
+结果必须是本包元素；原料可以是本体元素、本包元素，或排在
+注册表更靠前的其它 DLC 元素（依赖包未启用时该配方自动跳过）。
+原料对不能与本体/其它包已有配方冲突，冲突的配方会被跳过并
+在控制台 warn。
+- chapters：章节数组 [{ id, name:{8}, targets:[元素id...],
+tips:{ 元素id:{8 语言提示}}, music:{...}}]
+targets 进入主线目标链（排在本体章节之后）；music 可选，
+格式同 MUSIC_MOODS，缺省用 cosmos 氛围。
+- achievements：成就数组 [{ id, icon, name:{8}, desc:{8}, trigger}]
+trigger 三种：{type:"craft", item:"元素id"} 合出指定元素；
+{type:"collect", n:3} 集齐本包 n 种；{type:"collectAll"} 集齐本包。
+- preview：商店页代表元素 id 数组（未启用时显示剪影），缺省取前 4 个。
+2. 完成。不需要改任何其它代码：启动时按存档的启用列表合并内容，
+商店页自动列出，图鉴/元素库/成就/收藏册/提示/每日目标全部自动接入。
+
+存档新增 d.dlc = { v:1, enabled:[包id...], stash:{...}}。
+元素/成就一律按 id 存；停用 DLC 时其已发现元素、成就、发现日期、
+台面位置、尝试记录移入 stash，重新启用时原样恢复。老存档没有
+d.dlc 字段 = 全部 DLC 未启用，其余进度照常读入，完全兼容。
+进度百分比（TOTAL）只计算本体 + 已启用 DLC 的元素。
+
+dlcIsOwned(pack) 是唯一的所有权判断：Steam 版把
+Steamworks 的 BIsDlcInstalled(appId) 桥接到 window.SteamBridge.
+isDlcOwned(appId) 即可；网页版无桥接时全部免费启用。 */
+const DLC_UI = {
+zh:{dlcShop:"DLC 商店",dlcMenuDesc:"扩展内容包：启用后合并进元素库",
+dlcShopDesc:"内容包启用后，其元素、配方、章节与成就合并进游戏；停用不丢进度，重新启用即恢复。进度百分比只计算已启用的内容。",
+dlcEnable:"启用 DLC",dlcDisable:"停用 DLC",
+dlcEnabledToast:"已启用「{name}」：新元素已合并进元素库",
+dlcDisabledToast:"已停用「{name}」：进度已保留，重新启用即恢复",
+dlcFree:"免费",dlcLockedSteam:"Steam 版购买后解锁",
+dlcElements:"{n} 元素",dlcRecipes:"{n} 配方",dlcChapters:"{n} 章节",dlcAchs:"{n} 成就",
+dlcProgressNote:"含 DLC",dlcFound:"已发现 {n}/{total}",
+dlcStashNote:"停用中 · 已保留 {n}/{total} 的进度",
+dlcChallengeBlock:"挑战模式中不能切换 DLC，先退出挑战吧",
+dlcWebFreeNote:"网页版免费启用；Steam 版将按 DLC 所有权解锁。"},
+tw:{dlcShop:"DLC 商店",dlcMenuDesc:"擴展內容包：啟用後合併進元素庫",
+dlcShopDesc:"內容包啟用後，其元素、配方、章節與成就合併進遊戲；停用不丟進度，重新啟用即恢復。進度百分比只計算已啟用的內容。",
+dlcEnable:"啟用 DLC",dlcDisable:"停用 DLC",
+dlcEnabledToast:"已啟用「{name}」：新元素已合併進元素庫",
+dlcDisabledToast:"已停用「{name}」：進度已保留，重新啟用即恢復",
+dlcFree:"免費",dlcLockedSteam:"Steam 版購買後解鎖",
+dlcElements:"{n} 元素",dlcRecipes:"{n} 配方",dlcChapters:"{n} 章節",dlcAchs:"{n} 成就",
+dlcProgressNote:"含 DLC",dlcFound:"已發現 {n}/{total}",
+dlcStashNote:"停用中 · 已保留 {n}/{total} 的進度",
+dlcChallengeBlock:"挑戰模式中不能切換 DLC，先退出挑戰吧",
+dlcWebFreeNote:"網頁版免費啟用；Steam 版將按 DLC 所有權解鎖。"},
+en:{dlcShop:"DLC Shop",dlcMenuDesc:"Expansion packs that merge into your library",
+dlcShopDesc:"Enable a pack to merge its elements, recipes, chapters and achievements into the game. Disabling keeps your progress; re-enable to restore it. Progress % counts enabled content only.",
+dlcEnable:"Enable DLC",dlcDisable:"Disable DLC",
+dlcEnabledToast:"Enabled “{name}” — new elements merged into your library",
+dlcDisabledToast:"Disabled “{name}” — progress kept; re-enable to restore it",
+dlcFree:"Free",dlcLockedSteam:"Unlocks with the Steam DLC",
+dlcElements:"{n} elements",dlcRecipes:"{n} recipes",dlcChapters:"{n} chapters",dlcAchs:"{n} achievements",
+dlcProgressNote:"incl. DLC",dlcFound:"Discovered {n}/{total}",
+dlcStashNote:"Disabled · progress kept for {n}/{total}",
+dlcChallengeBlock:"Can't switch DLC during a challenge — quit the challenge first",
+dlcWebFreeNote:"Free to enable on the web; on Steam it unlocks with DLC ownership."},
+ja:{dlcShop:"DLCショップ",dlcMenuDesc:"ライブラリに統合される拡張パック",
+dlcShopDesc:"有効化すると元素・レシピ・章・実績がゲームに統合されます。無効化しても進捗は消えず、再有効化で復元します。進捗率は有効なコンテンツのみで計算されます。",
+dlcEnable:"DLCを有効化",dlcDisable:"DLCを無効化",
+dlcEnabledToast:"「{name}」を有効化しました：新元素がライブラリに追加されました",
+dlcDisabledToast:"「{name}」を無効化しました：進捗は保持され、再有効化で復元します",
+dlcFree:"無料",dlcLockedSteam:"Steam版DLC購入で解放",
+dlcElements:"元素 {n}",dlcRecipes:"レシピ {n}",dlcChapters:"章 {n}",dlcAchs:"実績 {n}",
+dlcProgressNote:"DLC含む",dlcFound:"発見 {n}/{total}",
+dlcStashNote:"無効中 · {n}/{total} の進捗を保持",
+dlcChallengeBlock:"チャレンジ中はDLCを切り替えられません。先にチャレンジを終了してください",
+dlcWebFreeNote:"ウェブ版では無料で有効化できます。Steam版ではDLC所有で解放されます。"},
+ko:{dlcShop:"DLC 상점",dlcMenuDesc:"라이브러리에 합쳐지는 확장팩",
+dlcShopDesc:"활성화하면 원소·레시피·챕터·업적이 게임에 합쳐집니다. 비활성화해도 진행은 사라지지 않으며 다시 활성화하면 복원됩니다. 진행률은 활성화된 콘텐츠만 계산합니다.",
+dlcEnable:"DLC 활성화",dlcDisable:"DLC 비활성화",
+dlcEnabledToast:"「{name}」 활성화됨: 새 원소가 라이브러리에 추가됐습니다",
+dlcDisabledToast:"「{name}」 비활성화됨: 진행이 보관되며 다시 활성화하면 복원됩니다",
+dlcFree:"무료",dlcLockedSteam:"Steam DLC 구매 시 해제",
+dlcElements:"원소 {n}",dlcRecipes:"레시피 {n}",dlcChapters:"챕터 {n}",dlcAchs:"업적 {n}",
+dlcProgressNote:"DLC 포함",dlcFound:"발견 {n}/{total}",
+dlcStashNote:"비활성 중 · {n}/{total} 진행 보관됨",
+dlcChallengeBlock:"챌린지 중에는 DLC를 전환할 수 없습니다. 먼저 챌린지를 종료하세요",
+dlcWebFreeNote:"웹 버전에서는 무료로 활성화할 수 있습니다. Steam 버전에서는 DLC 소유 시 해제됩니다."},
+es:{dlcShop:"Tienda DLC",dlcMenuDesc:"Expansiones que se fusionan con tu biblioteca",
+dlcShopDesc:"Al activar un paquete, sus elementos, recetas, capítulos y logros se fusionan con el juego. Desactivarlo no borra el progreso: se restaura al reactivarlo. El porcentaje solo cuenta el contenido activado.",
+dlcEnable:"Activar DLC",dlcDisable:"Desactivar DLC",
+dlcEnabledToast:"«{name}» activado: nuevos elementos en tu biblioteca",
+dlcDisabledToast:"«{name}» desactivado: progreso guardado; reactívalo para restaurarlo",
+dlcFree:"Gratis",dlcLockedSteam:"Se desbloquea con el DLC de Steam",
+dlcElements:"{n} elementos",dlcRecipes:"{n} recetas",dlcChapters:"{n} capítulos",dlcAchs:"{n} logros",
+dlcProgressNote:"con DLC",dlcFound:"Descubiertos {n}/{total}",
+dlcStashNote:"Desactivado · progreso guardado {n}/{total}",
+dlcChallengeBlock:"No puedes cambiar DLC durante un desafío: sal primero del desafío",
+dlcWebFreeNote:"Gratis en la web; en Steam se desbloquea al poseer el DLC."},
+fr:{dlcShop:"Boutique DLC",dlcMenuDesc:"Extensions fusionnées dans votre bibliothèque",
+dlcShopDesc:"Activez un pack pour fusionner ses éléments, recettes, chapitres et succès dans le jeu. Le désactiver conserve votre progression; réactivez-le pour la restaurer. Le pourcentage ne compte que le contenu activé.",
+dlcEnable:"Activer le DLC",dlcDisable:"Désactiver le DLC",
+dlcEnabledToast:"« {name} » activé: nouveaux éléments dans votre bibliothèque",
+dlcDisabledToast:"« {name} » désactivé: progression conservée, réactivez pour la restaurer",
+dlcFree:"Gratuit",dlcLockedSteam:"Débloqué avec le DLC Steam",
+dlcElements:"{n} éléments",dlcRecipes:"{n} recettes",dlcChapters:"{n} chapitres",dlcAchs:"{n} succès",
+dlcProgressNote:"DLC inclus",dlcFound:"Découverts {n}/{total}",
+dlcStashNote:"Désactivé · progression conservée {n}/{total}",
+dlcChallengeBlock:"Impossible de changer de DLC pendant un défi: quittez d'abord le défi",
+dlcWebFreeNote:"Gratuit sur le web; sur Steam, débloqué avec la possession du DLC."},
+de:{dlcShop:"DLC-Shop",dlcMenuDesc:"Erweiterungen, die in deine Bibliothek verschmelzen",
+dlcShopDesc:"Aktiviere ein Paket, um seine Elemente, Rezepte, Kapitel und Erfolge ins Spiel zu verschmelzen. Deaktivieren löscht keinen Fortschritt; Reaktivieren stellt ihn wieder her. Die Prozentzahl zählt nur aktivierte Inhalte.",
+dlcEnable:"DLC aktivieren",dlcDisable:"DLC deaktivieren",
+dlcEnabledToast:"„{name}“ aktiviert: neue Elemente in deiner Bibliothek",
+dlcDisabledToast:"„{name}“ deaktiviert: Fortschritt bleibt erhalten und wird beim Reaktivieren wiederhergestellt",
+dlcFree:"Kostenlos",dlcLockedSteam:"Wird mit dem Steam-DLC freigeschaltet",
+dlcElements:"{n} Elemente",dlcRecipes:"{n} Rezepte",dlcChapters:"{n} Kapitel",dlcAchs:"{n} Erfolge",
+dlcProgressNote:"inkl. DLC",dlcFound:"Entdeckt {n}/{total}",
+dlcStashNote:"Deaktiviert · Fortschritt {n}/{total} bleibt erhalten",
+dlcChallengeBlock:"DLC-Wechsel während einer Herausforderung nicht möglich – beende sie zuerst",
+dlcWebFreeNote:"Im Web kostenlos aktivierbar; auf Steam wird es über DLC-Besitz freigeschaltet."}
+};
+for (const _l of LANGS) if (UI[_l] && DLC_UI[_l]) Object.assign(UI[_l], DLC_UI[_l]);
+for (const _l of LANGS){
+if (!UI[_l]) continue;
+UI[_l].footerVer = (UI[_l].h1a || "Element Lab") + " v8.1.0";
+}
+
+/* ---------- DLC 注册表：加 DLC 只往这里填数据 ---------- */
+const DLC_REGISTRY = [
+{
+id:"myth-prologue", version:1, icon:"🐉",
+tag:{zh:"示例包",tw:"示例包",en:"Sample pack",ja:"サンプルパック",ko:"샘플 팩",
+es:"Paquete de ejemplo",fr:"Pack d'exemple",de:"Beispielpaket"},
+price:{ type:"free"},
+steam:{ appId:null},
+name:{zh:"神话序章",tw:"神話序章",en:"Myth Prologue",ja:"神話プロローグ",
+ko:"신화 프롤로그",es:"Prólogo mítico",fr:"Prologue mythique",de:"Mythos-Prolog"},
+desc:{zh:"框架验证用的最小内容包：龙、凤凰、独角兽……七个神话元素、一条新章节、两个成就。启用它，跑通 DLC 的全通路。",
+tw:"框架驗證用的最小內容包：龍、鳳凰、獨角獸……七個神話元素、一條新章節、兩個成就。啟用它，跑通 DLC 的全通路。",
+en:"A minimal sample pack that proves the DLC pipeline: dragon, phoenix, unicorn — seven mythic elements, one new chapter, two achievements. Enable it to run the whole path.",
+ja:"DLCの仕組みを検証する最小サンプルパック：龍、鳳凰、ユニコーンなど神話元素7種、新章1つ、実績2つ。有効化して全通路を試そう。",
+ko:"DLC 파이프라인을 검증하는 최소 샘플 팩: 용, 봉황, 유니콘 등 신화 원소 7종, 새 챕터 1개, 업적 2개. 활성화해서 전체 경로를 확인하세요.",
+es:"Paquete mínimo de ejemplo para probar el sistema DLC: dragón, fénix, unicornio… siete elementos míticos, un capítulo nuevo y dos logros. Actívalo y recorre todo el camino.",
+fr:"Pack d'exemple minimal pour valider le système DLC: dragon, phénix, licorne… sept éléments mythiques, un nouveau chapitre, deux succès. Activez-le pour tester tout le parcours.",
+de:"Minimales Beispielpaket zum Testen der DLC-Pipeline: Drache, Phönix, Einhorn … sieben mythische Elemente, ein neues Kapitel, zwei Erfolge. Aktiviere es und durchlaufe den ganzen Weg."},
+category:{ id:"myth", color:"#b388ff", colorLight:"#8357c9", colorDark:"#c4a6ff",
+name:{zh:"神话",tw:"神話",en:"Myth",ja:"神話",ko:"신화",es:"Mito",fr:"Mythe",de:"Mythos"}},
+preview:["dlc_myth_dragon","dlc_myth_phoenix","dlc_myth_unicorn","dlc_myth_mermaid"],
+items:[
+{ id:"dlc_myth_dragon", emoji:"🐉",
+name:{zh:"龙",tw:"龍",en:"Dragon",ja:"龍",ko:"용",es:"Dragón",fr:"Dragon",de:"Drache"},
+desc:{zh:"蛇披上火焰与传说，飞上了天。",tw:"蛇披上火焰與傳說，飛上了天。",
+en:"A snake draped in fire and legend takes to the sky.",
+ja:"蛇が炎と伝説をまとい、空へ舞い上がる。",ko:"뱀이 불과 전설을 두르고 하늘로 날아오른다.",
+es:"Una serpiente envuelta en fuego y leyenda surca el cielo.",
+fr:"Un serpent drapé de feu et de légende prend le ciel.",
+de:"Eine Schlange, gehüllt in Feuer und Legende, steigt in den Himmel."},
+fact:{zh:"中国龙行云布雨，西方龙守着金币——同一物种，两种职业规划。",
+tw:"中國龍行雲布雨，西方龍守著金幣——同一物種，兩種職業規劃。",
+en:"Chinese dragons bring rain; Western dragons guard gold — same species, different career plans.",
+ja:"中国の龍は雨を呼び、西洋の龍は金貨を守る。同じ種族で進路が違う。",
+ko:"중국 용은 비를 부르고 서양 용은 금화를 지킨다. 같은 종, 다른 진로.",
+es:"Los dragones chinos traen lluvia; los occidentales guardan oro: misma especie, distinto oficio.",
+fr:"Les dragons chinois apportent la pluie, les occidentaux gardent l'or: même espèce, autre métier.",
+de:"Chinesische Drachen bringen Regen, westliche bewachen Gold – gleiche Art, anderer Beruf."}},
+{ id:"dlc_myth_phoenix", emoji:"🐦‍🔥",
+name:{zh:"凤凰",tw:"鳳凰",en:"Phoenix",ja:"鳳凰",ko:"봉황",es:"Fénix",fr:"Phénix",de:"Phönix"},
+desc:{zh:"在火焰里结束，又从灰烬里开始。",tw:"在火焰裡結束，又從灰燼裡開始。",
+en:"Ends in flame, begins again from ash.",ja:"炎の中で終わり、灰の中から始まる。",
+ko:"불꽃 속에서 끝나고 재 속에서 다시 시작한다.",
+es:"Termina en llamas y renace de las cenizas.",
+fr:"Finit dans les flammes, renaît des cendres.",
+de:"Endet in Flammen, beginnt neu aus der Asche."},
+fact:{zh:"凤凰涅槃流传数千年，核心思想四个字：还能重开。",
+tw:"鳳凰涅槃流傳數千年，核心思想四個字：還能重開。",
+en:"The phoenix legend is millennia old; its core idea: you can always restart.",
+ja:"鳳凰の伝説は数千年もの。核心は「やり直せる」こと。",
+ko:"봉황 전설은 수천 년 됐고 핵심은 하나, 다시 시작할 수 있다는 것.",
+es:"La leyenda del fénix tiene milenios; su idea central: siempre se puede reiniciar.",
+fr:"La légende du phénix a des millénaires; son idée centrale: on peut toujours recommencer.",
+de:"Die Phönix-Legende ist Jahrtausende alt; ihre Kernidee: Neustart geht immer."}},
+{ id:"dlc_myth_unicorn", emoji:"🦄",
+name:{zh:"独角兽",tw:"獨角獸",en:"Unicorn",ja:"ユニコーン",ko:"유니콘",es:"Unicornio",fr:"Licorne",de:"Einhorn"},
+desc:{zh:"马跑过彩虹，额头长出了星光。",tw:"馬跑過彩虹，額頭長出了星光。",
+en:"A horse runs through a rainbow and grows starlight on its brow.",
+ja:"馬が虹を駆け抜け、額に星明かりが生えた。",ko:"말이 무지개를 달려 이마에 별빛이 돋았다.",
+es:"Un caballo cruza el arcoíris y le crece luz de estrellas en la frente.",
+fr:"Un cheval traverse l'arc-en-ciel et une lumière d'étoile pousse sur son front.",
+de:"Ein Pferd läuft durch den Regenbogen und trägt Sternenlicht auf der Stirn."},
+fact:{zh:"苏格兰的国兽是独角兽，官方认证，真的。",tw:"蘇格蘭的國獸是獨角獸，官方認證，真的。",
+en:"Scotland's national animal is the unicorn. Officially. Really.",
+ja:"スコットランドの国獣はユニコーン。公式です、本当に。",
+ko:"스코틀랜드의 국수는 유니콘이다. 공식 인증, 진짜로.",
+es:"El animal nacional de Escocia es el unicornio. Oficial, en serio.",
+fr:"L'animal national de l'Écosse est la licorne. Officiellement, vraiment.",
+de:"Schottlands Nationaltier ist das Einhorn. Offiziell, wirklich."}},
+{ id:"dlc_myth_mermaid", emoji:"🧜‍♀️",
+name:{zh:"美人鱼",tw:"美人魚",en:"Mermaid",ja:"人魚",ko:"인어",es:"Sirena",fr:"Sirène",de:"Meerjungfrau"},
+desc:{zh:"人类与鱼达成了某种海洋协议。",tw:"人類與魚達成了某種海洋協議。",
+en:"Human and fish reach some kind of ocean agreement.",
+ja:"人間と魚が海の協定を結んだ。",ko:"인간과 물고기가 바다의 협정에 도달했다.",
+es:"Humano y pez llegan a algún acuerdo oceánico.",
+fr:"L'humain et le poisson concluent un accord océanique.",
+de:"Mensch und Fisch schließen eine Art Ozean-Abkommen."},
+fact:{zh:"美人鱼传说遍布全球海岸，海员们集体达成共识。",
+tw:"美人魚傳說遍布全球海岸，海員們集體達成共識。",
+en:"Mermaid legends line coasts worldwide — sailors reached a global consensus.",
+ja:"人魚伝説は世界中の海岸に。船乗りたちの世界的合意。",
+ko:"인어 전설은 전 세계 해안에 있다. 뱃사람들의 글로벌 합의.",
+es:"Las leyendas de sirenas bordean costas de todo el mundo: consenso global de marineros.",
+fr:"Les légendes de sirènes bordent les côtes du monde entier: consensus mondial des marins.",
+de:"Meerjungfrauen-Legenden säumen Küsten weltweit – globaler Konsens der Seeleute."}},
+{ id:"dlc_myth_wizard", emoji:"🧙",
+name:{zh:"巫师",tw:"巫師",en:"Wizard",ja:"魔法使い",ko:"마법사",es:"Mago",fr:"Sorcier",de:"Zauberer"},
+desc:{zh:"盯着水晶球太久，就会开始说预言。",tw:"盯著水晶球太久，就會開始說預言。",
+en:"Stare into a crystal ball long enough and prophecies happen.",
+ja:"水晶玉を見つめ続けると予言が始まる。",ko:"수정구를 오래 응시하면 예언이 시작된다.",
+es:"Mirar fijamente una bola de cristal acaba en profecías.",
+fr:"À force de fixer une boule de cristal, les prophéties arrivent.",
+de:"Wer lange in die Kristallkugel starrt, fängt an zu prophezeien."},
+fact:{zh:"巫师尖帽据说能汇聚宇宙能量，至少造型上很汇聚。",
+tw:"巫師尖帽據說能匯聚宇宙能量，至少造型上很匯聚。",
+en:"The wizard's pointed hat supposedly channels cosmic energy — stylistically, at least.",
+ja:"魔法使いの尖り帽子は宇宙エネルギーを集めるらしい。見た目は確かに。",
+ko:"마법사의 뾰족모자는 우주 에너지를 모은다고 한다. 적어도 스타일상으로는.",
+es:"El sombrero puntiagudo del mago canalizaría energía cósmica; estilísticamente, al menos.",
+fr:"Le chapeau pointu du sorcier canaliserait l'énergie cosmique — stylistiquement, au moins.",
+de:"Der Spitzhut des Zauberers soll kosmische Energie bündeln – zumindest stilistisch."}},
+{ id:"dlc_myth_excalibur", emoji:"🗡️",
+name:{zh:"神剑",tw:"神劍",en:"Excalibur",ja:"聖剣",ko:"성검",es:"Excálibur",fr:"Excalibur",de:"Excalibur"},
+desc:{zh:"插在石头里的剑，等一个拔得动的人。",tw:"插在石頭裡的劍，等一個拔得動的人。",
+en:"A sword in a stone, waiting for someone who can draw it.",
+ja:"石に刺さった剣。抜ける人を待っている。",ko:"돌에 꽂힌 검, 뽑을 수 있는 사람을 기다린다.",
+es:"Una espada en la piedra, esperando a quien pueda sacarla.",
+fr:"Une épée dans la pierre, en attente de qui pourra la tirer.",
+de:"Ein Schwert im Stein, wartend auf den, der es ziehen kann."},
+fact:{zh:"石中剑传说里，拔剑靠的不是力气，是资格。",
+tw:"石中劍傳說裡，拔劍靠的不是力氣，是資格。",
+en:"In the legend, drawing the sword takes not strength but worthiness.",
+ja:"伝説では剣を抜くのは力ではなく資格。",ko:"전설에서 검을 뽑는 건 힘이 아니라 자격이다.",
+es:"En la leyenda, sacar la espada no exige fuerza, sino dignidad.",
+fr:"Dans la légende, tirer l'épée demande non la force, mais la dignité.",
+de:"In der Legende braucht es zum Ziehen nicht Kraft, sondern Würdigkeit."}},
+{ id:"dlc_myth_dragonegg", emoji:"🥚",
+name:{zh:"龙蛋",tw:"龍蛋",en:"Dragon Egg",ja:"龍の卵",ko:"용알",es:"Huevo de dragón",fr:"Œuf de dragon",de:"Drachenei"},
+desc:{zh:"温暖、沉重，里面偶尔传来敲击声。",tw:"溫暖、沉重，裡面偶爾傳來敲擊聲。",
+en:"Warm and heavy, with occasional knocking from inside.",
+ja:"温かく重く、中から時々ノックの音。",ko:"따뜻하고 무겁고, 안에서 가끔 노크 소리가 난다.",
+es:"Cálido y pesado, con golpes ocasionales desde dentro.",
+fr:"Chaud et lourd, avec des coups occasionnels de l'intérieur.",
+de:"Warm und schwer, mit gelegentlichem Klopfen von innen."},
+fact:{zh:"龙蛋孵化需要火焰与耐心，比例大约一比九十九。",
+tw:"龍蛋孵化需要火焰與耐心，比例大約一比九十九。",
+en:"Hatching a dragon egg takes fire and patience, roughly one to ninety-nine.",
+ja:"龍の卵の孵化には炎と忍耐が1対99で必要。",
+ko:"용알 부화에는 불과 인내가 1대 99로 필요하다.",
+es:"Incubar un huevo de dragón exige fuego y paciencia, más o menos uno a noventa y nueve.",
+fr:"Éclore un œuf de dragon demande feu et patience, environ un pour quatre-vingt-dix-neuf.",
+de:"Ein Drachenei auszubrüten braucht Feuer und Geduld, etwa eins zu neunundneunzig."}}
+],
+recipes:[
+["snake","fire","dlc_myth_dragon"],
+["egg","fire","dlc_myth_phoenix"],
+["horse","rainbow","dlc_myth_unicorn"],
+["human","fish","dlc_myth_mermaid"],
+["human","crystal","dlc_myth_wizard"],
+["sword","stone","dlc_myth_excalibur"],
+["dlc_myth_dragon","egg","dlc_myth_dragonegg"]
+],
+chapters:[{
+id:"dlc_myth_chapter",
+name:{zh:"第六章 · 神话",tw:"第六章 · 神話",en:"Chapter 6 · Myth",ja:"第6章 · 神話",
+ko:"6장 · 신화",es:"Capítulo 6 · Mito",fr:"Chapitre 6 · Mythe",de:"Kapitel 6 · Mythos"},
+targets:["dlc_myth_dragon","dlc_myth_phoenix","dlc_myth_unicorn","dlc_myth_excalibur"],
+tips:{
+dlc_myth_dragon:{zh:"蛇加火，传说就起飞了",tw:"蛇加火，傳說就起飛了",
+en:"Snake plus fire and the legend takes off",ja:"蛇＋火で伝説が飛び立つ",
+ko:"뱀+불이면 전설이 날아오른다",es:"Serpiente más fuego y la leyenda despega",
+fr:"Serpent plus feu et la légende décolle",de:"Schlange plus Feuer, und die Legende hebt ab"},
+dlc_myth_phoenix:{zh:"蛋加火，涅槃重生",tw:"蛋加火，涅槃重生",
+en:"Egg plus fire: rebirth",ja:"卵＋火で再生",ko:"알+불, 다시 태어난다",
+es:"Huevo más fuego: renacimiento",fr:"Œuf plus feu: renaissance",
+de:"Ei plus Feuer: Wiedergeburt"}
+}
+}],
+achievements:[
+{ id:"dlc_myth_first", icon:"🐉", trigger:{ type:"craft", item:"dlc_myth_dragon"},
+name:{zh:"神话开篇",tw:"神話開篇",en:"Myth Begins",ja:"神話の始まり",ko:"신화의 시작",
+es:"Comienza el mito",fr:"Le mythe commence",de:"Der Mythos beginnt"},
+desc:{zh:"合出龙",tw:"合出龍",en:"Craft a Dragon",ja:"龍を作る",ko:"용 만들기",
+es:"Crea un dragón",fr:"Créez un dragon",de:"Erschaffe einen Drachen"}},
+{ id:"dlc_myth_complete", icon:"🏰", trigger:{ type:"collectAll"},
+name:{zh:"序章完结",tw:"序章完結",en:"Prologue Complete",ja:"プロローグ完結",ko:"프롤로그 완결",
+es:"Prólogo completado",fr:"Prologue terminé",de:"Prolog abgeschlossen"},
+desc:{zh:"集齐《神话序章》全部 7 种元素",tw:"集齊《神話序章》全部 7 種元素",
+en:"Collect all 7 Myth Prologue elements",ja:"「神話プロローグ」の全7元素を集める",
+ko:"「신화 프롤로그」 원소 7종 모두 모으기",
+es:"Reúne los 7 elementos del Prólogo mítico",
+fr:"Collectionnez les 7 éléments du Prologue mythique",
+de:"Sammle alle 7 Elemente des Mythos-Prologs"}}
+]
+}
+];
+
+/* ---------- 框架内部状态 ---------- */
+const DLC_BASE = {
+itemIds:new Set(Object.keys(ITEMS)),
+recipeCount:RECIPES.length,
+chapterCount:CHAPTERS.length,
+achCount:ACHS.length,
+catIds:new Set(Object.keys(CATS))
+};
+let dlcEnabled = new Set(); /* 当前已合并进游戏的包 id */
+function dlcEmptyStash(){
+return { unlocked:new Set(), achievements:new Set(), achAt:{}, discoveredAt:{},
+bench:[], triedPairs:new Set(), recent:[]};
+}
+let dlcStash = dlcEmptyStash(); /* 停用 DLC 的进度暂存，随存档一起保存 */
+
+function dlcById(id){ return DLC_REGISTRY.find(p=>p && p.id === id) || null;}
+function dlcLoc(obj){
+if (!obj || typeof obj!== "object") return "";
+return obj[settings.lang] || obj.zh || obj.en || "";
+}
+function dlcEsc(s){
+return String(s == null? "": s).replace(/[&<>"']/g,
+c=>({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
+}
+
+/* 所有权判断（唯一接入点）：Steam 版把 Steamworks BIsDlcInstalled 桥接到
+window.SteamBridge.isDlcOwned(appId)；无桥接（网页版）时全部免费启用。 */
+function dlcIsOwned(pack){
+try{
+if (typeof window!== "undefined" && window.SteamBridge &&
+typeof window.SteamBridge.isDlcOwned === "function" &&
+pack.steam && pack.steam.appId)
+return!!window.SteamBridge.isDlcOwned(pack.steam.appId);
+}catch(e){ /* 桥接异常时按未拥有处理，避免误解锁付费包 */ return false;}
+return true;
+}
+function dlcPriceLabel(pack){
+const pr = pack.price || { type:"free"};
+if (pr.type === "paid" && typeof pr.amount === "number")
+return (pr.currency === "USD" ||!pr.currency? "$": pr.currency + " ") + pr.amount.toFixed(2);
+return t("dlcFree");
+}
+
+/* ---------- 注册表校验与索引（启动时跑一次，问题只 warn 不崩） ---------- */
+const dlcItemOwner = {}, dlcAchOwner = {}, dlcChapterOwner = {};
+(function dlcValidateRegistry(){
+const packIds = new Set(), itemIds = new Set(DLC_BASE.itemIds),
+achIds = new Set(ACHS.map(a=>a[0])),
+chapterIds = new Set(CHAPTERS.map(c=>c.id)),
+pairs = new Set(RECIPES.map(([a,b])=>[a,b].sort().join("+")));
+for (const pack of DLC_REGISTRY){
+const errs = [];
+if (!pack || typeof pack.id!== "string" ||!pack.id) { console.warn("[DLC] 内容包缺少 id，已跳过"); continue;}
+if (packIds.has(pack.id)) errs.push("包 id 重复: " + pack.id);
+packIds.add(pack.id);
+pack.items = Array.isArray(pack.items)? pack.items: [];
+pack.recipes = Array.isArray(pack.recipes)? pack.recipes: [];
+pack.chapters = Array.isArray(pack.chapters)? pack.chapters: [];
+pack.achievements = Array.isArray(pack.achievements)? pack.achievements: [];
+const ownItems = new Set();
+for (const it of pack.items){
+if (!it || typeof it.id!== "string" ||!it.id){ errs.push("元素缺少 id"); continue;}
+if (itemIds.has(it.id)){ errs.push("元素 id 与本体/其它包重复: " + it.id); continue;}
+itemIds.add(it.id); ownItems.add(it.id); dlcItemOwner[it.id] = pack.id;
+}
+pack._ownItems = ownItems;
+for (const r of pack.recipes){
+if (!Array.isArray(r) || r.length!== 3){ errs.push("配方格式错误: " + JSON.stringify(r)); continue;}
+const [a,b,res] = r;
+if (!ownItems.has(res)) errs.push("配方结果不是本包元素: " + r.join("+") + "=" + res);
+for (const ing of [a,b])
+if (!DLC_BASE.itemIds.has(ing) &&!dlcItemOwner[ing] &&!ownItems.has(ing))
+errs.push("配方原料不存在（须为本体/本包/更靠前的包元素）: " + ing);
+const key = [a,b].sort().join("+");
+if (pairs.has(key)) errs.push("配方原料对与已有配方冲突: " + key);
+pairs.add(key);
+}
+for (const ch of pack.chapters){
+if (!ch || typeof ch.id!== "string" ||!Array.isArray(ch.targets) ||!ch.targets.length){
+errs.push("章节缺少 id/targets"); continue;
+}
+if (chapterIds.has(ch.id)) errs.push("章节 id 重复: " + ch.id);
+chapterIds.add(ch.id); dlcChapterOwner[ch.id] = pack.id;
+for (const tg of ch.targets)
+if (!itemIds.has(tg)) errs.push("章节目标不存在: " + tg);
+}
+for (const a of pack.achievements){
+if (!a || typeof a.id!== "string" ||!a.id){ errs.push("成就缺少 id"); continue;}
+if (achIds.has(a.id)) errs.push("成就 id 重复: " + a.id);
+achIds.add(a.id); dlcAchOwner[a.id] = pack.id;
+const tr = a.trigger || {};
+if (tr.type === "craft" &&!ownItems.has(tr.item))
+errs.push("成就 craft 触发元素不是本包元素: " + a.id);
+if (!["craft","collect","collectAll"].includes(tr.type))
+errs.push("成就 trigger 类型未知: " + a.id);
+}
+pack._valid = ownItems.size > 0;
+if (errs.length) console.warn("[DLC] 内容包 " + pack.id + " 校验问题:\n- " + errs.join("\n- "));
+}
+})();
+
+/* 类别配色注入（所有注册包，停用时无元素使用，无副作用） */
+(function dlcInjectCatStyles(){
+let css = "";
+for (const pack of DLC_REGISTRY){
+const c = pack && pack.category;
+if (!c ||!/^[a-zA-Z0-9_-]+$/.test(c.id || "")) continue;
+const main = c.color || "#b388ff", light = c.colorLight || main, dark = c.colorDark || main;
+css += ":root{--" + c.id + ":" + main + "}body:not(.dark){--" + c.id + ":" + light +
+"}body.dark{--" + c.id + ":" + dark + "}" +
+'[data-cat="' + c.id + '"]{--cat:var(--' + c.id + ")}";
+}
+if (!css) return;
+const st = document.createElement("style");
+st.id = "dlc-cat-style"; st.textContent = css;
+document.head.appendChild(st);
+})();
+
+/* ---------- 内容合并 / 卸载：按 dlcEnabled 重建全部派生数据 ---------- */
+function dlcSyncContent(){
+/* 1) 清除全部 DLC 内容，回到本体 */
+for (const id of Object.keys(ITEMS)) if (!DLC_BASE.itemIds.has(id)) delete ITEMS[id];
+RECIPES.length = DLC_BASE.recipeCount;
+CHAPTERS.length = DLC_BASE.chapterCount;
+ACHS.length = DLC_BASE.achCount;
+for (const cat of Object.keys(CATS)) if (!DLC_BASE.catIds.has(cat)) delete CATS[cat];
+for (const lang of Object.keys(CATS_I18N))
+for (const cat of Object.keys(CATS_I18N[lang]))
+if (!DLC_BASE.catIds.has(cat)) delete CATS_I18N[lang][cat];
+for (const lang of Object.keys(ITEM_I18N))
+for (const id of Object.keys(dlcItemOwner)) delete ITEM_I18N[lang][id];
+for (const id of Object.keys(dlcItemOwner)){ delete FACTS[id]; delete QUEST_TIPS[id];}
+for (const lang of Object.keys(QUEST_TIPS_I18N))
+for (const id of Object.keys(dlcItemOwner)) delete QUEST_TIPS_I18N[lang][id];
+for (const lang of Object.keys(ACH_I18N))
+for (const id of Object.keys(dlcAchOwner)) delete ACH_I18N[lang][id];
+for (const id of Object.keys(dlcChapterOwner)) delete MUSIC_MOODS[id];
+
+/* 2) 按注册表顺序合并已启用包 */
+recipeMap.clear();
+for (const [a,b,r] of RECIPES) recipeMap.set([a,b].sort().join("+"), r);
+for (const pack of DLC_REGISTRY){
+if (!pack._valid ||!dlcEnabled.has(pack.id)) continue;
+const cat = pack.category;
+if (cat && cat.id){
+CATS[cat.id] = dlcLoc(cat.name) || cat.id;
+/* CATS 存中文名供 zh 用；其余语言进 CATS_I18N */
+if (cat.name && cat.name.zh) CATS[cat.id] = cat.name.zh;
+for (const lang of LANGS){
+if (lang === "zh") continue;
+if (!CATS_I18N[lang]) CATS_I18N[lang] = {};
+if (cat.name && cat.name[lang]) CATS_I18N[lang][cat.id] = cat.name[lang];
+}
+}
+for (const it of pack.items){
+if (!pack._ownItems.has(it.id)) continue;
+ITEMS[it.id] = {
+n:(it.name && (it.name.zh || it.name.en)) || it.id,
+e:it.emoji || "❓",
+c:it.cat || (cat && cat.id) || "fun",
+d:(it.desc && (it.desc.zh || it.desc.en)) || ""
+};
+for (const lang of LANGS){
+if (lang === "zh") continue;
+if (!ITEM_I18N[lang]) ITEM_I18N[lang] = {};
+if (it.name && it.name[lang])
+ITEM_I18N[lang][it.id] = [it.name[lang], (it.desc && it.desc[lang]) || ""];
+}
+if (it.fact) FACTS[it.id] = LANGS.map(l=>it.fact[l] || it.fact.zh || it.fact.en || "");
+}
+for (const [a,b,r] of pack.recipes){
+if (!ITEMS[a] ||!ITEMS[b] ||!ITEMS[r]) continue; /* 依赖包未启用时跳过 */
+const key = [a,b].sort().join("+");
+if (recipeMap.has(key)){ console.warn("[DLC] 配方冲突已跳过: " + key + "=" + r); continue;}
+RECIPES.push([a,b,r]); recipeMap.set(key, r);
+}
+for (const ch of pack.chapters){
+const targets = ch.targets.filter(id=>ITEMS[id]);
+if (!targets.length) continue;
+CHAPTERS.push({ id:ch.id, targets:targets});
+MUSIC_MOODS[ch.id] = ch.music || MUSIC_MOODS.cosmos;
+if (ch.tips) for (const tg of targets){
+const tip = ch.tips[tg];
+if (!tip) continue;
+if (tip.zh) QUEST_TIPS[tg] = tip.zh;
+for (const lang of LANGS){
+if (lang === "zh" ||!tip[lang]) continue;
+if (!QUEST_TIPS_I18N[lang]) QUEST_TIPS_I18N[lang] = {};
+QUEST_TIPS_I18N[lang][tg] = tip[lang];
+}
+}
+}
+for (const a of pack.achievements){
+if (dlcAchOwner[a.id]!== pack.id) continue;
+ACHS.push([a.id, a.icon || "🏆",
+(a.name && (a.name.zh || a.name.en)) || a.id,
+(a.desc && (a.desc.zh || a.desc.en)) || ""]);
+for (const lang of LANGS){
+if (lang === "zh") continue;
+if (!ACH_I18N[lang]) ACH_I18N[lang] = {};
+if (a.name && a.name[lang])
+ACH_I18N[lang][a.id] = [a.name[lang], (a.desc && a.desc[lang]) || ""];
+}
+}
+}
+
+/* 3) 重建派生数据：目标链 / 首配方 / 参与度 / 总数与阈值 */
+QUESTS.length = 0;
+for (const ch of CHAPTERS) for (const tg of ch.targets) QUESTS.push(tg);
+for (const k of Object.keys(firstRecipe)) delete firstRecipe[k];
+for (const [a,b,r] of RECIPES) if (!firstRecipe[r]) firstRecipe[r] = [a,b];
+for (const id of Object.keys(PARTICIPATION))
+if (!ITEMS[id]){ delete PARTICIPATION[id]; delete PARTICIPATION_RESULTS[id];}
+for (const id of Object.keys(ITEMS)){ PARTICIPATION[id] = 0; PARTICIPATION_RESULTS[id] = [];}
+for (const [a,b,r] of RECIPES){
+if (PARTICIPATION[a]!= null){ PARTICIPATION[a]++; PARTICIPATION_RESULTS[a].push(r);}
+if (PARTICIPATION[b]!= null){ PARTICIPATION[b]++; PARTICIPATION_RESULTS[b].push(r);}
+}
+TOTAL = Object.keys(ITEMS).length;
+ACH_THRESHOLDS.n95 = TOTAL;
+RANK_THRESHOLDS[RANK_THRESHOLDS.length - 1] = TOTAL;
+const n95 = ACHS.find(a=>a[0] === "n95");
+if (n95) n95[3] = n95[3].replace(/\d+/, TOTAL);
+for (const lang of Object.keys(ACH_I18N))
+if (ACH_I18N[lang].n95) ACH_I18N[lang].n95[1] = ACH_I18N[lang].n95[1].replace(/\d+/, TOTAL);
+for (const lang of LANGS)
+if (UI[lang]) UI[lang].footerInfo = TOTAL + " · " + RECIPES.length + " · v8.1.0";
+const foot = document.querySelector('[data-i18n="footerInfo"]');
+if (foot) foot.textContent = t("footerInfo");
+}
+
+/* ---------- 进度暂存 / 恢复 ---------- */
+function dlcPackProgress(pack){
+let n = 0;
+for (const id of pack._ownItems)
+if (unlocked.has(id) || dlcStash.unlocked.has(id)) n++;
+return n;
+}
+function dlcStashPackProgress(pack){
+for (const id of pack._ownItems){
+if (unlocked.has(id)){ unlocked.delete(id); dlcStash.unlocked.add(id);}
+newSet.delete(id);
+if (discoveredAt[id]!= null){ dlcStash.discoveredAt[id] = discoveredAt[id]; delete discoveredAt[id];}
+}
+recent = recent.filter(id=>{
+if (pack._ownItems.has(id)){ dlcStash.recent.push(id); return false;}
+return true;
+});
+for (const tk of [...tokens]){
+if (!pack._ownItems.has(tk.item)) continue;
+dlcStash.bench.push({ item:tk.item,
+fx: stage.clientWidth? (tk.x + tk.el.offsetWidth/2) / stage.clientWidth:.5,
+fy: stage.clientHeight? (tk.y + tk.el.offsetHeight/2) / stage.clientHeight:.5});
+removeToken(tk);
+}
+if (pendingLib && pack._ownItems.has(pendingLib)) pendingLib = null;
+if (hintState && (pack._ownItems.has(hintState.r) ||
+pack._ownItems.has(hintState.a) || pack._ownItems.has(hintState.b))) hintState = null;
+for (const a of pack.achievements){
+if (achievements.has(a.id)){ achievements.delete(a.id); dlcStash.achievements.add(a.id);}
+if (achAt[a.id]!= null){ dlcStash.achAt[a.id] = achAt[a.id]; delete achAt[a.id];}
+}
+for (const k of [...triedPairs]){
+const parts = k.split("+");
+if (pack._ownItems.has(parts[0]) || pack._ownItems.has(parts[1])){
+triedPairs.delete(k); dlcStash.triedPairs.add(k);
+}
+}
+if (pack.category && activeCat === pack.category.id) activeCat = "all";
+}
+function dlcRestorePackProgress(pack, restoreBench){
+for (const id of pack._ownItems){
+if (dlcStash.unlocked.has(id)){ dlcStash.unlocked.delete(id); unlocked.add(id);}
+if (dlcStash.discoveredAt[id]!= null){
+discoveredAt[id] = dlcStash.discoveredAt[id]; delete dlcStash.discoveredAt[id];
+}
+}
+const backRecent = dlcStash.recent.filter(id=>pack._ownItems.has(id));
+dlcStash.recent = dlcStash.recent.filter(id=>!pack._ownItems.has(id));
+recent = [...new Set(backRecent.concat(recent))].slice(0, 30);
+for (const a of pack.achievements){
+if (dlcStash.achievements.has(a.id)){
+dlcStash.achievements.delete(a.id); achievements.add(a.id);
+}
+if (dlcStash.achAt[a.id]!= null){ achAt[a.id] = dlcStash.achAt[a.id]; delete dlcStash.achAt[a.id];}
+}
+for (const k of [...dlcStash.triedPairs]){
+const parts = k.split("+");
+if (ITEMS[parts[0]] && ITEMS[parts[1]]){
+dlcStash.triedPairs.delete(k); triedPairs.add(k);
+}
+}
+if (restoreBench!== false && stage.clientWidth > 0){
+const keep = [];
+for (const b of dlcStash.bench){
+if (!pack._ownItems.has(b.item)){ keep.push(b); continue;}
+const tk = spawnToken(b.item, stage.clientWidth * b.fx, stage.clientHeight * b.fy);
+if (!tk) keep.push(b); /* 台面满了就先留着，下次启用再放 */
+}
+dlcStash.bench = keep;
+}
+}
+
+/* ---------- 启用 / 停用 ---------- */
+function dlcRefreshUI(){
+libOrder = null;
+renderChips(); renderLibrary(); renderProgress(); updateSelInfo(); updateTitleSave();
+if (isOpen("book-overlay")) renderBook();
+if (isOpen("ach-overlay")) renderAch();
+if (isOpen("collection-overlay")) renderCollection();
+if (isOpen("dlc-overlay")) renderDlcShop();
+try{ syncMusicChapter();}catch(e){}
+}
+function dlcSetPackEnabled(id, on, opts){
+opts = opts || {};
+const pack = dlcById(id);
+if (!pack ||!pack._valid) return false;
+if (!!on === dlcEnabled.has(id)) return true;
+if (challenge &&!opts.force){ toast(t("dlcChallengeBlock"), 3600); return false;}
+if (on &&!dlcIsOwned(pack)){ toast(t("dlcLockedSteam"), 3600); return false;}
+undoStack = []; /* 旧快照可能含 DLC 台面/进度，切换后作废 */
+if (on){
+dlcEnabled.add(id);
+dlcSyncContent();
+dlcRestorePackProgress(pack, opts.restoreBench);
+dlcCheckAchievements(null);
+} else {
+dlcStashPackProgress(pack);
+dlcEnabled.delete(id);
+dlcSyncContent();
+}
+dlcRefreshUI();
+if (!opts.skipSave) save();
+if (!opts.silent)
+toast(t(on? "dlcEnabledToast": "dlcDisabledToast", { name:dlcLoc(pack.name)}), 3800);
+if (soundOn &&!opts.silent) sfx.discover();
+return true;
+}
+
+/* ---------- DLC 成就触发 ---------- */
+function dlcCheckAchievements(craftedId){
+if (challenge) return;
+for (const pack of DLC_REGISTRY){
+if (!pack._valid ||!dlcEnabled.has(pack.id)) continue;
+let got = 0;
+for (const id of pack._ownItems) if (unlocked.has(id)) got++;
+for (const a of pack.achievements){
+if (achievements.has(a.id)) continue;
+const tr = a.trigger || {};
+if (tr.type === "craft" && craftedId === tr.item) unlockAch(a.id);
+else if (tr.type === "collect" && got >= (tr.n || 1)) unlockAch(a.id);
+else if (tr.type === "collectAll" && got >= pack._ownItems.size) unlockAch(a.id);
+}
+}
+}
+const _combineDlc = combine;
+combine = function(t1, t2){
+const result = recipeMap.get(pairKey(t1.item, t2.item));
+const wasChallenge =!!challenge;
+_combineDlc(t1, t2);
+if (result &&!wasChallenge) dlcCheckAchievements(result);
+};
+const _achProgressDlc = achProgress;
+achProgress = function(a){
+const packId = dlcAchOwner[a[0]];
+if (packId){
+const pack = dlcById(packId), tr = (pack.achievements.find(x=>x.id === a[0]) || {}).trigger || {};
+if (tr.type === "collect" || tr.type === "collectAll"){
+let got = 0;
+for (const id of pack._ownItems) if (unlocked.has(id)) got++;
+return [got, tr.type === "collectAll"? pack._ownItems.size: (tr.n || 1)];
+}
+return null;
+}
+return _achProgressDlc(a);
+};
+const _chapterNameDlc = chapterName;
+chapterName = function(id){
+const packId = dlcChapterOwner[id];
+if (packId){
+const ch = dlcById(packId).chapters.find(c=>c.id === id);
+if (ch) return dlcLoc(ch.name) || id;
+}
+return _chapterNameDlc(id);
+};
+
+/* ---------- 进度标注：已启用 DLC 时在图鉴进度旁标「含 DLC」 ---------- */
+function dlcUpdateProgressNote(){
+const note = document.getElementById("dlc-progress-note");
+if (!note) return;
+const names = DLC_REGISTRY.filter(p=>dlcEnabled.has(p.id)).map(p=>dlcLoc(p.name));
+note.hidden = names.length === 0;
+note.textContent = names.length? t("dlcProgressNote"): "";
+note.title = names.join(" · ");
+}
+const _renderProgressDlc = renderProgress;
+renderProgress = function(){ _renderProgressDlc(); dlcUpdateProgressNote();};
+
+/* ---------- 存档：写入 dlc 字段；读入时先按存档合并内容再走原逻辑 ---------- */
+const _buildSaveDataDlc = buildSaveData;
+buildSaveData = function(){
+const d = _buildSaveDataDlc();
+d.dlc = { v:1, enabled:[...dlcEnabled], stash:{
+unlocked:[...dlcStash.unlocked], achievements:[...dlcStash.achievements],
+achAt:dlcStash.achAt, discoveredAt:dlcStash.discoveredAt,
+bench:dlcStash.bench, triedPairs:[...dlcStash.triedPairs], recent:dlcStash.recent
+}};
+return d;
+};
+const _applySaveDataDlc = applySaveData;
+applySaveData = function(d){
+if (!d || typeof d!== "object" || Array.isArray(d)) return _applySaveDataDlc(d);
+const dd = Object.assign({}, d);
+const saved = (d.dlc && typeof d.dlc === "object" &&!Array.isArray(d.dlc))? d.dlc: {};
+/* 老存档无 d.dlc → 全部未启用；已启用包先合并进 ITEMS/ACHS，
+原读档逻辑的 id 过滤才不会把 DLC 进度误丢 */
+dlcEnabled = new Set((Array.isArray(saved.enabled)? saved.enabled: [])
+.filter(id=>{ const p = dlcById(id); return p && p._valid && dlcIsOwned(p);}));
+dlcSyncContent();
+const stash = dlcEmptyStash();
+const savedStash = (saved.stash && typeof saved.stash === "object" &&!Array.isArray(saved.stash))
+? saved.stash: {};
+const itemActive = id => DLC_BASE.itemIds.has(id) ||
+(dlcItemOwner[id] && dlcEnabled.has(dlcItemOwner[id]));
+const achActive = id =>!dlcAchOwner[id] || dlcEnabled.has(dlcAchOwner[id]);
+const strArr = v => Array.isArray(v)? v.filter(x=>typeof x === "string"): [];
+/* stash 中属于已启用包的进度提升回主存档（存档不一致时也不丢）；
+主存档里属于未启用包的进度降入 stash */
+const promoteUnlocked = strArr(savedStash.unlocked).filter(id=>itemActive(id) && dlcItemOwner[id]);
+for (const id of strArr(savedStash.unlocked))
+if (dlcItemOwner[id] &&!dlcEnabled.has(dlcItemOwner[id])) stash.unlocked.add(id);
+dd.unlocked = strArr(dd.unlocked).filter(id=>{
+if (dlcItemOwner[id] &&!dlcEnabled.has(dlcItemOwner[id])){ stash.unlocked.add(id); return false;}
+return true;
+}).concat(promoteUnlocked);
+const promoteAch = strArr(savedStash.achievements).filter(id=>dlcAchOwner[id] && achActive(id));
+for (const id of strArr(savedStash.achievements))
+if (dlcAchOwner[id] &&!achActive(id)) stash.achievements.add(id);
+dd.achievements = strArr(dd.achievements).filter(id=>{
+if (dlcAchOwner[id] &&!achActive(id)){ stash.achievements.add(id); return false;}
+return true;
+}).concat(promoteAch);
+const splitDates = (mainObj, stashObj, isAch)=>{
+const main = {}, st = {};
+const put = (obj, fromStash)=>{
+if (!obj || typeof obj!== "object") return;
+for (const k in obj){
+if (typeof obj[k]!== "number" ||!isFinite(obj[k])) continue;
+const owner = isAch? dlcAchOwner[k]: dlcItemOwner[k];
+if (owner &&!dlcEnabled.has(owner)) st[k] = obj[k];
+else if (!fromStash || main[k] == null) main[k] = obj[k];
+}
+};
+put(stashObj, true); put(mainObj, false);
+return [main, st];
+};
+[dd.discoveredAt, stash.discoveredAt] = splitDates(dd.discoveredAt, savedStash.discoveredAt, false);
+[dd.achAt, stash.achAt] = splitDates(dd.achAt, savedStash.achAt, true);
+const benchOk = b => b && typeof b === "object" && typeof b.item === "string";
+const benchNorm = b => ({ item:b.item,
+fx:Math.max(0, Math.min(1, +b.fx ||.5)), fy:Math.max(0, Math.min(1, +b.fy ||.5))});
+dd.bench = (Array.isArray(dd.bench)? dd.bench.filter(benchOk): []).filter(b=>{
+if (dlcItemOwner[b.item] &&!dlcEnabled.has(dlcItemOwner[b.item])){
+stash.bench.push(benchNorm(b)); return false;
+}
+return true;
+}).concat((Array.isArray(savedStash.bench)? savedStash.bench.filter(benchOk): [])
+.filter(b=>dlcItemOwner[b.item] && dlcEnabled.has(dlcItemOwner[b.item])).map(benchNorm));
+for (const b of (Array.isArray(savedStash.bench)? savedStash.bench.filter(benchOk): []))
+if (dlcItemOwner[b.item] &&!dlcEnabled.has(dlcItemOwner[b.item])) stash.bench.push(benchNorm(b));
+dd.recent = strArr(dd.recent).filter(id=>{
+if (dlcItemOwner[id] &&!dlcEnabled.has(dlcItemOwner[id])){ stash.recent.push(id); return false;}
+return true;
+});
+for (const id of strArr(savedStash.recent)){
+if (!dlcItemOwner[id]) continue;
+if (dlcEnabled.has(dlcItemOwner[id])){ if (!dd.recent.includes(id)) dd.recent.push(id);}
+else if (!stash.recent.includes(id)) stash.recent.push(id);
+}
+const pairActive = k=>{
+const parts = String(k).split("+");
+return parts.length === 2 && itemActive(parts[0]) && itemActive(parts[1]);
+};
+dd.triedPairs = strArr(dd.triedPairs).filter(k=>{
+if (pairActive(k)) return true;
+const parts = k.split("+");
+if (parts.length === 2 && (dlcItemOwner[parts[0]] || dlcItemOwner[parts[1]]))
+stash.triedPairs.add(k);
+return false;
+}).concat(strArr(savedStash.triedPairs).filter(pairActive));
+for (const k of strArr(savedStash.triedPairs))
+if (!pairActive(k)){
+const parts = k.split("+");
+if (parts.length === 2 && (dlcItemOwner[parts[0]] || dlcItemOwner[parts[1]]))
+stash.triedPairs.add(k);
+}
+_applySaveDataDlc(dd);
+dlcStash = stash;
+dlcUpdateProgressNote();
+if (isOpen("dlc-overlay")) renderDlcShop();
+};
+const _parseSaveCodeDlc = parseSaveCode;
+parseSaveCode = function(text){
+const r = _parseSaveCodeDlc(text);
+if (r && r.data && Array.isArray(r.data.unlocked)){
+const ids = new Set(r.data.unlocked.filter(id=>ITEMS[id] || dlcItemOwner[id]).concat(INITIAL));
+const st = r.data.dlc && r.data.dlc.stash;
+if (st && Array.isArray(st.unlocked))
+for (const id of st.unlocked) if (dlcItemOwner[id]) ids.add(id);
+r.count = ids.size;
+}
+return r;
+};
+const _doResetDlc = doReset;
+doReset = function(){
+dlcStash = dlcEmptyStash(); /* 重置清掉 DLC 进度（含暂存），启用状态保留 */
+_doResetDlc();
+save();
+if (isOpen("dlc-overlay")) renderDlcShop();
+};
+
+/* ---------- DLC 商店页 ---------- */
+function renderDlcShop(){
+const list = document.getElementById("dlc-list");
+if (!list) return;
+let html = "";
+for (const pack of DLC_REGISTRY){
+if (!pack._valid) continue;
+const enabled = dlcEnabled.has(pack.id);
+const owned = dlcIsOwned(pack);
+const total = pack._ownItems.size, got = dlcPackProgress(pack);
+const catId = (pack.category && pack.category.id) || "fun";
+const preview = (Array.isArray(pack.preview) && pack.preview.length
+? pack.preview: [...pack._ownItems].slice(0, 4))
+.filter(id=>pack._ownItems.has(id));
+const itemById = {};
+for (const it of pack.items) itemById[it.id] = it;
+const chips = preview.map(id=>{
+const it = itemById[id];
+if (enabled && unlocked.has(id))
+return '<span class="eq-chip" data-cat="' + dlcEsc(catId) + '"><span class="emo">' +
+dlcEsc(it.emoji || "❓") + "</span>" + dlcEsc(dlcLoc(it.name) || id) + "</span>";
+if (enabled)
+return '<span class="eq-chip masked"><span class="emo">❓</span>' +
+dlcEsc(t("maskedName")) + "</span>";
+return '<span class="eq-chip masked"><span class="emo dlc-silhouette">' +
+dlcEsc(it.emoji || "❓") + "</span>" + dlcEsc(t("maskedName")) + "</span>";
+}).join("");
+const meta = [t("dlcElements",{n:total}), t("dlcRecipes",{n:pack.recipes.length}),
+t("dlcChapters",{n:pack.chapters.length}),
+t("dlcAchs",{n:pack.achievements.length})]
+.map(x=>'<span class="dlc-meta-item">' + dlcEsc(x) + "</span>").join(" · ");
+const pct = total? Math.round(got / total * 100): 0;
+html += '<div class="dlc-card" data-cat="' + dlcEsc(catId) + '">' +
+'<div class="dlc-head"><span class="dlc-icon" aria-hidden="true">' + dlcEsc(pack.icon || "🧩") + "</span>" +
+'<div class="dlc-main"><div class="dlc-name">' + dlcEsc(dlcLoc(pack.name) || pack.id) +
+(pack.tag? '<span class="dlc-badge">' + dlcEsc(dlcLoc(pack.tag)) + "</span>": "") +
+'<span class="dlc-price">' + dlcEsc(dlcPriceLabel(pack)) + "</span></div>" +
+'<p class="dlc-desc">' + dlcEsc(dlcLoc(pack.desc)) + "</p>" +
+'<div class="dlc-meta">' + meta + "</div></div></div>" +
+'<div class="chapter-targets">' + chips + "</div>" +
+(got > 0
+? '<div class="dlc-prog">' + dlcEsc(enabled
+? t("dlcFound",{n:got,total:total})
+: t("dlcStashNote",{n:got,total:total})) +
+'<div class="ach-prog-track"><div class="ach-prog-fill" style="width:' + pct + '%"></div></div></div>'
+: "") +
+(owned
+? '<button type="button" class="menu-btn dlc-toggle' + (enabled? "": " primary") +
+'" data-dlc-toggle="' + dlcEsc(pack.id) + '" aria-pressed="' + (enabled? "true": "false") + '">' +
+dlcEsc(t(enabled? "dlcDisable": "dlcEnable")) + "</button>"
+: '<button type="button" class="menu-btn dlc-toggle" disabled>' +
+dlcEsc(dlcPriceLabel(pack) + " · " + t("dlcLockedSteam")) + "</button>") +
+'<p class="dlc-note">' + dlcEsc(t("dlcWebFreeNote")) + "</p></div>";
+}
+list.innerHTML = html;
+}
+function openDlcShop(){ renderDlcShop(); openOverlay("dlc-overlay");}
+document.getElementById("pause-dlc").addEventListener("click", openDlcShop);
+document.getElementById("ts-dlc").addEventListener("click", openDlcShop);
+document.getElementById("dlc-close").addEventListener("click", ()=>closeOverlay("dlc-overlay"));
+document.getElementById("dlc-overlay").addEventListener("click", e=>{
+if (e.target.id === "dlc-overlay") closeOverlay("dlc-overlay");
+const btn = e.target.closest("[data-dlc-toggle]");
+if (btn) dlcSetPackEnabled(btn.dataset.dlcToggle,!dlcEnabled.has(btn.dataset.dlcToggle));
+});
+document.addEventListener("keydown", e=>{
+if (!isOpen("dlc-overlay")) return;
+if (e.key === "Escape"){
+e.preventDefault(); e.stopPropagation();
+closeOverlay("dlc-overlay");
+} else if (["h","z","c","b"," "].includes(e.key.toLowerCase())){
+const tag = (e.target && e.target.tagName) || "";
+if (tag!== "INPUT" && tag!== "TEXTAREA" && tag!== "SELECT") e.stopPropagation();
+}
+}, true);
+const _refreshV6I18nDlc = refreshV6I18n;
+refreshV6I18n = function(){
+_refreshV6I18nDlc();
+dlcUpdateProgressNote();
+if (isOpen("dlc-overlay")) renderDlcShop();
+};
+
+/* 对外接口：Steam 桥接 / 调试 / 自动化测试用 */
+window.DLC = {
+registry:DLC_REGISTRY,
+isEnabled:id=>dlcEnabled.has(id),
+setEnabled:(id,on)=>dlcSetPackEnabled(id,!!on),
+isOwned:id=>{ const p = dlcById(id); return p? dlcIsOwned(p): false;},
+enabledIds:()=>[...dlcEnabled]
+};
 
 /* ---------- 开局 ---------- */
 function seedStage(){
