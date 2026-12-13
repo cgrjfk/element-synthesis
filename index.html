@@ -1282,47 +1282,46 @@
     #lib-grid{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));align-content:start}
     .lib-item{min-height:52px}
   }
-  /* ================= kitty 直播模式（主子监工 · 萌系版） ================= */
-  #kitty-live{position:fixed;left:14px;z-index:90;width:200px;pointer-events:none;
+  /* ================= kitty 直播模式（主子监工） ================= */
+  #kitty-live{position:fixed;left:14px;z-index:90;width:192px;pointer-events:none;
     bottom:calc(72px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     font-family:var(--font);transition:opacity .25s var(--ease),transform .25s var(--ease)}
   #kitty-live[hidden]{display:none !important}
-  #kitty-live .k-bubble{position:relative;margin:0 8px 8px;padding:9px 13px;border-radius:18px;
+  #kitty-live .k-bubble{position:relative;margin:0 6px 7px;padding:8px 11px;border-radius:14px;
     background:var(--panel);border:1.5px solid var(--line-strong);color:var(--text);
     font-size:13px;font-weight:700;line-height:1.45;box-shadow:var(--shadow-2);
-    overflow-wrap:anywhere;animation:k-bubble-pop .35s var(--ease)}
-  @keyframes k-bubble-pop{0%{transform:scale(.92) translateY(3px)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
-  #kitty-live .k-bubble::after{content:"";position:absolute;left:38px;bottom:-7px;width:12px;height:12px;
+    overflow-wrap:anywhere}
+  #kitty-live .k-bubble::after{content:"";position:absolute;left:34px;bottom:-7px;width:12px;height:12px;
     background:var(--panel);border-right:1.5px solid var(--line-strong);
-    border-bottom:1.5px solid var(--line-strong);transform:rotate(45deg);border-bottom-right-radius:4px}
-  #kitty-live .k-card{position:relative;border-radius:24px;overflow:hidden;
-    background:linear-gradient(180deg,#fff7ee,#ffeef3 70%,#ffe3ec);border:1.5px solid var(--line-strong);
+    border-bottom:1.5px solid var(--line-strong);transform:rotate(45deg);border-bottom-right-radius:3px}
+  #kitty-live .k-card{position:relative;border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#fdf6ec,#f7ead9);border:1.5px solid var(--line-strong);
     box-shadow:var(--shadow-2)}
-  body.dark #kitty-live .k-card{background:linear-gradient(180deg,#332a44,#241d33 70%,#2b2138)}
-  #kitty-live .k-head{display:flex;align-items:center;gap:6px;padding:8px 10px 0}
+  body.dark #kitty-live .k-card{background:linear-gradient(180deg,#2a2438,#1d1a2b)}
+  #kitty-live .k-head{display:flex;align-items:center;gap:6px;padding:7px 9px 2px}
   #kitty-live .k-live{display:inline-flex;align-items:center;gap:5px;background:#e23b3b;color:#fff;
     font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;
     padding:3px 8px 3px 7px;border-radius:999px}
   #kitty-live .k-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:k-blink-dot 1.4s ease-in-out infinite}
   @keyframes k-blink-dot{0%,100%{opacity:1}50%{opacity:.25}}
-  #kitty-live .k-name{flex:1;min-width:0;font-size:11px;font-weight:900;color:#5a4636;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.dark #kitty-live .k-name{color:#f0e2d4}
-  #kitty-live .k-paws{position:absolute;left:50%;transform:translateX(-50%);bottom:7px;font-family:var(--mono);font-size:11px;font-weight:700;
-    color:#7a5a68;white-space:nowrap;background:rgba(255,255,255,.82);border:1px solid rgba(190,120,150,.35);
+  #kitty-live .k-name{flex:1;min-width:0;font-size:11px;font-weight:900;color:#4a4033;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.dark #kitty-live .k-name{color:#e8dfd2}
+  #kitty-live .k-paws{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:11px;font-weight:700;
+    color:#6d5f4c;white-space:nowrap;background:rgba(255,255,255,.78);border:1px solid rgba(20,20,20,.14);
     padding:2px 8px;border-radius:999px}
-  body.dark #kitty-live .k-paws{color:#f3dbe6;background:rgba(32,24,44,.75);border-color:rgba(255,190,215,.3)}
+  body.dark #kitty-live .k-paws{color:#e8dfd2;background:rgba(20,18,32,.72);border-color:rgba(255,255,255,.2)}
   #kitty-live .k-close{pointer-events:auto;flex:none;width:26px;height:26px;border-radius:50%;
-    border:1px solid rgba(20,20,20,.16);background:rgba(255,255,255,.8);color:#5a4636;
+    border:1px solid rgba(20,20,20,.18);background:rgba(255,255,255,.75);color:#4a4033;
     font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
   #kitty-live .k-close:hover{background:#fff}
   #kitty-live .k-stage{pointer-events:auto;display:block;width:100%;border:0;background:transparent;
-    padding:0 4px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  #kitty-live .k-stage:focus-visible{outline:2px solid var(--fun);outline-offset:-2px;border-radius:16px}
+    padding:0 6px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #kitty-live .k-stage:focus-visible{outline:2px solid var(--fun);outline-offset:-2px;border-radius:14px}
   #kitty-live svg{width:100%;height:auto;display:block;overflow:visible}
-  #kitty-live .k-badge{position:absolute;right:8px;top:36px;width:36px;height:36px;border-radius:50%;
+  #kitty-live .k-badge{position:absolute;right:8px;top:34px;width:34px;height:34px;border-radius:50%;
     background:#fff;border:1.5px solid var(--line-strong);display:grid;place-items:center;
-    font-size:19px;box-shadow:var(--shadow-1);opacity:0;transform:scale(.4) rotate(-18deg);
-    transition:opacity .18s var(--ease),transform .3s cubic-bezier(.34,1.8,.5,1);pointer-events:none}
+    font-size:18px;box-shadow:var(--shadow-1);opacity:0;transform:scale(.5) rotate(-14deg);
+    transition:opacity .18s var(--ease),transform .22s var(--ease);pointer-events:none}
   #kitty-live[data-state="ok"] .k-badge,#kitty-live[data-state="fail"] .k-badge,
   #kitty-live[data-state="cat"] .k-badge,#kitty-live[data-state="combo"] .k-badge,
   #kitty-live[data-state="daily"] .k-badge,#kitty-live[data-state="new"] .k-badge,
@@ -1330,126 +1329,87 @@
   #kitty-live[data-state="sleep"] .k-badge{opacity:1;transform:scale(1) rotate(0)}
   /* 表情部件显隐 */
   #kitty-live .k-eyes,#kitty-live .k-mouth,#kitty-live .k-pawup,#kitty-live .k-clap,
-  #kitty-live .k-zzz,#kitty-live .k-confetti,#kitty-live .k-hearts,#kitty-live .k-sleep-bubble,
-  #kitty-live .k-sparkles{display:none}
-  #kitty-live[data-state="idle"] .k-eyes-normal,
-  #kitty-live[data-state="tap"] .k-eyes-heart,
-  #kitty-live[data-state="ok"] .k-eyes-happy,#kitty-live[data-state="combo"] .k-eyes-happy,
-  #kitty-live[data-state="new"] .k-eyes-star,#kitty-live[data-state="cat"] .k-eyes-star,
-  #kitty-live[data-state="daily"] .k-eyes-star,
-  #kitty-live[data-state="fail"] .k-eyes-roll,
-  #kitty-live[data-state="sleep"] .k-eyes-sleep,
-  #kitty-live[data-state="yawn"] .k-eyes-yawn{display:block}
-  #kitty-live[data-state="idle"] .k-mouth-smile,#kitty-live[data-state="tap"] .k-mouth-smile,
-  #kitty-live[data-state="ok"] .k-mouth-smile,#kitty-live[data-state="combo"] .k-mouth-smile,
-  #kitty-live[data-state="new"] .k-mouth-meow,#kitty-live[data-state="cat"] .k-mouth-meow,
-  #kitty-live[data-state="daily"] .k-mouth-meow,
-  #kitty-live[data-state="fail"] .k-mouth-pout,
-  #kitty-live[data-state="sleep"] .k-mouth-sleep,
+  #kitty-live .k-zzz,#kitty-live .k-confetti,#kitty-live .k-hearts{display:none}
+  #kitty-live[data-state="idle"] .k-eyes-normal,#kitty-live[data-state="tap"] .k-eyes-happy,#kitty-live[data-state="ok"] .k-eyes-happy,
+  #kitty-live[data-state="new"] .k-eyes-happy,#kitty-live[data-state="fail"] .k-eyes-roll,
+  #kitty-live[data-state="cat"] .k-eyes-star,#kitty-live[data-state="combo"] .k-eyes-happy,
+  #kitty-live[data-state="daily"] .k-eyes-star,#kitty-live[data-state="sleep"] .k-eyes-sleep,
+  #kitty-live[data-state="yawn"] .k-eyes-sleep{display:block}
+  #kitty-live[data-state="idle"] .k-mouth-smile,#kitty-live[data-state="tap"] .k-mouth-smile,#kitty-live[data-state="ok"] .k-mouth-smile,
+  #kitty-live[data-state="new"] .k-mouth-meow,#kitty-live[data-state="fail"] .k-mouth-flat,
+  #kitty-live[data-state="cat"] .k-mouth-meow,#kitty-live[data-state="combo"] .k-mouth-meow,
+  #kitty-live[data-state="daily"] .k-mouth-meow,#kitty-live[data-state="sleep"] .k-mouth-flat,
   #kitty-live[data-state="yawn"] .k-mouth-yawn{display:block}
-  #kitty-live[data-state="ok"] .k-pawup{display:block}
+  #kitty-live[data-state="ok"] .k-pawup,#kitty-live[data-state="new"] .k-pawup{display:block}
   #kitty-live[data-state="combo"] .k-clap,#kitty-live[data-state="daily"] .k-clap{display:block}
-  #kitty-live[data-state="sleep"] .k-zzz,#kitty-live[data-state="sleep"] .k-sleep-bubble{display:block}
-  #kitty-live[data-state="daily"] .k-confetti,#kitty-live[data-state="new"] .k-sparkles{display:block}
-  #kitty-live[data-state="cat"] .k-hearts,#kitty-live[data-state="tap"] .k-hearts{display:block}
-  /* 腮红随情绪加深 */
-  #kitty-live .k-blush{opacity:.62;transition:opacity .25s}
-  #kitty-live[data-state="tap"] .k-blush,#kitty-live[data-state="cat"] .k-blush,
-  #kitty-live[data-state="ok"] .k-blush,#kitty-live[data-state="daily"] .k-blush{opacity:1}
-  #kitty-live[data-state="fail"] .k-blush,#kitty-live[data-state="sleep"] .k-blush{opacity:.38}
-  /* 动作：软弹呼吸 + 挤压拉伸 */
-  #kitty-live .k-cat{transform-origin:70px 114px}
-  #kitty-live[data-state="idle"] .k-cat{animation:k-breathe 3.2s ease-in-out infinite}
-  #kitty-live[data-state="sleep"] .k-cat{animation:k-breathe 4.8s ease-in-out infinite}
-  #kitty-live[data-state="fail"] .k-cat{animation:k-sulk 2.1s ease-in-out 1}
-  #kitty-live[data-state="yawn"] .k-cat{animation:k-stretch 2.1s ease-in-out 1}
-  #kitty-live[data-state="tap"] .k-cat{animation:k-wiggle .5s ease-in-out 3}
-  @keyframes k-breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.6px) scale(1.016,.986)}}
-  @keyframes k-sulk{0%{transform:translateY(0)}25%,75%{transform:translateY(2.5px) scale(1.02,.965) rotate(-1.2deg)}100%{transform:translateY(0)}}
-  @keyframes k-stretch{0%,100%{transform:scale(1,1)}35%,65%{transform:scale(.97,1.045) translateY(-2px)}}
-  @keyframes k-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-3.4deg) translateY(-2px)}70%{transform:rotate(3.4deg) translateY(-2px)}}
-  #kitty-live[data-state="ok"] .k-cat,#kitty-live[data-state="new"] .k-cat{animation:k-hop .55s cubic-bezier(.34,1.6,.5,1) 3}
-  #kitty-live[data-state="cat"] .k-cat{animation:k-jump .52s cubic-bezier(.34,1.6,.5,1) 6}
-  #kitty-live[data-state="daily"] .k-cat{animation:k-jump .52s cubic-bezier(.34,1.6,.5,1) 7}
-  #kitty-live[data-state="combo"] .k-cat{animation:k-bob .34s ease-in-out 7}
-  @keyframes k-hop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(1.5px) scale(1.05,.93)}55%{transform:translateY(-8px) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.95)}}
-  @keyframes k-jump{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}25%{transform:translateY(2px) scale(1.06,.92)}55%{transform:translateY(-15px) rotate(-3.5deg) scale(.95,1.06)}80%{transform:translateY(-3px) rotate(3deg) scale(1.03,.97)}}
-  @keyframes k-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(.98,1.03)}}
-  /* 蓬松尾巴摇 */
-  #kitty-live .k-tail{transform-origin:102px 104px;animation:k-wag 2.4s ease-in-out infinite}
-  #kitty-live[data-state="cat"] .k-tail,#kitty-live[data-state="daily"] .k-tail,
-  #kitty-live[data-state="tap"] .k-tail{animation-duration:.65s}
-  #kitty-live[data-state="sleep"] .k-tail{animation-duration:5.2s}
-  #kitty-live[data-state="fail"] .k-tail{animation-duration:4s}
-  @keyframes k-wag{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
-  /* 圆耳朵：平时偶尔抖，兴奋竖起，失败耷拉 */
-  #kitty-live .k-ear-l{transform-origin:44px 32px;animation:k-twitch-l 5.6s ease-in-out infinite}
-  #kitty-live .k-ear-r{transform-origin:96px 32px;animation:k-twitch-r 7.1s ease-in-out infinite}
-  @keyframes k-twitch-l{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-7deg)}94%{transform:rotate(3deg)}97%{transform:rotate(-4deg)}}
-  @keyframes k-twitch-r{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(7deg)}96%{transform:rotate(-3deg)}}
+  #kitty-live[data-state="sleep"] .k-zzz{display:block}
+  #kitty-live[data-state="daily"] .k-confetti{display:block}
+  #kitty-live[data-state="cat"] .k-hearts{display:block}
+  /* 动作 */
+  #kitty-live .k-cat{transform-origin:60px 92px}
+  #kitty-live[data-state="idle"] .k-cat{animation:k-breathe 3.4s ease-in-out infinite}
+  #kitty-live[data-state="sleep"] .k-cat{animation:k-breathe 4.6s ease-in-out infinite}
+  @keyframes k-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+  #kitty-live[data-state="ok"] .k-cat,#kitty-live[data-state="new"] .k-cat{animation:k-hop .55s var(--ease) 2}
+  #kitty-live[data-state="cat"] .k-cat{animation:k-jump .5s var(--ease) 5}
+  #kitty-live[data-state="daily"] .k-cat{animation:k-jump .5s var(--ease) 6}
+  #kitty-live[data-state="combo"] .k-cat{animation:k-bob .34s ease-in-out 6}
+  @keyframes k-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}}
+  @keyframes k-jump{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-3deg)}70%{transform:translateY(-4px) rotate(3deg)}}
+  @keyframes k-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  #kitty-live .k-tail{transform-origin:96px 84px;animation:k-wag 2.6s ease-in-out infinite}
+  #kitty-live[data-state="cat"] .k-tail,#kitty-live[data-state="daily"] .k-tail{animation-duration:.7s}
+  #kitty-live[data-state="sleep"] .k-tail{animation-duration:5s}
+  @keyframes k-wag{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+  #kitty-live .k-ear-l{transform-origin:36px 34px}#kitty-live .k-ear-r{transform-origin:84px 34px}
   #kitty-live[data-state="ok"] .k-ear-l,#kitty-live[data-state="cat"] .k-ear-l,
-  #kitty-live[data-state="daily"] .k-ear-l,#kitty-live[data-state="combo"] .k-ear-l,
-  #kitty-live[data-state="tap"] .k-ear-l,#kitty-live[data-state="new"] .k-ear-l{animation:k-perk-l .5s var(--ease) 4}
+  #kitty-live[data-state="daily"] .k-ear-l,#kitty-live[data-state="combo"] .k-ear-l{animation:k-perk-l .5s var(--ease) 3}
   #kitty-live[data-state="ok"] .k-ear-r,#kitty-live[data-state="cat"] .k-ear-r,
-  #kitty-live[data-state="daily"] .k-ear-r,#kitty-live[data-state="combo"] .k-ear-r,
-  #kitty-live[data-state="tap"] .k-ear-r,#kitty-live[data-state="new"] .k-ear-r{animation:k-perk-r .5s var(--ease) 4}
-  #kitty-live[data-state="fail"] .k-ear-l,#kitty-live[data-state="sleep"] .k-ear-l{animation:none;transform:rotate(-17deg)}
-  #kitty-live[data-state="fail"] .k-ear-r,#kitty-live[data-state="sleep"] .k-ear-r{animation:none;transform:rotate(17deg)}
-  @keyframes k-perk-l{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg) translateY(-2.5px)}}
-  @keyframes k-perk-r{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg) translateY(-2.5px)}}
-  /* 眨眼 / 星星眼转 / 爱心眼跳 */
-  #kitty-live[data-state="idle"] .k-eyes-normal{transform-origin:70px 57px;animation:k-blink 4.6s ease-in-out infinite}
-  @keyframes k-blink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}97%{transform:scaleY(1)}}
-  #kitty-live .k-eyes-star{transform-origin:70px 57px;animation:k-star-pulse .45s ease-in-out infinite alternate}
-  @keyframes k-star-pulse{from{transform:scale(.92) rotate(-4deg)}to{transform:scale(1.1) rotate(4deg)}}
-  #kitty-live .k-eyes-heart{transform-origin:70px 57px;animation:k-heart-pulse .42s ease-in-out infinite alternate}
-  @keyframes k-heart-pulse{from{transform:scale(.9)}to{transform:scale(1.13)}}
-  /* 短爪挥手 / 鼓掌 */
-  #kitty-live .k-pawup{transform-origin:104px 88px;animation:k-wave .42s ease-in-out 6}
-  @keyframes k-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-19deg)}}
-  #kitty-live .k-clap-l{transform-origin:30px 92px;animation:k-clap-l .28s ease-in-out 10}
-  #kitty-live .k-clap-r{transform-origin:110px 92px;animation:k-clap-r .28s ease-in-out 10}
-  @keyframes k-clap-l{0%,100%{transform:rotate(0)}50%{transform:rotate(23deg) translate(5px,-4px)}}
-  @keyframes k-clap-r{0%,100%{transform:rotate(0)}50%{transform:rotate(-23deg) translate(-5px,-4px)}}
-  /* 睡觉泡泡 + Zzz */
-  #kitty-live .k-sleep-bubble{transform-origin:101px 66px;animation:k-nose-bubble 2.4s ease-in-out infinite}
-  @keyframes k-nose-bubble{0%,100%{transform:scale(.55);opacity:.45}55%{transform:scale(1.18);opacity:.9}}
+  #kitty-live[data-state="daily"] .k-ear-r,#kitty-live[data-state="combo"] .k-ear-r{animation:k-perk-r .5s var(--ease) 3}
+  #kitty-live[data-state="fail"] .k-ear-l{transform:rotate(-16deg)}
+  #kitty-live[data-state="fail"] .k-ear-r{transform:rotate(16deg)}
+  @keyframes k-perk-l{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg) translateY(-2px)}}
+  @keyframes k-perk-r{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg) translateY(-2px)}}
+  #kitty-live[data-state="idle"] .k-eyes-normal{transform-origin:60px 52px;animation:k-blink 4.8s ease-in-out infinite}
+  @keyframes k-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  #kitty-live .k-pawup{transform-origin:94px 78px;animation:k-wave .45s ease-in-out 4}
+  @keyframes k-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+  #kitty-live .k-clap-l{transform-origin:26px 80px;animation:k-clap-l .3s ease-in-out 8}
+  #kitty-live .k-clap-r{transform-origin:94px 80px;animation:k-clap-r .3s ease-in-out 8}
+  @keyframes k-clap-l{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg) translate(4px,-3px)}}
+  @keyframes k-clap-r{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg) translate(-4px,-3px)}}
   #kitty-live .k-zzz text{animation:k-zzz 2.4s ease-in-out infinite}
   #kitty-live .k-zzz text:nth-child(2){animation-delay:.7s}
   #kitty-live .k-zzz text:nth-child(3){animation-delay:1.4s}
-  @keyframes k-zzz{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes k-zzz{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-7px)}}
   #kitty-live .k-confetti>*{animation:k-confetti 1.15s ease-in infinite}
   #kitty-live .k-confetti>*:nth-child(2n){animation-delay:.25s}
   #kitty-live .k-confetti>*:nth-child(3n){animation-delay:.5s}
-  @keyframes k-confetti{0%{opacity:0;transform:translateY(-6px) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translateY(28px) rotate(220deg)}}
-  #kitty-live .k-hearts>*{animation:k-heart 1.25s ease-out infinite}
+  @keyframes k-confetti{0%{opacity:0;transform:translateY(-6px) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translateY(26px) rotate(200deg)}}
+  #kitty-live .k-hearts>*{animation:k-heart 1.3s ease-out infinite}
   #kitty-live .k-hearts>*:nth-child(2){animation-delay:.4s}
   #kitty-live .k-hearts>*:nth-child(3){animation-delay:.8s}
-  @keyframes k-heart{0%{opacity:0;transform:translateY(6px) scale(.65)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1.15)}}
-  #kitty-live .k-sparkles>*{animation:k-sparkle .8s ease-in-out infinite alternate}
-  #kitty-live .k-sparkles>*:nth-child(2){animation-delay:.25s}
-  #kitty-live .k-sparkles>*:nth-child(3){animation-delay:.5s}
-  @keyframes k-sparkle{from{opacity:.25;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1.2) rotate(35deg)}}
-  #kitty-live .k-float-heart{position:absolute;right:16px;bottom:56px;font-size:18px;pointer-events:none;
+  @keyframes k-heart{0%{opacity:0;transform:translateY(5px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.1)}}
+  #kitty-live .k-float-heart{position:absolute;right:16px;bottom:52px;font-size:17px;pointer-events:none;
     animation:k-heart 1.1s ease-out forwards}
-  #kitty-reopen{position:fixed;left:14px;z-index:90;width:50px;height:50px;border-radius:50%;
+  #kitty-reopen{position:fixed;left:14px;z-index:90;width:48px;height:48px;border-radius:50%;
     bottom:calc(72px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    border:1.5px solid var(--line-strong);background:linear-gradient(180deg,#fff7ee,#ffe3ec);
-    box-shadow:var(--shadow-2);font-size:24px;display:grid;place-items:center;padding:0}
+    border:1.5px solid var(--line-strong);background:var(--panel);box-shadow:var(--shadow-2);
+    font-size:23px;display:grid;place-items:center;padding:0}
   #kitty-reopen[hidden]{display:none !important}
   #kitty-reopen .k-dot{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;
     background:#e23b3b;border:2px solid var(--panel)}
   body.rm #kitty-live *,body.rm #kitty-reopen *{animation:none !important}
   @media (prefers-reduced-motion:reduce){#kitty-live *{animation:none !important}}
   @media (max-width:820px){
-    #kitty-live{width:128px;left:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
-    #kitty-live .k-bubble{font-size:11.5px;padding:6px 9px;margin:0 2px 6px;border-radius:14px}
-    #kitty-live .k-bubble::after{left:26px}
+    #kitty-live{width:118px;left:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    #kitty-live .k-bubble{font-size:11.5px;padding:6px 9px;margin:0 2px 6px;border-radius:12px}
+    #kitty-live .k-bubble::after{left:24px}
     #kitty-live .k-name{display:none}
     #kitty-live .k-head{padding:6px 7px 0}
-    #kitty-live .k-badge{width:28px;height:28px;font-size:15px;top:30px;right:5px}
+    #kitty-live .k-badge{width:27px;height:27px;font-size:14px;top:30px;right:5px}
     #kitty-live .k-close{width:24px;height:24px}
-    #kitty-reopen{left:10px;width:46px;height:46px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    #kitty-reopen{left:10px;width:44px;height:44px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   }
 
   /* ---------- DLC 商店 ---------- */
@@ -1474,6 +1434,63 @@
   .dlc-card .ach-prog-track{margin-top:6px}
   .dlc-toggle{margin-top:14px;justify-content:center;text-align:center}
   .dlc-note{margin:10px 2px 0;color:var(--faint);font-size:12px;line-height:1.6}
+  /* ---------- 全服首发现 ---------- */
+  #fd-overlay{z-index:150}
+  #fd-banner{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));z-index:170;
+    width:min(92vw,500px);visibility:hidden;
+    transform:translate(-50%,-160%);opacity:0;pointer-events:none;cursor:pointer;
+    display:flex;align-items:center;gap:14px;max-width:min(92vw,500px);text-align:left;
+    padding:13px 20px 13px 14px;border-radius:18px;font-family:inherit;color:var(--text);
+    background:linear-gradient(180deg,rgba(46,36,14,.98),rgba(30,24,10,.98));
+    border:1.5px solid rgba(233,188,95,.85);
+    box-shadow:var(--shadow-3),0 0 54px rgba(233,188,95,.4);
+    transition:transform .45s var(--ease),opacity .35s var(--ease)}
+  #fd-banner.show{transform:translate(-50%,0);opacity:1;pointer-events:auto;visibility:visible}
+  #fd-banner>span:last-child{flex:1;min-width:0}
+  #fd-banner .fd-emo{width:52px;height:52px;font-size:30px;border-radius:50%;flex:none;
+    display:grid;place-items:center;background:rgba(233,188,95,.16);
+    border:1.5px solid rgba(233,188,95,.65)}
+  #fd-banner .fd-tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--accent)}
+  #fd-banner .fd-name{font-size:17px;font-weight:900;margin-top:2px;color:#fdf6e0}
+  #fd-banner .fd-desc{font-size:12.5px;color:#e6d9b8;margin-top:1px;line-height:1.5}
+  body.rm #fd-banner{transition:none}
+  @media (prefers-reduced-motion:reduce){#fd-banner{transition:none}}
+  .fd-mode{margin-top:6px}
+  .fd-nick-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .fd-nick-label{font-size:13.5px;font-weight:900}
+  .fd-nick-input{flex:1;min-width:140px;min-height:46px;border-radius:12px;padding:10px 13px;
+    background:var(--panel-2);border:1px solid var(--line-strong);color:var(--text);
+    font-size:15px;font-family:inherit}
+  @media (max-width:520px){.fd-nick-label{flex:1 1 100%}}
+  .fd-nick-input:focus{border-color:var(--line-strong);outline:none;box-shadow:0 0 0 2px rgba(233,188,95,.35)}
+  .fd-nick-save{min-height:46px}
+  .fd-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13.5px}
+  .fd-stats b{font-family:var(--mono);color:var(--accent);font-size:16px}
+  .fd-sec{margin:20px 0 10px;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--faint)}
+  .fd-hunters{display:flex;flex-wrap:wrap;gap:7px}
+  .fd-hunter{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;
+    font-size:13px;font-weight:700;color:var(--text)}
+  .fd-hunter b{color:var(--accent);font-family:var(--mono)}
+  .fd-list{display:grid;gap:7px;max-height:46dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+  .fd-row{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--line)}
+  .fd-row.mine{border-color:rgba(233,188,95,.65);background:rgba(233,188,95,.09)}
+  .fd-row .emo{width:38px;height:38px;font-size:22px;border-radius:10px;flex:none;
+    background:var(--panel-2);border:1px solid var(--line)}
+  .fd-row-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .fd-row-main b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fd-row-sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fd-row-badge{font-size:17px;flex:none}
+  .fd-empty{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+  #detail-fd{margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .fd-detail-badge{display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;
+    border:1px solid rgba(233,188,95,.65);background:rgba(233,188,95,.12);
+    color:var(--accent);font-size:12.5px;font-weight:800}
+  .fd-detail-badge.pending{border-color:var(--line-strong);background:var(--panel-2);color:var(--muted)}
+  .fd-detail-none{color:var(--faint);font-size:12.5px}
+  .fd-claim-btn{min-height:38px;padding:7px 15px;font-size:13px}
+  .set-fd-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .set-fd-ctl .fd-nick-input{min-width:130px}
 </style>
 
 </head>
@@ -1603,168 +1620,96 @@
       <button class="k-close" id="kitty-close" type="button" aria-label="收起 kitty 直播">×</button>
     </div>
     <button class="k-stage" id="kitty-stage" type="button" aria-label="摸摸 kitty">
-    <svg viewBox="0 0 140 124" aria-hidden="true">
-      <defs>
-        <clipPath id="k-head-clip"><ellipse cx="70" cy="57" rx="47" ry="41"/></clipPath>
-        <radialGradient id="k-iris" cx="38%" cy="32%" r="80%">
-          <stop offset="0%" stop-color="#e6f28a"/><stop offset="55%" stop-color="#b9c94e"/>
-          <stop offset="100%" stop-color="#7d9426"/>
-        </radialGradient>
-        <radialGradient id="k-fur" cx="50%" cy="34%" r="85%">
-          <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f6f1e6"/>
-        </radialGradient>
-      </defs>
+    <svg viewBox="0 0 120 104" aria-hidden="true">
+      <defs><clipPath id="k-head-clip"><circle cx="60" cy="52" r="33"/></clipPath></defs>
       <g class="k-cat">
-        <!-- 蓬松条纹尾巴 -->
-        <g class="k-tail">
-          <path d="M100 104 q29 -2 28 -30 q0 -17 -12 -22" fill="none" stroke="#3a3a34" stroke-width="19" stroke-linecap="round"/>
-          <path d="M100 104 q29 -2 28 -30 q0 -17 -12 -22" fill="none" stroke="#f3eee1" stroke-width="15" stroke-linecap="round"/>
-          <path d="M120 62 q6 5 6 13 M112 86 q8 1 13 -4 M116 52 q-3 -3 -6 -4" fill="none" stroke="#4a463e" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <!-- 小身体 -->
-        <ellipse cx="70" cy="107" rx="39" ry="15" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.6"/>
-        <path d="M40 101 q8 -6 16 -4 q-2 8 -10 9 q-6 0 -6 -5z" fill="#4a463e" opacity=".85"/>
-        <!-- 圆耳朵（左耳深色花纹，内耳粉） -->
-        <g class="k-ear-l">
-          <path d="M34 40 C25 18 29 5 42 6 C55 7 59 20 57 34 Q45 27 34 40z" fill="#4a463e" stroke="#3a3a34" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M38 33 C33 20 35 12 42 12 C49 12 52 20 51 29 Q44 25 38 33z" fill="#f7b8cb"/>
-          <path d="M40 16 q-1 5 1 9" stroke="#e58aa5" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g>
-        <g class="k-ear-r">
-          <path d="M106 40 C115 18 111 5 98 6 C85 7 81 20 83 34 Q95 27 106 40z" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M102 33 C107 20 105 12 98 12 C91 12 88 20 89 29 Q96 25 102 33z" fill="#f7b8cb"/>
-          <path d="M100 16 q1 5 -1 9" stroke="#e58aa5" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- 大头圆脸 -->
-        <ellipse cx="70" cy="57" rx="47" ry="41" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.6"/>
+        <path class="k-tail" d="M94 86 q20 -2 18 -20 q-1 -10 -9 -13" fill="none" stroke="#e8e4da" stroke-width="9" stroke-linecap="round"/>
+        <path class="k-tail" d="M104 58 q4 6 2 13 M97 74 q7 1 12 -3" fill="none" stroke="#4a463e" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="90" rx="34" ry="13" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.4"/>
+        <path d="M38 84 q6 -5 13 -3 q-2 6 -8 7 q-5 0 -5 -4z" fill="#4a463e" opacity=".85"/>
+        <g class="k-ear-l"><path d="M34 36 L28 12 L52 24 Z" fill="#4a463e" stroke="#3a3a34" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M36 31 L33 19 L45 25 Z" fill="#f2b8c6"/></g>
+        <g class="k-ear-r"><path d="M86 36 L92 12 L68 24 Z" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M84 31 L87 19 L75 25 Z" fill="#f2b8c6"/></g>
+        <circle cx="60" cy="52" r="33" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.4"/>
         <g clip-path="url(#k-head-clip)">
-          <path d="M20 50 Q22 13 62 13 Q80 13 87 27 Q68 33 52 28 Q33 23 20 50z" fill="#4a463e"/>
-          <path d="M42 19 q3 7 1 13 M54 17 q3 6 2 12 M66 18 q2 5 1 10" stroke="#2e2c26" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <ellipse cx="101" cy="79" rx="14" ry="10" transform="rotate(-18 101 79)" fill="#c9a877" opacity=".8"/>
+          <path d="M24 44 q2 -22 24 -26 q14 -2 20 6 q-8 4 -18 3 q-14 -1 -26 17z" fill="#4a463e"/>
+          <path d="M40 22 q3 6 1 11 M50 20 q3 5 2 10" stroke="#2e2c26" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="82" cy="70" rx="10" ry="7" fill="#c9a877" opacity=".8"/>
         </g>
-        <!-- 头顶小呆毛 + 脸颊绒毛 -->
-        <path d="M64 17 q2 -8 8 -9 q-1 6 3 9" fill="none" stroke="#3a3a34" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M25 66 l-7 3 7 3 M115 66 l7 3 -7 3" fill="none" stroke="#3a3a34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- 粉色腮红 -->
-        <g class="k-blush">
-          <ellipse cx="37" cy="76" rx="10.5" ry="6" fill="#f6a8bf"/>
-          <ellipse cx="103" cy="76" rx="10.5" ry="6" fill="#f6a8bf"/>
-          <path d="M32 73 l3 5 M38 72 l3 6 M99 72 l3 6 M105 73 l3 5" stroke="#e57f9f" stroke-width="1.8" stroke-linecap="round"/>
-        </g>
-        <!-- 超大黄绿眼 -->
         <g class="k-eyes k-eyes-normal">
-          <ellipse cx="52" cy="57" rx="10.5" ry="12.5" fill="url(#k-iris)" stroke="#3a3a34" stroke-width="2"/>
-          <ellipse cx="88" cy="57" rx="10.5" ry="12.5" fill="url(#k-iris)" stroke="#3a3a34" stroke-width="2"/>
-          <ellipse cx="52" cy="58" rx="4.8" ry="7.6" fill="#22241c"/>
-          <ellipse cx="88" cy="58" rx="4.8" ry="7.6" fill="#22241c"/>
-          <circle cx="48.4" cy="52.4" r="3.3" fill="#fff"/><circle cx="84.4" cy="52.4" r="3.3" fill="#fff"/>
-          <circle cx="55.6" cy="62.4" r="1.7" fill="#fff" opacity=".95"/><circle cx="91.6" cy="62.4" r="1.7" fill="#fff" opacity=".95"/>
-          <path d="M43 46 q-2 -3 -5 -4 M97 46 q2 -3 5 -4" stroke="#3a3a34" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="47" cy="52" rx="6.4" ry="7.4" fill="#b9c94e" stroke="#3a3a34" stroke-width="1.8"/>
+          <ellipse cx="73" cy="52" rx="6.4" ry="7.4" fill="#b9c94e" stroke="#3a3a34" stroke-width="1.8"/>
+          <ellipse cx="47" cy="52" rx="2.1" ry="5" fill="#22241c"/><ellipse cx="73" cy="52" rx="2.1" ry="5" fill="#22241c"/>
+          <circle cx="45" cy="48.5" r="1.7" fill="#fff"/><circle cx="71" cy="48.5" r="1.7" fill="#fff"/>
         </g>
-        <g class="k-eyes k-eyes-happy" fill="none" stroke="#3a3a34" stroke-width="4" stroke-linecap="round">
-          <path d="M41 60 q11 -13 22 0"/><path d="M77 60 q11 -13 22 0"/>
-        </g>
-        <g class="k-eyes k-eyes-heart" fill="#ef6f9c" stroke="#c94f78" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M52 66 C38 54 42 40 52 46 C62 40 66 54 52 66z"/>
-          <path d="M88 66 C74 54 78 40 88 46 C98 40 102 54 88 66z"/>
-          <circle cx="47" cy="50" r="2.2" fill="#fff" stroke="none"/><circle cx="83" cy="50" r="2.2" fill="#fff" stroke="none"/>
+        <g class="k-eyes k-eyes-happy" fill="none" stroke="#3a3a34" stroke-width="3" stroke-linecap="round">
+          <path d="M40 54 q7 -8 14 0"/><path d="M66 54 q7 -8 14 0"/>
         </g>
         <g class="k-eyes k-eyes-roll">
-          <ellipse cx="52" cy="57" rx="10.5" ry="12.5" fill="#fff" stroke="#3a3a34" stroke-width="2"/>
-          <ellipse cx="88" cy="57" rx="10.5" ry="12.5" fill="#fff" stroke="#3a3a34" stroke-width="2"/>
-          <circle cx="47" cy="48.5" r="4.6" fill="url(#k-iris)" stroke="#3a3a34" stroke-width="1.4"/>
-          <circle cx="83" cy="48.5" r="4.6" fill="url(#k-iris)" stroke="#3a3a34" stroke-width="1.4"/>
-          <circle cx="47" cy="48.5" r="2" fill="#22241c"/><circle cx="83" cy="48.5" r="2" fill="#22241c"/>
-          <path d="M40 44 l24 4 M76 48 l24 -4" stroke="#3a3a34" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="47" cy="52" rx="6.4" ry="7.4" fill="#fff" stroke="#3a3a34" stroke-width="1.8"/>
+          <ellipse cx="73" cy="52" rx="6.4" ry="7.4" fill="#fff" stroke="#3a3a34" stroke-width="1.8"/>
+          <circle cx="44" cy="46.5" r="3" fill="#b9c94e" stroke="#3a3a34" stroke-width="1.2"/>
+          <circle cx="70" cy="46.5" r="3" fill="#b9c94e" stroke="#3a3a34" stroke-width="1.2"/>
+          <path d="M39 43 l16 3 M65 46 l16 -3" stroke="#3a3a34" stroke-width="2.6" stroke-linecap="round"/>
         </g>
-        <g class="k-eyes k-eyes-star" fill="#f2b23e" stroke="#b97a14" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M52 42 l4.4 9.4 10.2 1.2 -7.5 7 2 10 -9.1 -5 -9.1 5 2 -10 -7.5 -7 10.2 -1.2z"/>
-          <path d="M88 42 l4.4 9.4 10.2 1.2 -7.5 7 2 10 -9.1 -5 -9.1 5 2 -10 -7.5 -7 10.2 -1.2z"/>
-          <circle cx="48.5" cy="52" r="2" fill="#fff" stroke="none"/><circle cx="84.5" cy="52" r="2" fill="#fff" stroke="none"/>
+        <g class="k-eyes k-eyes-star" fill="#e9a13b" stroke="#3a3a34" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M47 43 l2.8 6 6.5.7 -4.8 4.4 1.3 6.4 -5.8 -3.3 -5.8 3.3 1.3 -6.4 -4.8 -4.4 6.5 -.7z"/>
+          <path d="M73 43 l2.8 6 6.5.7 -4.8 4.4 1.3 6.4 -5.8 -3.3 -5.8 3.3 1.3 -6.4 -4.8 -4.4 6.5 -.7z"/>
         </g>
-        <g class="k-eyes k-eyes-sleep" fill="none" stroke="#3a3a34" stroke-width="4" stroke-linecap="round">
-          <path d="M41 57 q11 8 22 0"/><path d="M77 57 q11 8 22 0"/>
-          <path d="M43 63 l-3 3 M97 63 l3 3" stroke-width="2.6"/>
+        <g class="k-eyes k-eyes-sleep" fill="none" stroke="#3a3a34" stroke-width="3" stroke-linecap="round">
+          <path d="M40 52 q7 5 14 0"/><path d="M66 52 q7 5 14 0"/>
         </g>
-        <g class="k-eyes k-eyes-yawn" fill="none" stroke="#3a3a34" stroke-width="4" stroke-linecap="round">
-          <path d="M41 54 q11 10 22 0"/><path d="M77 54 q11 10 22 0"/>
-          <path d="M38 64 q-3 6 1 8 q4 -2 2 -8z" fill="#9fd4e8" stroke="#6aa9c4" stroke-width="1.4"/>
+        <path d="M56.5 62 h7 l-3.5 4z" fill="#e58aa5" stroke="#3a3a34" stroke-width="1.4" stroke-linejoin="round"/>
+        <g class="k-mouth k-mouth-smile" fill="none" stroke="#3a3a34" stroke-width="2.4" stroke-linecap="round">
+          <path d="M60 66 q0 5 -6 5 M60 66 q0 5 6 5"/>
         </g>
-        <!-- 小粉鼻 -->
-        <path d="M64.5 70 q5.5 -3 11 0 q-1.5 6 -5.5 6 q-4 0 -5.5 -6z" fill="#f28bab" stroke="#c94f78" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="67.6" cy="71.4" r="1.5" fill="#ffd9e4"/>
-        <!-- ω 嘴 / 嘟嘴 / 张嘴 / 哈欠 -->
-        <g class="k-mouth k-mouth-smile" fill="none" stroke="#3a3a34" stroke-width="2.8" stroke-linecap="round">
-          <path d="M70 76 q0 7 -7.5 7 q-6.5 0 -6.5 -6 M70 76 q0 7 7.5 7 q6.5 0 6.5 -6"/>
-        </g>
-        <path class="k-mouth k-mouth-pout" d="M62 82 q4 -4 8 0 q4 4 8 0" fill="none" stroke="#3a3a34" stroke-width="2.8" stroke-linecap="round"/>
-        <path class="k-mouth k-mouth-sleep" d="M66 82 q4 3.4 8 0" fill="none" stroke="#3a3a34" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="k-mouth k-mouth-flat" d="M54 70 h12" stroke="#3a3a34" stroke-width="2.4" stroke-linecap="round"/>
         <g class="k-mouth k-mouth-meow">
-          <ellipse cx="70" cy="83" rx="7.5" ry="6.4" fill="#8a4a56" stroke="#3a3a34" stroke-width="2"/>
-          <ellipse cx="70" cy="86" rx="4.6" ry="2.8" fill="#f6a8bf"/>
-          <path d="M64.5 78.4 l1.8 3.6 M75.5 78.4 l-1.8 3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="71" rx="6" ry="5" fill="#8a4a56" stroke="#3a3a34" stroke-width="1.8"/>
+          <ellipse cx="60" cy="73.4" rx="3.6" ry="2.2" fill="#f2a7bb"/>
         </g>
         <g class="k-mouth k-mouth-yawn">
-          <ellipse cx="70" cy="84" rx="10" ry="9" fill="#8a4a56" stroke="#3a3a34" stroke-width="2"/>
-          <ellipse cx="70" cy="88.4" rx="6.2" ry="3.8" fill="#f6a8bf"/>
-          <path d="M62.5 77.6 l2.4 4.4 M77.5 77.6 l-2.4 4.4" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="60" cy="72" rx="8" ry="7" fill="#8a4a56" stroke="#3a3a34" stroke-width="1.8"/>
+          <ellipse cx="60" cy="75.4" rx="5" ry="3" fill="#f2a7bb"/>
+          <path d="M54 66.5 l2 3.4 M66 66.5 l-2 3.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
         </g>
-        <!-- 短胡须 -->
-        <g stroke="#b3aa99" stroke-width="2" stroke-linecap="round" fill="none">
-          <path d="M34 68 q-10 -2 -17 -6 M35 74 q-10 1 -16 5 M106 68 q10 -2 17 -6 M105 74 q10 1 16 5"/>
+        <g stroke="#9a958a" stroke-width="1.7" stroke-linecap="round">
+          <path d="M30 60 L14 57 M31 66 L16 68 M90 60 L106 57 M89 66 L104 68"/>
         </g>
-        <!-- 睡觉鼻泡 -->
-        <g class="k-sleep-bubble">
-          <circle cx="101" cy="66" r="8" fill="#cfe9f7" opacity=".75" stroke="#8fc3dd" stroke-width="1.6"/>
-          <circle cx="98" cy="62.6" r="2.4" fill="#fff" opacity=".95"/>
-        </g>
-        <!-- 短爪 + 粉肉垫 -->
-        <g>
-          <ellipse cx="47" cy="113" rx="14" ry="8.5" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.4"/>
-          <ellipse cx="93" cy="113" rx="14" ry="8.5" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.4"/>
-          <ellipse cx="47" cy="115" rx="4.6" ry="3.4" fill="#f6a8bf"/>
-          <ellipse cx="93" cy="115" rx="4.6" ry="3.4" fill="#f6a8bf"/>
-          <circle cx="39.5" cy="110" r="2.1" fill="#f6a8bf"/><circle cx="47" cy="108.6" r="2.1" fill="#f6a8bf"/><circle cx="54.5" cy="110" r="2.1" fill="#f6a8bf"/>
-          <circle cx="85.5" cy="110" r="2.1" fill="#f6a8bf"/><circle cx="93" cy="108.6" r="2.1" fill="#f6a8bf"/><circle cx="100.5" cy="110" r="2.1" fill="#f6a8bf"/>
-        </g>
-        <!-- 举爪 -->
+        <ellipse cx="42" cy="95" rx="10" ry="6" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.2"/>
+        <ellipse cx="78" cy="95" rx="10" ry="6" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.2"/>
+        <path d="M38 92 v4 M43 92 v4 M74 92 v4 M79 92 v4" stroke="#c9c4b8" stroke-width="1.8" stroke-linecap="round"/>
         <g class="k-pawup">
-          <path d="M100 102 q16 -6 17 -24" fill="none" stroke="#3a3a34" stroke-width="15" stroke-linecap="round"/>
-          <path d="M100 102 q16 -6 17 -24" fill="none" stroke="#fdfaf2" stroke-width="11" stroke-linecap="round"/>
-          <circle cx="118" cy="70" r="13" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.4"/>
-          <ellipse cx="118" cy="74" rx="5.6" ry="4.4" fill="#f6a8bf"/>
-          <circle cx="109.5" cy="64" r="2.7" fill="#f6a8bf"/><circle cx="118" cy="61.5" r="2.7" fill="#f6a8bf"/><circle cx="126.5" cy="64" r="2.7" fill="#f6a8bf"/>
+          <path d="M86 88 q12 -4 12 -18" fill="none" stroke="#fdfdf8" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="98" cy="64" r="10" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.2"/>
+          <ellipse cx="98" cy="67" rx="4.4" ry="3.6" fill="#f2a7bb"/>
+          <circle cx="91.5" cy="59" r="2.2" fill="#f2a7bb"/><circle cx="98" cy="57" r="2.2" fill="#f2a7bb"/><circle cx="104.5" cy="59" r="2.2" fill="#f2a7bb"/>
         </g>
-        <!-- 鼓掌双爪 -->
         <g class="k-clap">
-          <g class="k-clap-l"><circle cx="18" cy="82" r="12.5" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.4"/>
-            <ellipse cx="18" cy="86" rx="5.4" ry="4.2" fill="#f6a8bf"/>
-            <circle cx="10" cy="76" r="2.6" fill="#f6a8bf"/><circle cx="18" cy="73.5" r="2.6" fill="#f6a8bf"/><circle cx="26" cy="76" r="2.6" fill="#f6a8bf"/></g>
-          <g class="k-clap-r"><circle cx="122" cy="82" r="12.5" fill="url(#k-fur)" stroke="#3a3a34" stroke-width="2.4"/>
-            <ellipse cx="122" cy="86" rx="5.4" ry="4.2" fill="#f6a8bf"/>
-            <circle cx="114" cy="76" r="2.6" fill="#f6a8bf"/><circle cx="122" cy="73.5" r="2.6" fill="#f6a8bf"/><circle cx="130" cy="76" r="2.6" fill="#f6a8bf"/></g>
+          <g class="k-clap-l"><circle cx="24" cy="72" r="9.5" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.2"/>
+            <ellipse cx="24" cy="75" rx="4.2" ry="3.4" fill="#f2a7bb"/>
+            <circle cx="18" cy="67" r="2.1" fill="#f2a7bb"/><circle cx="24" cy="65" r="2.1" fill="#f2a7bb"/><circle cx="30" cy="67" r="2.1" fill="#f2a7bb"/></g>
+          <g class="k-clap-r"><circle cx="96" cy="72" r="9.5" fill="#fdfdf8" stroke="#3a3a34" stroke-width="2.2"/>
+            <ellipse cx="96" cy="75" rx="4.2" ry="3.4" fill="#f2a7bb"/>
+            <circle cx="90" cy="67" r="2.1" fill="#f2a7bb"/><circle cx="96" cy="65" r="2.1" fill="#f2a7bb"/><circle cx="102" cy="67" r="2.1" fill="#f2a7bb"/></g>
         </g>
         <g class="k-zzz" fill="#8a93b8" font-family="var(--mono)" font-weight="700">
-          <text x="106" y="40" font-size="13">z</text><text x="116" y="29" font-size="16">z</text><text x="127" y="16" font-size="19">Z</text>
+          <text x="88" y="34" font-size="13">z</text><text x="97" y="24" font-size="16">z</text><text x="107" y="12" font-size="19">Z</text>
         </g>
-        <g class="k-hearts" fill="#ef6f9c">
-          <path d="M16 44 C6 34 10 22 16 28 C22 22 26 34 16 44z"/>
-          <path d="M124 40 C115 31 118 21 124 26 C130 21 133 31 124 40z"/>
-          <path d="M70 14 C63 6 66 -2 70 2 C74 -2 77 6 70 14z"/>
-        </g>
-        <g class="k-sparkles" fill="#f2b23e">
-          <path d="M16 30 l2.2 6 6 2.2 -6 2.2 -2.2 6 -2.2 -6 -6 -2.2 6 -2.2z"/>
-          <path d="M124 26 l2.2 6 6 2.2 -6 2.2 -2.2 6 -2.2 -6 -6 -2.2 6 -2.2z"/>
-          <path d="M70 2 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8z"/>
+        <g class="k-hearts" fill="#e58aa5">
+          <path d="M22 40 c-4 -6 -14 -2 -12 5 c1 5 7 8 12 12 c5 -4 11 -7 12 -12 c2 -7 -8 -11 -12 -5z" transform="scale(.62) translate(8 8)"/>
+          <path d="M22 40 c-4 -6 -14 -2 -12 5 c1 5 7 8 12 12 c5 -4 11 -7 12 -12 c2 -7 -8 -11 -12 -5z" transform="scale(.5) translate(150 6)"/>
+          <path d="M22 40 c-4 -6 -14 -2 -12 5 c1 5 7 8 12 12 c5 -4 11 -7 12 -12 c2 -7 -8 -11 -12 -5z" transform="scale(.44) translate(96 -34)"/>
         </g>
         <g class="k-confetti">
-          <rect x="14" y="6" width="6" height="9" rx="2" fill="#e9bc5f"/>
-          <circle cx="38" cy="4" r="3.6" fill="#6fc3cf"/>
-          <rect x="64" y="2" width="6" height="9" rx="2" fill="#ef8fb4"/>
-          <circle cx="92" cy="5" r="3.6" fill="#93c47d"/>
-          <rect x="116" y="6" width="6" height="9" rx="2" fill="#a794d6"/>
-          <circle cx="26" cy="18" r="3" fill="#ef8fb4"/>
-          <rect x="106" y="18" width="5" height="8" rx="2" fill="#e9bc5f"/>
+          <rect x="14" y="6" width="6" height="9" rx="1.5" fill="#e9bc5f"/>
+          <circle cx="34" cy="4" r="3.4" fill="#6fc3cf"/>
+          <rect x="56" y="2" width="6" height="9" rx="1.5" fill="#d68bb0"/>
+          <circle cx="78" cy="5" r="3.4" fill="#93c47d"/>
+          <rect x="98" y="6" width="6" height="9" rx="1.5" fill="#a794d6"/>
+          <circle cx="24" cy="16" r="2.8" fill="#d68bb0"/>
+          <rect x="88" y="16" width="5" height="8" rx="1.5" fill="#e9bc5f"/>
         </g>
       </g>
     </svg>
@@ -1806,6 +1751,7 @@
     <div class="book-head">
       <h3><svg class="icon" style="width:20px;height:20px"><use href="#i-book"/></svg><span data-i18n="codexTitle">元素图鉴</span></h3>
       <span class="count" id="book-count"></span>
+      <button class="btn" id="book-fd" type="button">🏆 首发现榜</button>
       <button class="btn" id="book-close" type="button"><svg class="icon"><use href="#i-x"/></svg><span data-i18n="close">关闭</span></button>
     </div>
     <div id="book-detail"></div>
@@ -1912,6 +1858,7 @@
       <button class="menu-btn" id="pause-dlc" type="button"><svg class="icon"><use href="#i-layers"/></svg><span class="menu-txt"><span data-i18n="dlcShop">DLC 商店</span><span class="menu-desc" data-i18n="dlcMenuDesc">扩展内容包：启用后合并进元素库</span></span></button>
       <button class="menu-btn" id="pause-stats" type="button"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="statsPage">统计</span></button>
       <button class="menu-btn" id="pause-book" type="button"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="codex">图鉴</span></button>
+      <button class="menu-btn" id="pause-fd" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span class="menu-txt"><span id="pause-fd-label">全服首发现</span><span class="menu-desc" id="pause-fd-desc">谁第一个合出它，名字就刻进图鉴</span></span></button>
       <button class="menu-btn" id="pause-ach" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span data-i18n="ach">成就</span></button>
       <button class="menu-btn" id="pause-title" type="button"><svg class="icon"><use href="#i-home"/></svg><span data-i18n="exitTitle">回到标题</span></button>
     </nav>
@@ -1942,6 +1889,9 @@
       <div class="set-row"><div><div class="set-label" id="set-kitty-label">kitty 直播模式</div>
         <div class="set-desc" id="set-kitty-desc">主子监工小窗，实时反应你的合成</div></div>
         <div class="set-ctl"><label class="switch"><input type="checkbox" id="set-kitty" aria-label="kitty 直播模式" checked><span class="track"></span></label></div></div>
+      <div class="set-row"><div><div class="set-label" id="set-fd-nick-label">首发现昵称</div>
+        <div class="set-desc" id="set-fd-nick-desc">抢到全服首发现时，这个名字会刻进图鉴</div></div>
+        <div class="set-ctl set-fd-ctl"><input class="fd-nick-input" id="set-fd-nick" type="text" maxlength="24" autocomplete="off" placeholder="2–16 个字" aria-label="首发现昵称"><button class="btn primary fd-nick-save" id="set-fd-nick-save" type="button">保存</button></div></div>
     </div>
     <div class="set-group">
       <div class="set-row"><div><div class="set-label" data-i18n="highContrast">高对比度</div></div>
@@ -2088,6 +2038,24 @@
     </div>
   </div>
 </div>
+
+
+<div class="overlay menu-overlay" id="fd-overlay" role="dialog" aria-modal="true" aria-label="Global First Discovery">
+  <div class="menu-card">
+    <h3><svg class="icon" style="width:22px;height:22px"><use href="#i-trophy"/></svg><span id="fd-title">全服首发现</span></h3>
+    <div id="fd-body"></div>
+    <div class="menu-list" style="margin-top:18px">
+      <button class="menu-btn primary" id="fd-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+<button id="fd-banner" type="button" aria-live="polite">
+  <span class="fd-emo" id="fd-banner-emo">🏆</span>
+  <span><span class="fd-tag" id="fd-banner-tag">🏆 全服首发现</span>
+  <span class="fd-name" id="fd-banner-name" style="display:block"></span>
+  <span class="fd-desc" id="fd-banner-desc" style="display:block"></span></span>
+</button>
 
 <script>
 "use strict";
@@ -7675,97 +7643,45 @@ function kittyDrawOnShareCard(cv){
     const cx = W - 104, cy = 104, r = 70;
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(239,143,180,.24)"; ctx.fill();
+    ctx.fillStyle = "rgba(214,139,176,.20)"; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = "#fff3f6"; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.stroke();
+    ctx.fillStyle = "#fdf6ec"; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.stroke();
     ctx.clip();
-    /* 圆耳朵 + 粉内耳 */
-    const ear = (dir, fill) => {
-      ctx.fillStyle = fill; ctx.strokeStyle = "#3a3a34"; ctx.lineWidth = 3.5; ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(cx + dir * 34, cy - 26);
-      ctx.quadraticCurveTo(cx + dir * 58, cy - 66, cx + dir * 34, cy - 68);
-      ctx.quadraticCurveTo(cx + dir * 14, cy - 68, cx + dir * 16, cy - 38);
-      ctx.quadraticCurveTo(cx + dir * 26, cy - 42, cx + dir * 34, cy - 26);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#f7b8cb";
-      ctx.beginPath();
-      ctx.moveTo(cx + dir * 30, cy - 36);
-      ctx.quadraticCurveTo(cx + dir * 45, cy - 58, cx + dir * 33, cy - 59);
-      ctx.quadraticCurveTo(cx + dir * 23, cy - 59, cx + dir * 24, cy - 43);
-      ctx.closePath(); ctx.fill();
-    };
-    ear(-1, "#4a463e"); ear(1, "#fdfdf8");
-    /* 大头圆脸 + 头顶花纹 + 嘴边花纹 */
-    ctx.beginPath(); ctx.ellipse(cx, cy + 8, 60, 53, 0, 0, Math.PI * 2);
+    /* 耳朵 */
+    ctx.fillStyle = "#4a463e";
+    ctx.beginPath(); ctx.moveTo(cx - 52, cy - 30); ctx.lineTo(cx - 62, cy - 74); ctx.lineTo(cx - 16, cy - 52); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#fdfdf8";
+    ctx.beginPath(); ctx.moveTo(cx + 52, cy - 30); ctx.lineTo(cx + 62, cy - 74); ctx.lineTo(cx + 16, cy - 52); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#f2b8c6";
+    ctx.beginPath(); ctx.moveTo(cx - 47, cy - 38); ctx.lineTo(cx - 53, cy - 62); ctx.lineTo(cx - 28, cy - 48); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx + 47, cy - 38); ctx.lineTo(cx + 53, cy - 62); ctx.lineTo(cx + 28, cy - 48); ctx.closePath(); ctx.fill();
+    /* 脸 + 头顶花纹 + 嘴边花纹 */
+    ctx.beginPath(); ctx.arc(cx, cy + 6, 58, 0, Math.PI * 2);
     ctx.fillStyle = "#fdfdf8"; ctx.fill();
     ctx.lineWidth = 3.5; ctx.strokeStyle = "#3a3a34"; ctx.stroke();
     ctx.save();
-    ctx.beginPath(); ctx.ellipse(cx, cy + 8, 60, 53, 0, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); ctx.arc(cx, cy + 6, 58, 0, Math.PI * 2); ctx.clip();
     ctx.fillStyle = "#4a463e";
-    ctx.beginPath(); ctx.ellipse(cx - 34, cy - 40, 42, 26, -.45, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#2e2c26"; ctx.lineWidth = 4; ctx.lineCap = "round";
-    for (const dx of [-38, -24, -10]){
-      ctx.beginPath(); ctx.moveTo(cx + dx, cy - 52); ctx.quadraticCurveTo(cx + dx + 3, cy - 42, cx + dx + 1, cy - 33); ctx.stroke();
-    }
+    ctx.beginPath(); ctx.ellipse(cx - 30, cy - 42, 38, 24, -.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(201,168,119,.85)";
-    ctx.beginPath(); ctx.ellipse(cx + 42, cy + 36, 19, 13, -.35, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + 38, cy + 38, 18, 12, -.4, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    /* 粉色腮红 */
-    for (const dx of [-42, 42]){
-      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 26, 13, 7.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(246,168,191,.9)"; ctx.fill();
-      ctx.strokeStyle = "#e57f9f"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
-      for (const o of [-5, 1]){
-        ctx.beginPath(); ctx.moveTo(cx + dx + o, cy + 22); ctx.lineTo(cx + dx + o + 3.6, cy + 29); ctx.stroke();
-      }
-    }
-    /* 超大黄绿眼 + 双高光 */
+    /* 黄绿眼 + 鼻子 + ω 嘴 */
     for (const dx of [-23, 23]){
-      const g = ctx.createRadialGradient(cx + dx - 4, cy - 4, 2, cx + dx, cy + 3, 17);
-      g.addColorStop(0, "#e6f28a"); g.addColorStop(.55, "#b9c94e"); g.addColorStop(1, "#7d9426");
-      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 3, 13.5, 16, 0, 0, Math.PI * 2);
-      ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 4, 11, 13, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#b9c94e"; ctx.fill();
       ctx.lineWidth = 3; ctx.strokeStyle = "#3a3a34"; ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 4, 6, 9.6, 0, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 4, 3.6, 8.6, 0, 0, Math.PI * 2);
       ctx.fillStyle = "#22241c"; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + dx - 4.4, cy - 3.4, 4.1, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(cx + dx - 3.4, cy - 2, 3, 0, Math.PI * 2);
       ctx.fillStyle = "#fff"; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + dx + 4.6, cy + 9.4, 2.1, 0, Math.PI * 2); ctx.fill();
     }
-    /* 小粉鼻 + ω 嘴 */
-    ctx.fillStyle = "#f28bab"; ctx.strokeStyle = "#c94f78"; ctx.lineWidth = 2.2; ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(cx - 7, cy + 21); ctx.quadraticCurveTo(cx, cy + 17.5, cx + 7, cy + 21);
-    ctx.quadraticCurveTo(cx + 5, cy + 28.5, cx, cy + 28.5);
-    ctx.quadraticCurveTo(cx - 5, cy + 28.5, cx - 7, cy + 21);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx - 2.6, cy + 22.6, 1.9, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffd9e4"; ctx.fill();
-    ctx.strokeStyle = "#3a3a34"; ctx.lineWidth = 3.6; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(cx - 8.5, cy + 30, 8.5, .1 * Math.PI, .95 * Math.PI); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx + 8.5, cy + 30, 8.5, .05 * Math.PI, .9 * Math.PI); ctx.stroke();
-    /* 短爪肉垫探出底部 */
-    for (const dx of [-30, 30]){
-      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 62, 17, 11, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "#fdfdf8"; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = "#3a3a34"; ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(cx + dx, cy + 64.5, 5.6, 4, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "#f6a8bf"; ctx.fill();
-      for (const o of [-9, 0, 9]){
-        ctx.beginPath(); ctx.arc(cx + dx + o, cy + 57.5 - (o === 0 ? 1.6 : 0), 2.6, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    /* 小爱心点缀 */
-    ctx.fillStyle = "#ef6f9c";
-    for (const [hx, hy, hs] of [[-56, -34, 1], [54, -44, .8]]){
-      ctx.save(); ctx.translate(cx + hx, cy + hy); ctx.scale(hs, hs);
-      ctx.beginPath();
-      ctx.moveTo(0, 8); ctx.bezierCurveTo(-11, -2, -6, -11, 0, -5);
-      ctx.bezierCurveTo(6, -11, 11, -2, 0, 8);
-      ctx.fill(); ctx.restore();
-    }
+    ctx.fillStyle = "#e58aa5";
+    ctx.beginPath(); ctx.moveTo(cx - 6, cy + 22); ctx.lineTo(cx + 6, cy + 22); ctx.lineTo(cx, cy + 29); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#3a3a34"; ctx.lineWidth = 3.4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(cx - 8, cy + 29, 8, .15 * Math.PI, .95 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + 8, cy + 29, 8, .05 * Math.PI, .85 * Math.PI); ctx.stroke();
     ctx.restore();
     /* LIVE 角标 + 语录 */
     ctx.save();
@@ -7783,14 +7699,15 @@ function kittyDrawOnShareCard(cv){
     if (q !== quote) q += "…";
     const qw = ctx.measureText(q).width + 56;
     ctx.beginPath(); ctx.roundRect((W - qw) / 2, H - 78, qw, 54, 27);
-    ctx.fillStyle = "rgba(239,143,180,.22)"; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(239,143,180,.6)"; ctx.stroke();
-    ctx.fillStyle = "#f7dbe8";
+    ctx.fillStyle = "rgba(214,139,176,.20)"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(214,139,176,.55)"; ctx.stroke();
+    ctx.fillStyle = "#f3d9e7";
     ctx.fillText(q, W / 2, H - 41);
     ctx.restore();
   }catch(e){}
   return cv;
 }
+
 const _drawShareCardKitty = drawShareCard;
 drawShareCard = function(itemId){ return kittyDrawOnShareCard(_drawShareCardKitty(itemId)); };
 /* 开关与互动 */
@@ -8757,6 +8674,574 @@ setEnabled:(id,on)=>dlcSetPackEnabled(id,!!on),
 isOwned:id=>{ const p = dlcById(id); return p? dlcIsOwned(p): false;},
 enabledIds:()=>[...dlcEnabled]
 };
+
+
+/* ================= 全服首发现（v8.2.0） =================
+   某个元素全世界第一个合出来的人，昵称刻进图鉴（Infinite Craft 式首发现）。
+   服务器接入：把下面常量填成你的 API 根地址即可联网，留空 = 本地模式
+   （首发现只记录在本机，UI 会标注「本地模式」；填上地址后自动切换，
+   本地已拿下的首发现会自动排队向服务器登记，以服务器裁定为准）。
+
+   接口契约（Cloudflare Worker + KV 免费额度足够，约 40 行）：
+     POST {API}/claim   body: {"element":"cat","nickname":"铲屎官"}
+       -> {"first":true,  "holder":"铲屎官", "time":1734000000000}   // 你是全服第一
+       -> {"first":false, "holder":"别人",   "time":1733990000000}   // 已被拿下
+       服务端须原子地「不存在才写入」（KV 用单 key 存整个 board 并串行化，
+       或用 Durable Object / D1 的 INSERT OR IGNORE），同元素只认首次。
+     GET  {API}/board
+       -> {"board":{"cat":{"holder":"铲屎官","time":1734000000000}, ...}}
+       （也接受数组形式 [{"element":"cat","holder":"...","time":...}]）
+     响应需带 CORS 头 Access-Control-Allow-Origin: *，
+     并处理 OPTIONS 预检（POST 带 Content-Type: application/json）。
+   防刷在客户端已做：同元素只登记一次、昵称长度与敏感词过滤、
+   请求串行 + 间隔节流、失败进离线队列联网后重试；服务端仍应做
+   昵称复检与 IP 限流。 */
+const FIRST_DISCOVERY_API = ""; /* ← 部署 Worker 后把地址填这里，如 "https://fd.example.workers.dev" */
+
+const FD_UI = {
+zh:{title:"全服首发现",boardBtn:"🏆 首发现榜",menuDesc:"谁第一个合出它，名字就刻进图鉴",
+  nickname:"首发现昵称",nickDesc:"抢到全服首发现时，这个名字会刻进图鉴；改名只影响之后的登记",
+  nickPh:"2–16 个字",save:"保存",nickSaved:"昵称已保存：{name}",nickBad:"昵称需为 2–16 个字，且不能含敏感词",
+  modeLocal:"本地模式 · 首发现只记录在这台设备",modeOnline:"全服模式 · 已连接首发现服务器",
+  modePending:"待联网登记 {n} 条，联网后自动提交",
+  celebTag:"🏆 全服首发现",celebLocalTag:"🏆 首发现 · 本地模式",
+  celebDesc:"{name} 第一个合出了「{item}」，名字已刻进图鉴",
+  notFirst:"「{item}」的全服首发现已被 {name} 拿下（{date}）",
+  holder:"🏆 首发现者：{name} · {date}",mine:"🏆 你是全服首发现者 · {date}",
+  mineLocal:"🏆 本地首发现 · {date}（本地模式）",pending:"⏳ 首发现待联网登记…",
+  noRecord:"暂无首发现记录",claimBtn:"登记首发现",
+  queued:"已加入待登记队列，联网后自动提交",
+  myFirsts:"我的首发现",topHolders:"首发现猎手榜",recent:"最近首发现",
+  empty:"还没有首发现记录。合出一个新元素，抢下全服第一。",
+  shareBadge:"🏆 全服首发现",shareBadgeLocal:"🏆 首发现 · 本地",defaultNick:"炼金师"},
+tw:{title:"全服首發現",boardBtn:"🏆 首發現榜",menuDesc:"誰第一個合出它，名字就刻進圖鑑",
+  nickname:"首發現暱稱",nickDesc:"搶到全服首發現時，這個名字會刻進圖鑑；改名只影響之後的登記",
+  nickPh:"2–16 個字",save:"儲存",nickSaved:"暱稱已儲存：{name}",nickBad:"暱稱需為 2–16 個字，且不能含敏感詞",
+  modeLocal:"本地模式 · 首發現只記錄在這台設備",modeOnline:"全服模式 · 已連接首發現伺服器",
+  modePending:"待聯網登記 {n} 條，聯網後自動提交",
+  celebTag:"🏆 全服首發現",celebLocalTag:"🏆 首發現 · 本地模式",
+  celebDesc:"{name} 第一個合出了「{item}」，名字已刻進圖鑑",
+  notFirst:"「{item}」的全服首發現已被 {name} 拿下（{date}）",
+  holder:"🏆 首發現者：{name} · {date}",mine:"🏆 你是全服首發現者 · {date}",
+  mineLocal:"🏆 本地首發現 · {date}（本地模式）",pending:"⏳ 首發現待聯網登記…",
+  noRecord:"暫無首發現記錄",claimBtn:"登記首發現",
+  queued:"已加入待登記佇列，聯網後自動提交",
+  myFirsts:"我的首發現",topHolders:"首發現獵手榜",recent:"最近首發現",
+  empty:"還沒有首發現記錄。合出一個新元素，搶下全服第一。",
+  shareBadge:"🏆 全服首發現",shareBadgeLocal:"🏆 首發現 · 本地",defaultNick:"煉金師"},
+en:{title:"Global First Discovery",boardBtn:"🏆 Firsts Board",menuDesc:"Be first to craft it, get your name in the codex",
+  nickname:"First-discovery nickname",nickDesc:"Shown in the codex when you claim a global first; renaming affects future claims only",
+  nickPh:"2–16 characters",save:"Save",nickSaved:"Nickname saved: {name}",nickBad:"Nickname must be 2–16 characters with no banned words",
+  modeLocal:"Local mode · firsts are recorded on this device only",modeOnline:"Global mode · connected to the first-discovery server",
+  modePending:"{n} claim(s) waiting to sync when online",
+  celebTag:"🏆 GLOBAL FIRST",celebLocalTag:"🏆 FIRST · LOCAL MODE",
+  celebDesc:"{name} was the first to craft {item} — now in the codex",
+  notFirst:"The global first for {item} was claimed by {name} ({date})",
+  holder:"🏆 First discovered by {name} · {date}",mine:"🏆 You are the global first discoverer · {date}",
+  mineLocal:"🏆 Local first · {date} (local mode)",pending:"⏳ First-discovery claim waiting to sync…",
+  noRecord:"No first-discovery record yet",claimBtn:"Claim first discovery",
+  queued:"Queued — will submit when online",
+  myFirsts:"My firsts",topHolders:"Top first-hunters",recent:"Recent firsts",
+  empty:"No first-discovery records yet. Craft something new and take the global first.",
+  shareBadge:"🏆 GLOBAL FIRST",shareBadgeLocal:"🏆 FIRST · LOCAL",defaultNick:"Alchemist"},
+ja:{title:"世界初発見",boardBtn:"🏆 初発見ランキング",menuDesc:"最初に作った人の名前が図鑑に刻まれます",
+  nickname:"初発見ニックネーム",nickDesc:"世界初発見を取ると図鑑に刻まれます。変更は今後の登録にのみ反映",
+  nickPh:"2〜16文字",save:"保存",nickSaved:"ニックネームを保存しました：{name}",nickBad:"ニックネームは2〜16文字で、禁止語を含められません",
+  modeLocal:"ローカルモード · この端末にのみ記録",modeOnline:"世界モード · 初発見サーバーに接続済み",
+  modePending:"同期待ち {n} 件、オンライン時に自動送信",
+  celebTag:"🏆 世界初発見",celebLocalTag:"🏆 初発見 · ローカルモード",
+  celebDesc:"{name} が最初に「{item}」を作りました。名前は図鑑に刻まれました",
+  notFirst:"「{item}」の世界初発見は {name} が獲得済みです（{date}）",
+  holder:"🏆 初発見者：{name} · {date}",mine:"🏆 あなたが世界初発見者です · {date}",
+  mineLocal:"🏆 ローカル初発見 · {date}（ローカルモード）",pending:"⏳ 初発見の登録同期待ち…",
+  noRecord:"まだ初発見の記録がありません",claimBtn:"初発見を登録",
+  queued:"キューに追加しました。オンライン時に送信します",
+  myFirsts:"自分の初発見",topHolders:"初発見ハンター",recent:"最近の初発見",
+  empty:"まだ記録がありません。新しい元素を作って世界一を取ろう。",
+  shareBadge:"🏆 世界初発見",shareBadgeLocal:"🏆 初発見 · ローカル",defaultNick:"錬金術師"},
+ko:{title:"전 서버 최초 발견",boardBtn:"🏆 최초 발견 순위",menuDesc:"처음 만든 사람의 이름이 도감에 새겨집니다",
+  nickname:"최초 발견 닉네임",nickDesc:"전 서버 최초 발견 시 도감에 새겨집니다. 변경은 이후 등록에만 적용",
+  nickPh:"2~16자",save:"저장",nickSaved:"닉네임 저장됨: {name}",nickBad:"닉네임은 2~16자여야 하며 금지어를 포함할 수 없습니다",
+  modeLocal:"로컬 모드 · 이 기기에만 기록",modeOnline:"전 서버 모드 · 최초 발견 서버 연결됨",
+  modePending:"동기화 대기 {n}건, 온라인 시 자동 제출",
+  celebTag:"🏆 전 서버 최초 발견",celebLocalTag:"🏆 최초 발견 · 로컬 모드",
+  celebDesc:"{name}님이 최초로 「{item}」을(를) 만들었습니다. 이름이 도감에 새겨졌습니다",
+  notFirst:"「{item}」의 전 서버 최초 발견은 {name}님이 가져갔습니다 ({date})",
+  holder:"🏆 최초 발견자: {name} · {date}",mine:"🏆 당신이 전 서버 최초 발견자입니다 · {date}",
+  mineLocal:"🏆 로컬 최초 발견 · {date} (로컬 모드)",pending:"⏳ 최초 발견 등록 동기화 대기 중…",
+  noRecord:"아직 최초 발견 기록이 없습니다",claimBtn:"최초 발견 등록",
+  queued:"대기열에 추가됨, 온라인 시 자동 제출",
+  myFirsts:"내 최초 발견",topHolders:"최초 발견 사냥꾼",recent:"최근 최초 발견",
+  empty:"아직 기록이 없습니다. 새 원소를 만들어 전 서버 1등을 차지하세요.",
+  shareBadge:"🏆 전 서버 최초 발견",shareBadgeLocal:"🏆 최초 발견 · 로컬",defaultNick:"연금술사"},
+es:{title:"Primer descubrimiento global",boardBtn:"🏆 Tabla de primeros",menuDesc:"El primero en crearlo queda en el códice",
+  nickname:"Apodo de primer descubrimiento",nickDesc:"Aparece en el códice si logras un primer descubrimiento global; cambiarlo solo afecta a registros futuros",
+  nickPh:"2–16 caracteres",save:"Guardar",nickSaved:"Apodo guardado: {name}",nickBad:"El apodo debe tener 2–16 caracteres y sin palabras prohibidas",
+  modeLocal:"Modo local · solo se registra en este dispositivo",modeOnline:"Modo global · conectado al servidor de primeros",
+  modePending:"{n} registro(s) en espera de sincronizar",
+  celebTag:"🏆 PRIMER GLOBAL",celebLocalTag:"🏆 PRIMERO · MODO LOCAL",
+  celebDesc:"{name} creó {item} por primera vez; su nombre queda en el códice",
+  notFirst:"El primer descubrimiento global de {item} lo logró {name} ({date})",
+  holder:"🏆 Descubierto primero por {name} · {date}",mine:"🏆 Eres el primer descubridor global · {date}",
+  mineLocal:"🏆 Primero local · {date} (modo local)",pending:"⏳ Registro de primer descubrimiento en espera…",
+  noRecord:"Aún sin registro de primer descubrimiento",claimBtn:"Registrar primer descubrimiento",
+  queued:"En cola: se enviará al conectar",
+  myFirsts:"Mis primeros",topHolders:"Cazadores de primeros",recent:"Primeros recientes",
+  empty:"Aún no hay registros. Crea algo nuevo y llévate el primer global.",
+  shareBadge:"🏆 PRIMER GLOBAL",shareBadgeLocal:"🏆 PRIMERO · LOCAL",defaultNick:"Alquimista"},
+fr:{title:"Première découverte mondiale",boardBtn:"🏆 Palmarès des premières",menuDesc:"Le premier à le créer entre dans le codex",
+  nickname:"Pseudo de première découverte",nickDesc:"Affiché dans le codex lors d'une première mondiale ; le changer n'affecte que les futurs enregistrements",
+  nickPh:"2 à 16 caractères",save:"Enregistrer",nickSaved:"Pseudo enregistré : {name}",nickBad:"Le pseudo doit faire 2 à 16 caractères, sans mots interdits",
+  modeLocal:"Mode local · enregistré sur cet appareil uniquement",modeOnline:"Mode mondial · connecté au serveur des premières",
+  modePending:"{n} enregistrement(s) en attente de synchro",
+  celebTag:"🏆 PREMIÈRE MONDIALE",celebLocalTag:"🏆 PREMIÈRE · MODE LOCAL",
+  celebDesc:"{name} a créé {item} en premier ; son nom entre dans le codex",
+  notFirst:"La première mondiale de {item} a été prise par {name} ({date})",
+  holder:"🏆 Découvert en premier par {name} · {date}",mine:"🏆 Vous êtes le premier découvreur mondial · {date}",
+  mineLocal:"🏆 Première locale · {date} (mode local)",pending:"⏳ Enregistrement de la première en attente…",
+  noRecord:"Aucun enregistrement de première découverte",claimBtn:"Revendiquer la première",
+  queued:"En file : envoi dès la connexion",
+  myFirsts:"Mes premières",topHolders:"Chasseurs de premières",recent:"Premières récentes",
+  empty:"Aucun enregistrement pour l'instant. Créez du nouveau et prenez la première mondiale.",
+  shareBadge:"🏆 PREMIÈRE MONDIALE",shareBadgeLocal:"🏆 PREMIÈRE · LOCAL",defaultNick:"Alchimiste"},
+de:{title:"Weltweite Erstentdeckung",boardBtn:"🏆 Erstentdeckungen",menuDesc:"Wer es zuerst erschafft, steht im Kodex",
+  nickname:"Spitzname für Erstentdeckungen",nickDesc:"Steht im Kodex, wenn du eine weltweite Erstentdeckung holst; Umbenennen gilt nur für künftige Einträge",
+  nickPh:"2–16 Zeichen",save:"Speichern",nickSaved:"Spitzname gespeichert: {name}",nickBad:"Spitzname muss 2–16 Zeichen lang sein, ohne verbotene Wörter",
+  modeLocal:"Lokaler Modus · nur auf diesem Gerät gespeichert",modeOnline:"Globaler Modus · mit dem Erstentdeckungs-Server verbunden",
+  modePending:"{n} Eintrag/Einträge warten auf Synchronisierung",
+  celebTag:"🏆 WELTWEITE ERSTENTDECKUNG",celebLocalTag:"🏆 ERSTENTDECKUNG · LOKALER MODUS",
+  celebDesc:"{name} hat {item} zuerst erschaffen — jetzt im Kodex verewigt",
+  notFirst:"Die weltweite Erstentdeckung von {item} ging an {name} ({date})",
+  holder:"🏆 Erstentdeckt von {name} · {date}",mine:"🏆 Du bist der weltweite Erstentdecker · {date}",
+  mineLocal:"🏆 Lokale Erstentdeckung · {date} (lokaler Modus)",pending:"⏳ Erstentdeckung wartet auf Synchronisierung…",
+  noRecord:"Noch kein Erstentdeckungs-Eintrag",claimBtn:"Erstentdeckung eintragen",
+  queued:"Eingereiht — wird online übermittelt",
+  myFirsts:"Meine Erstentdeckungen",topHolders:"Top-Entdecker",recent:"Letzte Erstentdeckungen",
+  empty:"Noch keine Einträge. Erschaffe etwas Neues und hole die weltweite Erstentdeckung.",
+  shareBadge:"🏆 ERSTENTDECKUNG",shareBadgeLocal:"🏆 ERSTENTDECKUNG · LOKAL",defaultNick:"Alchemist"}
+};
+const FD_BANNED = ["傻逼","煞笔","操你","草泥马","他妈的","妈的逼","色情","赌博","管理员","官方","系统公告",
+  "fuck","shit","bitch","nigger","nigga","cunt","porn","admin","moderator"];
+let fdState = { nickname:"", mine:{}, board:{}, queue:[] };
+let fdFlushing = false, fdLastBoardFetch = 0;
+const fdBannerQueue = [];
+let fdBannerShowing = false;
+
+function fdLang(){ return FD_UI[settings.lang] ? settings.lang : "zh"; }
+function fdT(key, vars){
+  let str = (FD_UI[fdLang()] && FD_UI[fdLang()][key]) || FD_UI.zh[key] || key;
+  if (vars) for (const k in vars) str = str.split("{"+k+"}").join(vars[k]);
+  return str;
+}
+function fdEsc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fdDate(ts){
+  return new Date(ts).toLocaleDateString(LANG_LOCALES[settings.lang] || "en-US");
+}
+function fdCheckNick(raw){
+  const name = String(raw || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().replace(/\s+/g, " ");
+  const len = [...name].length;
+  if (len < 2 || len > 16) return null;
+  const norm = name.toLowerCase().replace(/[\s\-_·.。!！?？*]/g, "");
+  if (FD_BANNED.some(w => norm.includes(w))) return null;
+  return name;
+}
+function fdEnsureNick(){
+  if (!fdState.nickname){
+    fdState.nickname = fdT("defaultNick") + "·" + Math.floor(100 + Math.random() * 900);
+    save();
+  }
+  return fdState.nickname;
+}
+function fdMyFirstCount(){
+  return Object.keys(fdState.mine).filter(id => fdState.mine[id] && fdState.mine[id].first).length;
+}
+function fdSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+function fdFetch(url, opts){
+  const ctl = ("AbortController" in window) ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 7000) : 0;
+  return fetch(url, Object.assign({}, opts, ctl ? { signal: ctl.signal } : {}))
+    .finally(() => clearTimeout(timer));
+}
+function fdApiBase(){ return FIRST_DISCOVERY_API.replace(/\/+$/, ""); }
+
+/* 登记首发现：本地模式立即裁定；联网模式进队列串行提交 */
+function fdClaim(id, opts){
+  if (!ITEMS[id] || INITIAL.includes(id)) return;
+  const mine = fdState.mine[id];
+  if (mine && !mine.local) return; /* 已由服务器裁定，同元素只认首次 */
+  if (fdState.queue.some(q => q.element === id)){
+    if (opts && opts.manual) toast(fdT("queued"), 3200);
+    return;
+  }
+  const nick = fdEnsureNick();
+  if (!FIRST_DISCOVERY_API){
+    if (mine) return;
+    const rec = { holder:nick, time:Date.now(), first:true, local:true };
+    fdState.mine[id] = rec;
+    fdState.board[id] = { holder:nick, time:rec.time };
+    save();
+    fdCelebrate(id, rec);
+    fdSyncUI();
+    return;
+  }
+  fdState.queue.push({ element:id, nickname:nick, time:Date.now() });
+  if (fdState.queue.length > 400) fdState.queue = fdState.queue.slice(-400);
+  save();
+  if (opts && opts.manual) toast(fdT("queued"), 3200);
+  fdSyncUI();
+  fdFlushQueue();
+}
+/* 离线队列：串行 + 节流提交，失败保留队列等联网重试 */
+async function fdFlushQueue(){
+  if (fdFlushing || !FIRST_DISCOVERY_API) return;
+  fdFlushing = true;
+  while (fdState.queue.length){
+    const q = fdState.queue[0];
+    try{
+      const res = await fdFetch(fdApiBase() + "/claim", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ element:q.element, nickname:q.nickname })
+      });
+      if (!res.ok) throw new Error("http " + res.status);
+      const data = await res.json();
+      fdState.queue.shift();
+      const rec = {
+        holder: String(data.holder || q.nickname).slice(0, 32),
+        time: (typeof data.time === "number" && isFinite(data.time)) ? data.time : Date.now(),
+        first: !!data.first, local:false
+      };
+      fdState.mine[q.element] = rec;
+      fdState.board[q.element] = { holder:rec.holder, time:rec.time };
+      save();
+      if (rec.first) fdCelebrate(q.element, rec);
+      else if (rec.holder !== q.nickname)
+        toast(fdT("notFirst", { item:itemName(q.element), name:rec.holder, date:fdDate(rec.time) }), 4400);
+      fdSyncUI();
+      if (fdState.queue.length) await fdSleep(900); /* 节流防刷 */
+    }catch(e){ break; } /* 离线/失败：留在队列，online 事件与定时器重试 */
+  }
+  fdFlushing = false;
+  fdSyncUI();
+}
+async function fdFetchBoard(force){
+  if (!FIRST_DISCOVERY_API) return;
+  if (!force && Date.now() - fdLastBoardFetch < 60000) return;
+  fdLastBoardFetch = Date.now();
+  try{
+    const res = await fdFetch(fdApiBase() + "/board", { method:"GET" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const src = Array.isArray(data) ? data
+      : (data && Array.isArray(data.board)) ? data.board
+      : (data && data.board && typeof data.board === "object")
+        ? Object.keys(data.board).map(k => Object.assign({ element:k }, data.board[k]))
+        : [];
+    for (const row of src){
+      if (!row || typeof row.element !== "string") continue;
+      const holder = String(row.holder || "").slice(0, 32);
+      const time = (typeof row.time === "number" && isFinite(row.time)) ? row.time : 0;
+      if (holder && time) fdState.board[row.element] = { holder, time };
+    }
+    save();
+    fdSyncUI();
+  }catch(e){ /* 离线时用本地缓存榜 */ }
+}
+/* 首发现庆祝横幅（排队，不与成就横幅抢屏） */
+function fdCelebrate(id, rec){
+  fdBannerQueue.push({ id, rec });
+  if (typeof kittyReact === "function") try{ kittyReact("daily", 3800); }catch(e){}
+  try{ sfx.discover(); }catch(e){}
+  if (fdBannerShowing) return;
+  fdBannerShowing = true;
+  (function next(){
+    const ach = document.getElementById("ach-banner");
+    if (ach && ach.classList.contains("show")){ setTimeout(next, 700); return; }
+    const cur = fdBannerQueue.shift();
+    if (!cur){ fdBannerShowing = false; return; }
+    const banner = document.getElementById("fd-banner");
+    document.getElementById("fd-banner-emo").textContent = ITEMS[cur.id] ? ITEMS[cur.id].e : "🏆";
+    document.getElementById("fd-banner-tag").textContent =
+      fdT(cur.rec.local ? "celebLocalTag" : "celebTag");
+    document.getElementById("fd-banner-name").textContent =
+      (ITEMS[cur.id] ? itemName(cur.id) : cur.id);
+    document.getElementById("fd-banner-desc").textContent =
+      fdT("celebDesc", { name:cur.rec.holder, item:ITEMS[cur.id] ? itemName(cur.id) : cur.id });
+    banner.classList.add("show");
+    setTimeout(() => { banner.classList.remove("show"); setTimeout(next, 480); }, 3800);
+  })();
+}
+/* 首发现榜渲染 */
+function fdRenderBoard(){
+  const body = document.getElementById("fd-body");
+  if (!body) return;
+  const mode = !FIRST_DISCOVERY_API ? fdT("modeLocal")
+    : fdT("modeOnline") + (fdState.queue.length ? " · " + fdT("modePending", { n:fdState.queue.length }) : "");
+  const entries = Object.keys(fdState.board)
+    .map(id => ({ id, holder:fdState.board[id].holder, time:fdState.board[id].time }))
+    .filter(e => e.holder && e.time)
+    .sort((a, b) => b.time - a.time);
+  const byHolder = {};
+  for (const e of entries) byHolder[e.holder] = (byHolder[e.holder] || 0) + 1;
+  const hunters = Object.keys(byHolder)
+    .map(name => ({ name, n:byHolder[name] }))
+    .sort((a, b) => b.n - a.n).slice(0, 10);
+  const rowHtml = e => {
+    const known = !!ITEMS[e.id];
+    const mineFirst = fdState.mine[e.id] && fdState.mine[e.id].first;
+    return '<div class="fd-row' + (mineFirst ? " mine" : "") + '">' +
+      '<span class="emo">' + (known ? ITEMS[e.id].e : "🏆") + '</span>' +
+      '<span class="fd-row-main"><b>' + fdEsc(known ? itemName(e.id) : e.id) + '</b>' +
+      '<span class="fd-row-sub">' + fdEsc(e.holder) + ' · ' + fdEsc(fdDate(e.time)) + '</span></span>' +
+      (mineFirst ? '<span class="fd-row-badge">🏆</span>' : '') + '</div>';
+  };
+  body.innerHTML =
+    '<p class="menu-sub fd-mode">' + fdEsc(mode) + '</p>' +
+    '<div class="fd-nick-row"><label class="fd-nick-label" for="fd-nick-input">' + fdEsc(fdT("nickname")) + '</label>' +
+    '<input id="fd-nick-input" class="fd-nick-input" type="text" maxlength="24" autocomplete="off" ' +
+    'placeholder="' + fdEsc(fdT("nickPh")) + '" value="' + fdEsc(fdState.nickname) + '">' +
+    '<button class="btn primary fd-nick-save" id="fd-nick-save" type="button">' + fdEsc(fdT("save")) + '</button></div>' +
+    '<div class="fd-stats"><span>' + fdEsc(fdT("myFirsts")) + ' <b>' + fdMyFirstCount() + '</b></span>' +
+    '<span>' + fdEsc(fdT("recent")) + ' <b>' + entries.length + '</b></span></div>' +
+    (hunters.length
+      ? '<h4 class="fd-sec">' + fdEsc(fdT("topHolders")) + '</h4><div class="fd-hunters">' +
+        hunters.map((h, i) => '<span class="fd-hunter">' + (i + 1) + '. ' + fdEsc(h.name) +
+          ' <b>×' + h.n + '</b></span>').join("") + '</div>'
+      : "") +
+    '<h4 class="fd-sec">' + fdEsc(fdT("recent")) + '</h4>' +
+    (entries.length
+      ? '<div class="fd-list">' + entries.slice(0, 60).map(rowHtml).join("") + '</div>'
+      : '<p class="fd-empty">' + fdEsc(fdT("empty")) + '</p>');
+  const saveBtn = document.getElementById("fd-nick-save");
+  const input = document.getElementById("fd-nick-input");
+  if (saveBtn && input){
+    const apply = () => fdSetNickname(input.value);
+    saveBtn.addEventListener("click", apply);
+    input.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); apply(); } });
+  }
+}
+function fdSetNickname(raw){
+  const name = fdCheckNick(raw);
+  if (!name){ toast(fdT("nickBad"), 3600); return false; }
+  fdState.nickname = name;
+  save();
+  toast(fdT("nickSaved", { name }), 3000);
+  fdSyncUI();
+  return true;
+}
+function fdOpenBoard(){
+  fdRenderBoard();
+  openOverlay("fd-overlay");
+  fdFetchBoard(false);
+}
+/* 详情页首发现行 */
+function fdDetailLine(id){
+  let line = document.getElementById("detail-fd");
+  if (!line){
+    line = document.createElement("div");
+    line.id = "detail-fd";
+    const badges = document.getElementById("detail-badges");
+    if (badges && badges.parentNode) badges.parentNode.appendChild(line);
+  }
+  if (!line) return;
+  if (INITIAL.includes(id)){ line.innerHTML = ""; line.hidden = true; return; }
+  line.hidden = false;
+  const mine = fdState.mine[id];
+  const board = fdState.board[id];
+  const queued = fdState.queue.some(q => q.element === id);
+  if (mine && mine.first){
+    line.innerHTML = '<span class="fd-detail-badge">' +
+      fdEsc(fdT(mine.local ? "mineLocal" : "mine", { date:fdDate(mine.time) })) + '</span>';
+  } else if (queued){
+    line.innerHTML = '<span class="fd-detail-badge pending">' + fdEsc(fdT("pending")) + '</span>';
+  } else if (board && board.holder){
+    line.innerHTML = '<span class="fd-detail-badge">' +
+      fdEsc(fdT("holder", { name:board.holder, date:fdDate(board.time) })) + '</span>';
+  } else {
+    line.innerHTML = '<span class="fd-detail-none">' + fdEsc(fdT("noRecord")) + '</span>' +
+      ' <button class="btn fd-claim-btn" id="detail-fd-claim" type="button">' +
+      fdEsc(fdT("claimBtn")) + '</button>';
+    const btn = document.getElementById("detail-fd-claim");
+    if (btn) btn.addEventListener("click", () => { fdClaim(id, { manual:true }); fdDetailLine(id); });
+  }
+}
+/* 分享卡首发现徽章（进度条上方居中金色徽章） */
+function fdDrawBadge(cv, itemId){
+  try{
+    const mine = itemId ? fdState.mine[itemId] : null;
+    let text = "";
+    if (itemId && mine && mine.first)
+      text = fdT(mine.local ? "shareBadgeLocal" : "shareBadge") + " · " + mine.holder;
+    else if (!itemId && fdMyFirstCount() > 0)
+      text = fdT(FIRST_DISCOVERY_API ? "shareBadge" : "shareBadgeLocal") + " ×" + fdMyFirstCount();
+    if (!text) return cv;
+    const ctx = cv.getContext("2d");
+    ctx.save();
+    ctx.font = "700 34px 'Noto Sans SC','Noto Sans TC','Noto Sans JP','Noto Sans KR',sans-serif";
+    let label = text;
+    while (ctx.measureText(label).width > 560 && label.length > 8) label = label.slice(0, -2);
+    if (label !== text) label += "…";
+    const w = ctx.measureText(label).width + 52;
+    const bx = (cv.width - w) / 2, by = 1000;
+    ctx.beginPath(); ctx.roundRect(bx, by, w, 58, 29);
+    ctx.fillStyle = "rgba(233,188,95,.92)"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,240,200,.85)"; ctx.stroke();
+    ctx.fillStyle = "#2a1f08";
+    ctx.textAlign = "center";
+    ctx.fillText(label, bx + w / 2, by + 40);
+    ctx.restore();
+  }catch(e){}
+  return cv;
+}
+function fdSyncSettings(){
+  const label = document.getElementById("set-fd-nick-label");
+  const desc = document.getElementById("set-fd-nick-desc");
+  const input = document.getElementById("set-fd-nick");
+  const btn = document.getElementById("set-fd-nick-save");
+  if (label) label.textContent = fdT("nickname");
+  if (desc) desc.textContent = fdT("nickDesc") + "（" +
+    (!FIRST_DISCOVERY_API ? fdT("modeLocal") : fdT("modeOnline")) + "）";
+  if (input){
+    input.placeholder = fdT("nickPh");
+    if (document.activeElement !== input) input.value = fdState.nickname;
+  }
+  if (btn) btn.textContent = fdT("save");
+}
+function fdSyncUI(){
+  const bookBtn = document.getElementById("book-fd");
+  if (bookBtn) bookBtn.textContent = fdT("boardBtn");
+  const menuLabel = document.getElementById("pause-fd-label");
+  const menuDesc = document.getElementById("pause-fd-desc");
+  if (menuLabel) menuLabel.textContent = fdT("title");
+  if (menuDesc) menuDesc.textContent = fdT("menuDesc");
+  const title = document.getElementById("fd-title");
+  if (title) title.textContent = fdT("title");
+  fdSyncSettings();
+  if (isOpen("fd-overlay")) fdRenderBoard();
+  if (isOpen("detail-overlay") && detailId) fdDetailLine(detailId);
+}
+function fdSanitizeRecord(r, withFirst){
+  if (!r || typeof r !== "object") return null;
+  const holder = String(r.holder || "").slice(0, 32);
+  const time = (typeof r.time === "number" && isFinite(r.time)) ? r.time : 0;
+  if (!holder || !time) return null;
+  const rec = { holder, time };
+  if (withFirst){ rec.first = !!r.first; rec.local = !!r.local; }
+  return rec;
+}
+
+/* ---------- 接入合成 / 详情 / 分享卡 / 存档 / 设置 / 语言 ---------- */
+const _combineFd = combine;
+combine = function(t1, t2){
+  const result = recipeMap.get(pairKey(t1.item, t2.item));
+  const isNew = result ? !unlocked.has(result) : false;
+  const wasChallenge = !!challenge;
+  _combineFd(t1, t2);
+  if (result && isNew && !wasChallenge)
+    setTimeout(() => fdClaim(result), 650); /* 等新发现横幅先亮相 */
+};
+const _openDetailFd = openDetail;
+openDetail = function(id){
+  _openDetailFd(id);
+  if (ITEMS[id] && unlocked.has(id)) fdDetailLine(id);
+};
+const _drawShareCardFd = drawShareCard;
+drawShareCard = function(itemId){ return fdDrawBadge(_drawShareCardFd(itemId), itemId); };
+const _buildSaveDataFd = buildSaveData;
+buildSaveData = function(){
+  const d = _buildSaveDataFd();
+  d.fd = { v:1, nickname:fdState.nickname, mine:fdState.mine,
+           board:fdState.board, queue:fdState.queue };
+  return d;
+};
+const _applySaveDataFd = applySaveData;
+applySaveData = function(d){
+  _applySaveDataFd(d);
+  const fd = (d && d.fd && typeof d.fd === "object" && !Array.isArray(d.fd)) ? d.fd : {};
+  fdState = { nickname:"", mine:{}, board:{}, queue:[] };
+  if (typeof fd.nickname === "string") fdState.nickname = fd.nickname.slice(0, 32);
+  if (fd.mine && typeof fd.mine === "object")
+    for (const k of Object.keys(fd.mine).slice(0, 600)){
+      const rec = fdSanitizeRecord(fd.mine[k], true);
+      if (rec) fdState.mine[k] = rec;
+    }
+  if (fd.board && typeof fd.board === "object")
+    for (const k of Object.keys(fd.board).slice(0, 600)){
+      const rec = fdSanitizeRecord(fd.board[k], false);
+      if (rec) fdState.board[k] = rec;
+    }
+  if (Array.isArray(fd.queue))
+    fdState.queue = fd.queue
+      .filter(q => q && typeof q.element === "string" && typeof q.nickname === "string")
+      .slice(-400)
+      .map(q => ({ element:q.element, nickname:q.nickname.slice(0, 32),
+                   time:(typeof q.time === "number" && isFinite(q.time)) ? q.time : Date.now() }));
+  /* 联网后自动切换：本地首发现排队向服务器登记，以服务器裁定为准 */
+  if (FIRST_DISCOVERY_API){
+    for (const id of Object.keys(fdState.mine))
+      if (fdState.mine[id].local && fdState.mine[id].first &&
+          !fdState.queue.some(q => q.element === id))
+        fdState.queue.push({ element:id, nickname:fdState.mine[id].holder, time:fdState.mine[id].time });
+    setTimeout(() => { fdFlushQueue(); fdFetchBoard(false); }, 1200);
+  }
+  fdSyncUI();
+};
+const _syncSettingsUIFd = syncSettingsUI;
+syncSettingsUI = function(){ _syncSettingsUIFd(); fdSyncSettings(); };
+const _refreshV6I18nFd = refreshV6I18n;
+refreshV6I18n = function(){ _refreshV6I18nFd(); fdSyncUI(); };
+const _doResetFd = doReset;
+doReset = function(){
+  _doResetFd();
+  fdState.mine = {}; fdState.queue = []; /* 昵称与全服榜保留 */
+  save();
+  fdSyncUI();
+};
+
+/* ---------- 按钮与弹窗绑定 ---------- */
+document.getElementById("book-fd").addEventListener("click", fdOpenBoard);
+document.getElementById("pause-fd").addEventListener("click", fdOpenBoard);
+document.getElementById("fd-close").addEventListener("click", () => closeOverlay("fd-overlay"));
+document.getElementById("fd-overlay").addEventListener("click", e => {
+  if (e.target.id === "fd-overlay") closeOverlay("fd-overlay");
+});
+document.getElementById("fd-banner").addEventListener("click", fdOpenBoard);
+document.getElementById("set-fd-nick-save").addEventListener("click", () => {
+  fdSetNickname(document.getElementById("set-fd-nick").value);
+});
+document.getElementById("set-fd-nick").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); fdSetNickname(e.target.value); }
+});
+document.addEventListener("keydown", e => {
+  if (!isOpen("fd-overlay")) return;
+  if (e.key === "Escape"){
+    e.preventDefault(); e.stopPropagation();
+    closeOverlay("fd-overlay");
+  } else if (["h","z","c","b"," "].includes(e.key.toLowerCase())){
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") e.stopPropagation();
+  }
+}, true);
+/* 联网恢复 / 定时重试离线队列并刷新榜单 */
+window.addEventListener("online", () => { fdFlushQueue(); fdFetchBoard(true); });
+setInterval(() => { if (FIRST_DISCOVERY_API){ fdFlushQueue(); fdFetchBoard(false); } }, 60000);
+
+/* 对外接口：调试 / 自动化测试用 */
+window.FirstDiscovery = {
+  api: FIRST_DISCOVERY_API,
+  claim: id => fdClaim(id, { manual:true }),
+  setNickname: fdSetNickname,
+  nickname: () => fdState.nickname,
+  myFirstCount: fdMyFirstCount,
+  state: () => JSON.parse(JSON.stringify(fdState)),
+  openBoard: fdOpenBoard,
+  flush: fdFlushQueue
+};
+fdSyncUI();
+
 
 /* ---------- 开局 ---------- */
 function seedStage(){
