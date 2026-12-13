@@ -470,6 +470,7 @@
   .lang-seg button.on{ background:var(--text); color:#10172c; }
 
   .overlay.menu-overlay{ z-index:130; }
+  #daily-overlay{ z-index:137; }
   #settings-overlay{ z-index:138; }
   #book-overlay, #ach-overlay{ z-index:136; }
   .menu-card{ width:min(520px,100%); max-height:min(90dvh,880px); overflow-y:auto; border-radius:24px; padding:26px 24px 22px;
@@ -5668,7 +5669,8 @@ function doHint(){
     toast(t("hintPath1",{target:itemName(target || r),cat:catName(ITEMS[r].c)}), 4600, true);
   } else if (level === 2){
     const showId = r === (target || r) ? a : r;
-    toast(t("hintPath2",{emo:ITEMS[showId].e,name:itemName(showId)}), 4600, true);
+    toast(t(r === (target || r) ? "hint2" : "hintPath2",
+      {emo:ITEMS[showId].e,name:itemName(showId)}), 4600, true);
     activeCat = "all"; document.getElementById("search").value = "";
     renderChips(); renderLibrary(true);
     const el = libGrid.querySelector('[data-id="' + showId + '"]');
