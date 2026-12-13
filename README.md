@@ -28,4 +28,4 @@ Open `index.html` in any modern browser. No build step, no server required.
 
 ## 版本 / Version
 
-v7.0
+v7.1

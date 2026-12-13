@@ -1086,8 +1086,7 @@
   /* 通知队列：统一停在顶栏下方，不盖合成台中央操作区 */
   #toast{top:calc(118px + env(safe-area-inset-top,0px));bottom:auto;z-index:165;pointer-events:none}
   #ach-banner{top:calc(118px + env(safe-area-inset-top,0px));z-index:166;pointer-events:none}
-  #discover-mini{pointer-events:none;top:calc(118px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-18px)}
-  #discover-mini.show{transform:translate(-50%,0)}
+  #discover-mini{pointer-events:none}
   .discover-skip{margin-top:10px;color:var(--faint);font-size:12px}
   .lib-item.preview{border-color:var(--text);box-shadow:0 0 0 2px var(--text)}
   .lib-item{min-width:0}.lib-item>span:nth-child(2){min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.25}
@@ -1145,7 +1144,8 @@
     .head-actions{gap:6px}
     .head-actions .btn{padding:8px 10px;font-size:13px}
     #btn-hint{max-width:128px}
-    #toast,#ach-banner,#discover-mini{top:calc(156px + env(safe-area-inset-top,0px));max-width:94vw}
+    #toast,#ach-banner{top:calc(156px + env(safe-area-inset-top,0px));max-width:94vw}
+    #discover-mini{max-width:94vw}
     .menu-card h3{top:-22px;margin-top:-22px;padding-top:22px}
   }
   @media (max-width:540px){
@@ -1160,15 +1160,15 @@
     .quest-mod .hud-label{display:flex;font-size:11.5px}
     .quest-mod .hud-main{font-size:13.5px}
     .quest-mod .hud-main .emo{display:grid;font-size:16px}
-    #toast,#ach-banner,#discover-mini{top:calc(164px + env(safe-area-inset-top,0px))}
+    #toast,#ach-banner{top:calc(164px + env(safe-area-inset-top,0px))}
     .stage-bar .btn{padding:8px 10px;font-size:13px}
     #btn-tidy span{display:none}
     .cal-cell{font-size:12px;border-radius:8px}
   }
   #challenge-bar{white-space:normal;border-radius:18px}
   #challenge-text{white-space:normal;line-height:1.35;overflow:visible;text-overflow:clip}
-  body.challenge-mode #toast,body.challenge-mode #ach-banner,body.challenge-mode #discover-mini{top:calc(176px + env(safe-area-inset-top,0px))}
-  @media (max-width:820px){body.challenge-mode #toast,body.challenge-mode #ach-banner,body.challenge-mode #discover-mini{top:calc(216px + env(safe-area-inset-top,0px))}}
+  body.challenge-mode #toast,body.challenge-mode #ach-banner{top:calc(176px + env(safe-area-inset-top,0px))}
+  @media (max-width:820px){body.challenge-mode #toast,body.challenge-mode #ach-banner{top:calc(216px + env(safe-area-inset-top,0px))}}
   @media (min-width:821px){aside.library{width:388px}.lib-item{gap:6px;padding:8px 10px;font-size:14.5px}}
   @media (min-width:1500px){header.wrap{padding-inline:24px}}
 </style>
@@ -1285,7 +1285,7 @@
 </main>
 
 <footer class="wrap">
-  <span class="ver" data-i18n="footerVer">元素合成 v7.0</span>
+  <span class="ver" data-i18n="footerVer">元素合成 v7.1</span>
   <span data-i18n="footerInfo">371 种可发现物 · 483 条配方 · 进度保存在本机浏览器</span>
 </footer>
 
@@ -1379,7 +1379,7 @@
       <button class="menu-btn" id="ts-settings" type="button"><svg class="icon"><use href="#i-gear"/></svg><span data-i18n="settings">设置</span></button>
     </nav>
     <div class="title-foot">
-      <span>v7.0</span>
+      <span>v7.1</span>
       <button class="btn" type="button" data-theme-toggle="label" aria-label="夜间模式"></button>
       <select class="lang-select" data-lang-select aria-label="Language" data-i18n-aria="language"><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
     </div>
@@ -2058,7 +2058,7 @@ makeQuest:"合出「{name}」",questTipSuffix:"。卡住了就点「提示」，
 questDoneTitle:"目标链全部完成",questDoneSub:"你就是宇宙造物主。剩下的图鉴靠自由探索，彩蛋线还有不少梗等着你。",
 dailyStreak:"连续 {n} 天",dailyDone:"已完成「{name}」",dailyDoneSub:"已累计打卡 {n} 次，明天换新目标。",
 dailyAgain:"你已经解锁过它了，再合成一次就算打卡。",dailyToday:"今天内合成出来即打卡成功。",dailyTotal:" 已累计打卡 {n} 次。",
-selSelected:"已选 <b>{emo} {name}</b>，点台面或元素库里的另一个元素即可合成",selEmpty:"台面是空的，从元素库点一个元素放上来",
+selSelected:"已选 <b>{emo} {name}</b>，点台面上的另一个元素即可合成",selEmpty:"台面是空的，从元素库点一个元素放上来",
 selMany:"台面上有 {n} 个元素，拖两个撞在一起试试",onBench:"台上 {n} 个",stageTag:"合成台",availNew:" · 现在能合出 {n} 种新东西",
 benchFull:"台面挤满了，先清掉几个再合成吧。",benchCrowd:"台面有点挤了，点「清空台面」能一键收拾，元素都在库里。",thrown:"扔掉了 {emo} {name}，元素库里随时能再拿。",
 cleared:"台面清空。元素都还在库里，别慌。",
@@ -2110,7 +2110,7 @@ makeQuest:"Craft “{name}”",questTipSuffix:". Stuck? Tap Hint — each tap re
 questDoneTitle:"Goal chain complete",questDoneSub:"You are the maker of this universe. The rest of the codex is free exploration — the easter-egg line still hides jokes.",
 dailyStreak:"{n}-day streak",dailyDone:"Done: “{name}”",dailyDoneSub:"{n} daily check-ins so far. New target tomorrow.",
 dailyAgain:"You've unlocked it before — craft it once more to check in.",dailyToday:"Craft it today to check in.",dailyTotal:" {n} check-ins so far.",
-selSelected:"Selected <b>{emo} {name}</b> — tap another element on the bench or in the library",selEmpty:"The bench is empty — tap an element in the library",
+selSelected:"Selected <b>{emo} {name}</b> — tap another element on the bench to combine",selEmpty:"The bench is empty — tap an element in the library",
 selMany:"{n} elements on the bench — drag two together",onBench:"{n} ON BENCH",stageTag:"SYNTHESIS BAY",availNew:" · {n} new discoveries craftable now",
 benchFull:"The bench is crowded — clear a few elements first.",benchCrowd:"The bench is getting crowded — Clear Bench tidies up; everything stays in the library.",thrown:"Discarded {emo} {name}. It's always in the library.",
 cleared:"Bench cleared. Everything is still in the library.",
@@ -2162,7 +2162,7 @@ makeQuest:"「{name}」を作ろう",questTipSuffix:"。詰まったら「ヒン
 questDoneTitle:"目標チェーン完了",questDoneSub:"あなたは宇宙の創造主。残りの図鑑は自由探索——おまけラインにはまだネタが眠っている。",
 dailyStreak:"連続 {n} 日",dailyDone:"完了「{name}」",dailyDoneSub:"累計 {n} 回チェックイン。明日は新しい目標。",
 dailyAgain:"すでに解放済み。もう一度合成すればチェックイン。",dailyToday:"今日中に合成すればチェックイン成功。",dailyTotal:" 累計 {n} 回チェックイン。",
-selSelected:"選択中 <b>{emo} {name}</b>——台かライブラリの別の元素をタップして合成",selEmpty:"台は空っぽ——ライブラリから元素をタップしよう",
+selSelected:"選択中 <b>{emo} {name}</b>——台の別の元素をタップして合成",selEmpty:"台は空っぽ——ライブラリから元素をタップしよう",
 selMany:"台の上に {n} 個の元素——2つをぶつけてみよう",onBench:"台に {n} 個",stageTag:"合成台",availNew:" · 今作れる新発見 {n} 種",
 benchFull:"台が混み合っている——少し片付けてから合成しよう。",benchCrowd:"台が混んできた——「台を空にする」で片付けよう。元素は全部ライブラリにある。",thrown:"{emo} {name} を捨てた。ライブラリからいつでも取れる。",
 cleared:"台を空にした。元素は全部ライブラリにある。",
@@ -2577,7 +2577,7 @@ makeQuest:"合出「{name}」",questTipSuffix:"。卡住了就點「提示」，
 questDoneTitle:"目標鏈全部完成",questDoneSub:"你就是宇宙造物主。剩下的圖鑑靠自由探索，彩蛋線還有不少梗等著你。",
 dailyStreak:"連續 {n} 天",dailyDone:"已完成「{name}」",dailyDoneSub:"已累計打卡 {n} 次，明天換新目標。",
 dailyAgain:"你已經解鎖過它了，再合成一次就算打卡。",dailyToday:"今天內合成出來即打卡成功。",dailyTotal:" 已累計打卡 {n} 次。",
-selSelected:"已選 <b>{emo} {name}</b>，點台面或元素庫裡的另一個元素即可合成",selEmpty:"台面是空的，從元素庫點一個元素放上來",
+selSelected:"已選 <b>{emo} {name}</b>，點台面上的另一個元素即可合成",selEmpty:"台面是空的，從元素庫點一個元素放上來",
 selMany:"台面上有 {n} 個元素，拖兩個撞在一起試試",onBench:"台上 {n} 個",stageTag:"合成台",availNew:" · 現在能合出 {n} 種新東西",
 benchFull:"台面擠滿了，先清掉幾個再合成吧。",benchCrowd:"台面有點擠了，點「清空台面」能一鍵收拾，元素都在庫裡。",thrown:"扔掉了 {emo} {name}，元素庫裡隨時能再拿。",
 cleared:"台面清空。元素都還在庫裡，別慌。",
@@ -2665,7 +2665,7 @@ makeQuest:"「{name}」 만들기",questTipSuffix:". 막히면 「힌트」를 �
 questDoneTitle:"목표 체인 완료",questDoneSub:"당신은 우주의 창조자입니다. 남은 도감은 자유 탐험 — 이스터에그 라인에 농담이 더 숨어 있습니다.",
 dailyStreak:"{n}일 연속",dailyDone:"완료 「{name}」",dailyDoneSub:"누적 {n}회 체크인. 내일은 새 목표.",
 dailyAgain:"이미 해금했습니다. 한 번 더 합성하면 체크인됩니다.",dailyToday:"오늘 안에 합성하면 체크인 성공.",dailyTotal:" 누적 {n}회 체크인.",
-selSelected:"선택됨 <b>{emo} {name}</b> — 대나 보관함의 다른 원소를 눌러 합성",selEmpty:"대가 비었습니다 — 보관함에서 원소를 누르세요",
+selSelected:"선택됨 <b>{emo} {name}</b> — 대 위의 다른 원소를 눌러 합성",selEmpty:"대가 비었습니다 — 보관함에서 원소를 누르세요",
 selMany:"대 위에 원소 {n}개 — 두 개를 부딪혀 보세요",onBench:"대 위에 {n}개",stageTag:"합성대",availNew:" · 지금 만들 수 있는 새 발견 {n}종",
 benchFull:"대가 붐빕니다 — 몇 개 치우고 합성하세요.",benchCrowd:"대가 붐비기 시작했습니다 — 「대 비우기」로 정리하세요. 원소는 전부 보관함에 있습니다.",thrown:"{emo} {name}을(를) 버렸습니다. 보관함에서 언제든 다시 꺼낼 수 있습니다.",
 cleared:"대를 비웠습니다. 원소는 전부 보관함에 있습니다.",
@@ -2751,7 +2751,7 @@ makeQuest:"Crea «{name}»",questTipSuffix:". ¿Atascado? Toca Pista — cada to
 questDoneTitle:"Cadena de objetivos completa",questDoneSub:"Eres el creador de este universo. El resto del códice es exploración libre — la línea de huevos de Pascua aún esconde bromas.",
 dailyStreak:"Racha de {n} días",dailyDone:"Hecho: «{name}»",dailyDoneSub:"{n} registros diarios hasta ahora. Mañana, nuevo objetivo.",
 dailyAgain:"Ya lo desbloqueaste — créalo una vez más para registrarte.",dailyToday:"Créalo hoy para registrarte.",dailyTotal:" {n} registros hasta ahora.",
-selSelected:"Seleccionado <b>{emo} {name}</b> — toca otro elemento en la mesa o la biblioteca",selEmpty:"La mesa está vacía — toca un elemento de la biblioteca",
+selSelected:"Seleccionado <b>{emo} {name}</b> — toca otro elemento en la mesa para combinar",selEmpty:"La mesa está vacía — toca un elemento de la biblioteca",
 selMany:"{n} elementos en la mesa — arrastra dos juntos",onBench:"{n} EN LA MESA",stageTag:"MESA DE SÍNTESIS",availNew:" · {n} descubrimientos nuevos posibles ahora",
 benchFull:"La mesa está llena — limpia unos elementos primero.",benchCrowd:"La mesa se está llenando — Limpiar mesa ordena todo; todo sigue en la biblioteca.",thrown:"Descartaste {emo} {name}. Siempre está en la biblioteca.",
 cleared:"Mesa limpia. Todo sigue en la biblioteca.",
@@ -2837,7 +2837,7 @@ makeQuest:"Créez « {name} »",questTipSuffix:". Bloqué ? Touchez Indice — c
 questDoneTitle:"Chaîne d'objectifs terminée",questDoneSub:"Vous êtes le créateur de cet univers. Le reste du codex, c'est l'exploration libre — la lignée easter-egg cache encore des blagues.",
 dailyStreak:"Série de {n} jours",dailyDone:"Fait : « {name} »",dailyDoneSub:"{n} pointages quotidiens jusqu'ici. Nouvel objectif demain.",
 dailyAgain:"Vous l'avez déjà débloqué — créez-le encore une fois pour pointer.",dailyToday:"Créez-le aujourd'hui pour pointer.",dailyTotal:" {n} pointages jusqu'ici.",
-selSelected:"Sélectionné <b>{emo} {name}</b> — touchez un autre élément sur l'établi ou dans la bibliothèque",selEmpty:"L'établi est vide — touchez un élément de la bibliothèque",
+selSelected:"Sélectionné <b>{emo} {name}</b> — touchez un autre élément sur l'établi pour combiner",selEmpty:"L'établi est vide — touchez un élément de la bibliothèque",
 selMany:"{n} éléments sur l'établi — faites-en glisser deux ensemble",onBench:"{n} SUR L'ÉTABLI",stageTag:"ÉTABLI DE SYNTHÈSE",availNew:" · {n} nouvelles découvertes possibles maintenant",
 benchFull:"L'établi est plein — dégagez quelques éléments d'abord.",benchCrowd:"L'établi se remplit — Vider l'établi fait le ménage ; tout reste dans la bibliothèque.",thrown:"Vous avez jeté {emo} {name}. Il est toujours dans la bibliothèque.",
 cleared:"Établi vidé. Tout est toujours dans la bibliothèque.",
@@ -2923,7 +2923,7 @@ makeQuest:"Erstelle „{name}“",questTipSuffix:". Festgefahren? Tippe Hinweis 
 questDoneTitle:"Zielkette abgeschlossen",questDoneSub:"Du bist der Schöpfer dieses Universums. Der Rest des Kodex ist freie Erkundung — die Easter-Egg-Linie versteckt noch Witze.",
 dailyStreak:"{n}-Tage-Serie",dailyDone:"Fertig: „{name}“",dailyDoneSub:"{n} tägliche Check-ins bisher. Morgen ein neues Ziel.",
 dailyAgain:"Du hast es schon freigeschaltet — erstelle es noch einmal zum Einchecken.",dailyToday:"Erstelle es heute zum Einchecken.",dailyTotal:" {n} Check-ins bisher.",
-selSelected:"Ausgewählt <b>{emo} {name}</b> — tippe ein anderes Element auf Werkbank oder in Bibliothek an",selEmpty:"Die Werkbank ist leer — tippe ein Element in der Bibliothek an",
+selSelected:"Ausgewählt <b>{emo} {name}</b> — tippe ein anderes Element auf der Werkbank an",selEmpty:"Die Werkbank ist leer — tippe ein Element in der Bibliothek an",
 selMany:"{n} Elemente auf der Werkbank — ziehe zwei zusammen",onBench:"{n} AUF DER WERKBANK",stageTag:"SYNTHESEBANK",availNew:" · {n} neue Entdeckungen jetzt möglich",
 benchFull:"Die Werkbank ist voll — räume erst ein paar Elemente weg.",benchCrowd:"Die Werkbank füllt sich — Werkbank leeren schafft Ordnung; alles bleibt in der Bibliothek.",thrown:"{emo} {name} weggeworfen. Es ist immer in der Bibliothek.",
 cleared:"Werkbank geleert. Alles ist noch in der Bibliothek.",
@@ -3189,12 +3189,15 @@ function applySaveData(d){
   soundOn = settings.sound;
   if (typeof d.soundOn === "boolean" && !d.settings){ soundOn = d.soundOn; settings.sound = d.soundOn; }
   milestonesHit = Array.isArray(d.milestones) ? new Set(d.milestones.filter(n=>[25,50,75].includes(n))) : new Set();
-  achAt = (d.achAt && typeof d.achAt === "object") ? d.achAt : {};
+  achAt = {};
+  if (d.achAt && typeof d.achAt === "object")
+    for (const k in d.achAt)
+      if (ACHS.some(a=>a[0]===k) && typeof d.achAt[k] === "number" && isFinite(d.achAt[k])) achAt[k] = d.achAt[k];
   usedRecipes = new Set(Array.isArray(d.usedRecipes) ? d.usedRecipes.filter(x=>typeof x==="string") : []);
   tutorialSeen = d.tutorialSeen === true;
   playSeconds = typeof d.playSeconds === "number" ? Math.max(0, Math.floor(d.playSeconds)||0) : 0;
   if (typeof d.lastPlayed === "number") lastPlayed = d.lastPlayed;
-  researchPoints = typeof d.researchPoints === "number" ? Math.min(180, Math.max(0, Math.floor(d.researchPoints)||0)) : 12;
+  researchPoints = typeof d.researchPoints === "number" ? Math.min(220, Math.max(0, Math.floor(d.researchPoints)||0)) : 12;
   discoveredAt = {};
   if (d.discoveredAt && typeof d.discoveredAt === "object"){
     for (const k in d.discoveredAt) if (ITEMS[k] && typeof d.discoveredAt[k] === "number") discoveredAt[k] = d.discoveredAt[k];
@@ -3457,7 +3460,10 @@ function renderLibrary(keepOrder){
             const target = overlapTarget(tk);
             if (target && recipeMap.has([tk.item, target.item].sort().join("+"))) combine(tk, target);
             else if (target){ removeToken(tk); setSelected(target); sfx.fail();
-              toast(itemName(id) + " + " + itemName(target.item) + ": " + failMsg() + failHint(id, target.item), 3400); }
+              stats.fail++; combo = 0; renderCombo();
+              if (!challenge && stats.fail >= 10) unlockAch("fail10");
+              toast(itemName(id) + " + " + itemName(target.item) + ": " + failMsg() + failHint(id, target.item), 3400);
+              renderProgress(); save(); }
             else { setSelected(tk); save(); }
           }
           renderLibrary(true);
@@ -3760,7 +3766,7 @@ function combine(t1, t2){
       earnRP(BIG_DISCOVERIES.includes(result) ? 6 : 2);
     }
   }
-  const newToken = spawnToken(result, mx, my);
+  const newToken = spawnToken(result, mx, my, true);
   if (newToken) setSelected(newToken);
   const catColor = getComputedStyle(document.documentElement)
     .getPropertyValue("--" + ITEMS[result].c).trim() || "#e9bc5f";
@@ -3800,7 +3806,7 @@ function combine(t1, t2){
     sfx.discover();
     const pctNow = unlocked.size / TOTAL * 100;
     const milestone = [25,50,75].some(m=>pctNow >= m && !milestonesHit.has(m));
-    if (BIG_DISCOVERIES.includes(result) || unlocked.size >= TOTAL){
+    if (!challenge && (BIG_DISCOVERIES.includes(result) || unlocked.size >= TOTAL)){
       showDiscovery(result, a, b);
     } else {
       lastDiscovery = { id:result, a:a, b:b };
@@ -3897,8 +3903,8 @@ function attachTokenHandlers(t){
     const c = tokenCenter(t); const dup = spawnToken(t.item, c.x + 56, c.y + 44);
     if (dup){ setSelected(dup); sfx.spawn(); save(); } });
   t.el.addEventListener("keydown", e=>{
-    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); handleTap(t); }
-    if (e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); removeToken(t); }
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); handleTap(t); }
+    if (e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); e.stopPropagation(); removeToken(t); }
   });
 }
 
@@ -4002,7 +4008,9 @@ function doReset(){
   undoStack = []; hintState = null; playSeconds = 0; welcomed = false;
   researchPoints = 12; discoveredAt = {}; milestoneRewards = new Set(); achAt = {}; usedRecipes = new Set(); pendingLib = null;
   records = { sprintBest:0, raceBestTime:0, raceBestSteps:0 };
-  quitChallenge(true);
+  /* 挑战中重置：直接拆除挑战，绝不能走 quitChallenge 把主线快照恢复回来 */
+  if (challenge){ stopChallengeTimer(); challenge = null; mainSnapshot = null;
+    document.body.classList.remove("challenge-mode"); updateChallengeBar(); }
   daily = { date:"", count:0, streak:0, lastDone:"",
     target: daily.targetDate === todayStr() ? daily.target : "",
     targetDate: daily.targetDate === todayStr() ? daily.targetDate : "" };
@@ -4111,6 +4119,7 @@ document.getElementById("ach-overlay").addEventListener("click", e=>{
 });
 function doUndo(){
   const snap = undoStack.pop(); if (!snap) return;
+  pendingLib = null; hintState = null;
   [...tokens].forEach(removeToken); setSelected(null);
   unlocked = new Set(snap.unlocked); stats = snap.stats; combo = snap.combo;
   if (typeof snap.bestCombo === "number") bestCombo = snap.bestCombo;
@@ -4205,13 +4214,14 @@ document.addEventListener("keydown", e=>{
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (!gameStarted || paused) return;
-  if (isOpen("book-overlay") || isOpen("ach-overlay") || isOpen("settings-overlay") || isOpen("tut-overlay") || isOpen("discover-overlay") || isOpen("detail-overlay") || isOpen("stats-overlay") || isOpen("challenge-overlay")) return;
+  if (isOpen("book-overlay") || isOpen("ach-overlay") || isOpen("settings-overlay") || isOpen("tut-overlay") || isOpen("discover-overlay") || isOpen("detail-overlay") || isOpen("stats-overlay") || isOpen("challenge-overlay") || isOpen("daily-overlay")) return;
   const k = e.key.toLowerCase();
   if (k === "h") doHint();
   else if (k === "z") doUndo();
   else if (k === "c") doClear();
   else if (k === "b") openBook();
   else if (e.key === " "){
+    if (e.target && e.target.closest && e.target.closest("button, a, .token, [role='button']")) return;
     e.preventDefault();
     if (selected){
       const c = tokenCenter(selected);
@@ -4232,6 +4242,7 @@ window.addEventListener("resize", ()=>tokens.forEach(clampToken));
 /* ================= v5.0 菜单 / 设置 / 语言应用 ================= */
 const overlayFocusFrom = {};
 function openOverlay(id){
+  if (typeof hideCurrentNotice === "function") hideCurrentNotice();
   const el = document.getElementById(id);
   if (!el.classList.contains("show")) overlayFocusFrom[id] = document.activeElement;
   el.classList.add("show");
@@ -4240,6 +4251,7 @@ function openOverlay(id){
 }
 function closeOverlay(id){
   document.getElementById(id).classList.remove("show");
+  if (typeof pumpNotice === "function") setTimeout(pumpNotice, 250);
   const back = overlayFocusFrom[id];
   delete overlayFocusFrom[id];
   if (back && document.contains(back) && back !== document.body){
@@ -5017,7 +5029,7 @@ document.getElementById("btn-import-save").addEventListener("click", function(){
   setSelected(null);
   try{ applySaveData(parsed.data); }
   catch(e){ transferStatus(t("importInvalid"), "err"); sfx.fail(); seedStage(); return; }
-  combo = 0; undoStack = []; hintState = null; newSet = new Set();
+  combo = 0; undoStack = []; hintState = null; pendingLib = null; newSet = new Set();
   libOrder = null; activeCat = "all"; hadSave = true; welcomed = true;
   document.getElementById("search").value = "";
   document.getElementById("save-code").value = "";
@@ -5165,8 +5177,8 @@ tips:"Tipps: Vorschau in der Bibliothek, Bank antippen zum Platzieren/Kombiniere
 };
 for (const _l of Object.keys(V7_UI)) Object.assign(UI[_l], V7_UI[_l]);
 for (const _l of LANGS){
-  UI[_l].footerVer = (UI[_l].h1a || "Element Lab") + " v7.0";
-  UI[_l].footerInfo = TOTAL + " · " + RECIPES.length + " · v7.0";
+  UI[_l].footerVer = (UI[_l].h1a || "Element Lab") + " v7.1";
+  UI[_l].footerInfo = TOTAL + " · " + RECIPES.length + " · v7.1";
 }
 /* 成就阈值文案随扩容更新（旧存档 id 不变） */
 const ACH_THRESHOLDS = { n25:75, n50:150, n75:250, n95:TOTAL };
@@ -5206,8 +5218,15 @@ for (const _l of Object.keys(DESC_FIX)) Object.assign(ITEM_I18N[_l], DESC_FIX[_l
 const noticeQueue = [];
 let noticeBusy = false, currentNotice = null, noticeTimer = null;
 function noticeBlocked(){
-  return document.getElementById("discover-mini").classList.contains("show") ||
-         !!document.querySelector(".overlay.show");
+  return !!document.querySelector(".overlay.show");
+}
+function hideCurrentNotice(){
+  if (!noticeBusy) return;
+  clearTimeout(noticeTimer);
+  toastEl.classList.remove("show");
+  document.getElementById("ach-banner").classList.remove("show");
+  noticeBusy = false; currentNotice = null;
+  setTimeout(pumpNotice, 450);
 }
 function pumpNotice(){
   if (noticeBusy || !noticeQueue.length) return;
@@ -5233,17 +5252,18 @@ function toast(msg, ms, urgent){
     }, ms || 2600);
     return;
   }
-  const last = noticeQueue[noticeQueue.length - 1];
-  if (last && last.kind === "toast"){ last.msg = msg; last.ms = ms || 2600; return; }
+  const queued = noticeQueue.find(x=>x.kind === "toast");
+  if (queued){ queued.msg = msg; queued.ms = ms || 2600; pumpNotice(); return; }
+  while (noticeQueue.length >= 2) noticeQueue.shift();
   const item = { kind:"toast", msg:msg, ms:ms || 2600,
     show(){ toastEl.textContent = item.msg; toastEl.classList.add("show"); } };
   noticeQueue.push(item);
   pumpNotice();
 }
 function showAchBanner(a){
-  const last = noticeQueue[noticeQueue.length - 1];
-  if (last && last.kind === "ach"){ last.list.push(a); last.ms = Math.min(5200, last.ms + 700); return; }
-  const item = { kind:"ach", list:[a], ms:3400,
+  const queued = noticeQueue.find(x=>x.kind === "ach");
+  if (queued){ queued.list.push(a); queued.ms = Math.min(4200, queued.ms + 500); pumpNotice(); return; }
+  const item = { kind:"ach", list:[a], ms:2800,
     show(){
       const banner = document.getElementById("ach-banner");
       const names = item.list.map(x=>achText(x)[0]);
@@ -5353,7 +5373,7 @@ function renderQuest(){
   document.getElementById("daily-sub").textContent = isDone
     ? t("dailyDoneSub",{n:daily.count})
     : (unlocked.has(dt) ? t("dailyAgain") : t("dailyToday")) + t("dailyTotal",{n:daily.count}) +
-      " " + t("dailyReward",{n:10 + Math.min(5, daily.streak + 1)});
+      " " + t("dailyReward",{n:dailyRewardPreview()});
   const dot = document.getElementById("daily-dot");
   if (dot) dot.classList.toggle("show", !isDone);
   const db = document.getElementById("btn-daily");
@@ -5361,7 +5381,12 @@ function renderQuest(){
 }
 
 /* ---------- 每日挑战：独立入口 + 日历 + 奖励预览 ---------- */
-function dailyRewardPreview(){ return 10 + Math.min(5, daily.streak + 1); }
+function dailyRewardPreview(){
+  const y = new Date(Date.now() - 864e5);
+  const yStr = y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  const nextStreak = daily.lastDone === yStr ? daily.streak + 1 : 1;
+  return 10 + Math.min(5, nextStreak);
+}
 function renderDailyDetail(){
   const dt = dailyTarget(), isDone = daily.lastDone === todayStr();
   const now = new Date(), y = now.getFullYear(), m = now.getMonth();
@@ -5529,13 +5554,15 @@ function deoverlapToken(tk){
 }
 function tidyBench(){
   if (!tokens.length){ toast(t("selEmpty")); return; }
-  const {w} = stageSize();
+  const {w,h} = stageSize();
   const catIdx = Object.keys(CATS);
   const sorted = [...tokens].sort((p,q)=>
     catIdx.indexOf(ITEMS[p.item].c) - catIdx.indexOf(ITEMS[q.item].c) ||
     itemName(p.item).localeCompare(itemName(q.item), LANG_LOCALES[settings.lang] || "en"));
-  const cols = Math.max(1, Math.floor((w - 24) / 172));
-  const cellW = (w - 24) / cols, cellH = 66;
+  const cols = Math.max(1, Math.min(sorted.length, Math.floor((w - 24) / 150) || 1));
+  const rows = Math.ceil(sorted.length / cols);
+  const cellW = (w - 24) / cols;
+  const cellH = Math.max(52, Math.min(66, (h - 28) / Math.max(1, rows)));
   sorted.forEach((tk,i)=>{
     tk.x = 12 + (i % cols) * cellW + Math.max(0, (cellW - tk.el.offsetWidth) / 2);
     tk.y = 14 + Math.floor(i / cols) * cellH;
@@ -5873,23 +5900,25 @@ function finishRace(){
   const elapsed = Math.max(1, Math.round((Date.now() - challenge.startAt)/1000));
   challenge.done = true;
   stopChallengeTimer();
+  challenge = null;
+  exitChallengeRestore();
+  updateChallengeBar();
+  /* 结算立即完成，只有结果卡延迟展示，避免窗口期内开新挑战被干扰 */
+  const isRecord = !records.raceBestTime || elapsed < records.raceBestTime;
+  if (isRecord){ records.raceBestTime = elapsed; records.raceBestSteps = steps; }
+  const reward = Math.max(5, Math.min(25,
+    12 + Math.max(0, par - steps) * 2 + Math.max(0, 10 - Math.floor(elapsed/30))));
+  earnRP(reward);
+  unlockAch("race");
+  lastChallengeType = "race";
+  save(); renderProgress();
   setTimeout(()=>{
-    challenge = null;
-    exitChallengeRestore();
-    updateChallengeBar();
-    const isRecord = !records.raceBestTime || elapsed < records.raceBestTime;
-    if (isRecord){ records.raceBestTime = elapsed; records.raceBestSteps = steps; }
-    const reward = Math.max(5, Math.min(25,
-      12 + Math.max(0, par - steps) * 2 + Math.max(0, 10 - Math.floor(elapsed/30))));
-    earnRP(reward);
-    unlockAch("race");
-    lastChallengeType = "race";
+    if (challenge) return; /* 已开新挑战就不弹旧结果卡打断 */
     showChallengeResult("🎯", t("raceDone"),
       t("raceResult",{steps:steps,t:fmtDuration(elapsed),name:itemName(target)}),
       (isRecord ? t("newRecord") + " " : "") +
       t("bestRecord",{v:fmtDuration(records.raceBestTime) + " · " + t("stepsLabel",{n:records.raceBestSteps})}) +
       "<br>" + t("rewardLine",{n:reward}));
-    save(); renderProgress();
   }, 900);
 }
 
