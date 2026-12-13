@@ -10,7 +10,7 @@
     "dev": "npm run sync && tauri dev",
     "icon:placeholder": "node ./scripts/make-placeholder-icon.mjs",
     "sync": "node ./scripts/sync.mjs",
-    "tauri": "tauri"
+    "tauri": "node ./scripts/ensure-icons.mjs && tauri"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"
