@@ -8,8 +8,8 @@ A STEM element-crafting game: start with hydrogen, oxygen, carbon and energy, co
 
 - 拖动两个元素相撞（或依次点选）进行合成，新发现会加入元素库。
 - Drag two elements together (or tap them in turn) to combine; new discoveries join your library.
-- 95 种可发现物、113 条配方，含猫彩蛋线：猫 + 人类 = 主子，猫 + 水 = 金鱼危机，猫 + 烹饪 = 鸡肉肠。
-- 95 discoveries and 113 recipes, including a cat easter-egg line: Cat + Human = Master, Cat + Water = Goldfish Crisis, Cat + Cooking = Chicken Sausage.
+- 371 种可发现物、483 条配方，含猫彩蛋线：猫 + 人类 = 主子，猫 + 水 = 金鱼危机，猫 + 烹饪 = 鸡肉肠。
+- 371 discoveries and 483 recipes, including a cat easter-egg line: Cat + Human = Master, Cat + Water = Goldfish Crisis, Cat + Cooking = Chicken Sausage.
 
 ## 功能 / Features
 
@@ -28,4 +28,4 @@ Open `index.html` in any modern browser. No build step, no server required.
 
 ## 版本 / Version
 
-v6.1
+v7.0
