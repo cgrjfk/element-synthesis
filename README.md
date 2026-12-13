@@ -28,7 +28,7 @@ Open `index.html` in any modern browser. No build step, no server required.
 
 ## 版本 / Version
 
-v7.1
+v8.0
 
 ## Steam 上架准备 / Steam release preparation
 
