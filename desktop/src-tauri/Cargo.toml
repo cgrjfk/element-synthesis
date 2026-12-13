@@ -1,0 +1,20 @@
+[package]
+name = "element-synthesis"
+version = "7.1.0"
+description = "Element Synthesis: From Hydrogen to the Universe / 元素合成：从氢到宇宙"
+authors = ["cgrjfk"]
+edition = "2021"
+
+# The `_lib` suffix prevents the library name from clashing with the
+# binary name on Windows (see the Tauri 2 project template).
+[lib]
+name = "element_synthesis_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

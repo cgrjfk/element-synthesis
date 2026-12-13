@@ -1,0 +1,18 @@
+{
+  "name": "element-synthesis-desktop",
+  "version": "7.1.0",
+  "private": true,
+  "description": "Tauri 2.x desktop packaging for Element Synthesis / 元素合成：从氢到宇宙 (Steam build)",
+  "type": "module",
+  "scripts": {
+    "build": "npm run sync && tauri build",
+    "build:debug": "npm run sync && tauri build --debug",
+    "dev": "npm run sync && tauri dev",
+    "icon:placeholder": "node ./scripts/make-placeholder-icon.mjs",
+    "sync": "node ./scripts/sync.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
