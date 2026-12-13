@@ -1,0 +1,120 @@
+# Build the Tauri 2.x desktop app (desktop/) for Windows / macOS / Linux.
+#
+# Triggers:
+#   - pushing a version tag (v*)  -> build + attach installers to a
+#                                    GitHub Release of the same name
+#   - manual run (workflow_dispatch) -> build + upload workflow artifacts only
+#
+# The game itself is the repo-root index.html; each job syncs it into
+# desktop/dist/ before building (see desktop/README.md).
+name: Build Desktop (Tauri)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+# tauri-action needs write access to create/attach to the Release on tag builds.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rust-targets: ""
+            tauri-args: ""
+          # Universal binary so one .app/.dmg runs on Intel + Apple Silicon.
+          - os: macos-latest
+            rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+            tauri-args: "--target universal-apple-darwin"
+          - os: ubuntu-22.04
+            rust-targets: ""
+            tauri-args: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install frontend tooling (@tauri-apps/cli)
+        working-directory: desktop
+        run: npm install
+
+      - name: Sync game into desktop/dist
+        shell: bash
+        run: bash desktop/sync.sh
+
+      # Icons are generated from desktop/app-icon.png. If real icons have
+      # not been committed yet, fall back to the placeholder artwork so
+      # the build still produces installers (replace before shipping).
+      - name: Generate icons if missing
+        shell: bash
+        working-directory: desktop
+        run: |
+          if [ -f src-tauri/icons/icon.ico ]; then
+            echo "committed icons found, skipping generation"
+          else
+            echo "::warning::src-tauri/icons not committed; generating placeholder icons"
+            if [ ! -f app-icon.png ]; then
+              node scripts/make-placeholder-icon.mjs
+            fi
+            npx tauri icon app-icon.png
+          fi
+
+      - name: Build with Tauri
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          args: ${{ matrix.tauri-args }}
+          # Only tag builds publish a Release; manual runs just build.
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+          releaseName: "Element Synthesis ${{ github.ref_name }}"
+          releaseBody: "Desktop builds of Element Synthesis / 元素合成：从氢到宇宙 (Windows / macOS / Linux)."
+          releaseDraft: true
+          prerelease: false
+
+      - name: Upload installers as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: element-synthesis-${{ matrix.os }}
+          path: desktop/src-tauri/target/**/bundle/**/*
+          if-no-files-found: error
+          retention-days: 30
