@@ -1491,6 +1491,35 @@
   .fd-claim-btn{min-height:38px;padding:7px 15px;font-size:13px}
   .set-fd-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .set-fd-ctl .fd-nick-input{min-width:130px}
+  /* ---------- 每日同题竞速 + 排行榜 ---------- */
+  #race-overlay,#board-overlay,#race-result-overlay{z-index:152}
+  .lb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .lb-tab{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--panel-2);color:var(--muted);font-size:14px;font-weight:800;font-family:inherit}
+  .lb-tab.on{background:var(--text);color:var(--panel-solid,#fff);border-color:var(--text)}
+  .lb-mode{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.65}
+  .lb-mode .lb-local{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid rgba(233,188,95,.65);
+    background:rgba(233,188,95,.12);color:var(--accent);font-weight:800;font-size:12px;margin-right:7px}
+  .lb-list{display:grid;gap:7px;margin-top:12px;max-height:44dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+  .lb-row{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--line)}
+  .lb-row.mine{border-color:rgba(233,188,95,.65);background:rgba(233,188,95,.09)}
+  .lb-rank{font-family:var(--mono);font-weight:700;font-size:15px;min-width:34px;text-align:center;flex:none}
+  .lb-row.top1 .lb-rank{color:#d9a521}.lb-row.top2 .lb-rank{color:#9aa3ad}.lb-row.top3 .lb-rank{color:#c07f4a}
+  .lb-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .lb-main b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-score{font-family:var(--mono);font-weight:700;font-size:14px;flex:none;text-align:right}
+  .lb-empty{color:var(--muted);font-size:14px;line-height:1.7;margin:12px 0 0}
+  .lb-target{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:16px;
+    background:var(--panel-2);border:1px solid var(--line)}
+  .lb-target .emo{width:56px;height:56px;font-size:34px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--cat,#888) 14%,transparent);border:1px solid var(--line)}
+  .lb-target .dt-main{font-size:18px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+  .lb-target .dt-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:4px}
+  .lb-mybest{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted)}
+  .lb-mybest b{color:var(--text);font-family:var(--mono)}
+  .lb-rules{margin-top:12px;color:var(--faint);font-size:12.5px;line-height:1.7}
 </style>
 
 </head>
@@ -1813,7 +1842,7 @@
       <button class="menu-btn" id="ts-dlc" type="button"><svg class="icon"><use href="#i-layers"/></svg><span class="menu-txt"><span data-i18n="dlcShop">DLC 商店</span><span class="menu-desc" data-i18n="dlcMenuDesc">扩展内容包：启用后合并进元素库</span></span></button>
     </nav>
     <div class="title-foot">
-      <span>v8.1.0</span>
+      <span>v8.2.0</span>
       <button class="btn" type="button" data-theme-toggle="label" aria-label="夜间模式"></button>
       <select class="lang-select" data-lang-select aria-label="Language" data-i18n-aria="language"><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
     </div>
@@ -1826,6 +1855,7 @@
     <h3><svg class="icon" style="width:22px;height:22px"><use href="#i-cal"/></svg><span data-i18n="daily">今日挑战</span></h3>
     <div id="daily-detail"></div>
     <div class="menu-list">
+      <button class="menu-btn" id="daily-race-go" type="button"><svg class="icon"><use href="#i-flag"/></svg><span class="menu-txt"><span id="daily-race-go-label">每日同题竞速</span><span class="menu-desc" id="daily-race-go-desc">全服同一题，比步数与用时</span></span></button>
       <button class="menu-btn primary" id="daily-go" type="button"><svg class="icon"><use href="#i-play"/></svg><span data-i18n="dailyGo">去合成</span></button>
       <button class="menu-btn" id="daily-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
     </div>
@@ -1853,12 +1883,14 @@
       <button class="menu-btn" id="pause-settings" type="button"><svg class="icon"><use href="#i-gear"/></svg><span data-i18n="settings">设置</span></button>
       <button class="menu-btn" id="pause-sprint" type="button"><svg class="icon"><use href="#i-timer"/></svg><span class="menu-txt"><span data-i18n="sprint">限时冲刺</span><span class="menu-desc" data-i18n="sprintDesc">3 分钟内尽量多合出新发现</span></span></button>
       <button class="menu-btn" id="pause-race" type="button"><svg class="icon"><use href="#i-flag"/></svg><span class="menu-txt"><span data-i18n="race">目标竞速</span><span class="menu-desc" data-i18n="raceDesc">随机目标，步数与用时越少越好</span></span></button>
+      <button class="menu-btn" id="pause-daily-race" type="button"><svg class="icon"><use href="#i-flag"/></svg><span class="menu-txt"><span id="pause-daily-race-label">每日同题竞速</span><span class="menu-desc" id="pause-daily-race-desc">全服同一题，比步数与用时</span></span></button>
       <button class="menu-btn" id="pause-puzzle" type="button"><svg class="icon"><use href="#i-target"/></svg><span class="menu-txt"><span data-i18n="puzzle">谜题关卡</span><span class="menu-desc" data-i18n="puzzleDesc">固定库存与步数预算，逐关挑战</span></span></button>
       <button class="menu-btn" id="pause-collection" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span class="menu-txt"><span data-i18n="collection">收藏册</span><span class="menu-desc" data-i18n="collectionDesc">章节三星与炼金术师段位</span></span></button>
       <button class="menu-btn" id="pause-dlc" type="button"><svg class="icon"><use href="#i-layers"/></svg><span class="menu-txt"><span data-i18n="dlcShop">DLC 商店</span><span class="menu-desc" data-i18n="dlcMenuDesc">扩展内容包：启用后合并进元素库</span></span></button>
       <button class="menu-btn" id="pause-stats" type="button"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="statsPage">统计</span></button>
       <button class="menu-btn" id="pause-book" type="button"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="codex">图鉴</span></button>
       <button class="menu-btn" id="pause-fd" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span class="menu-txt"><span id="pause-fd-label">全服首发现</span><span class="menu-desc" id="pause-fd-desc">谁第一个合出它，名字就刻进图鉴</span></span></button>
+      <button class="menu-btn" id="pause-board" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span class="menu-txt"><span id="pause-board-label">排行榜</span><span class="menu-desc" id="pause-board-desc">竞速 · 解谜星数 · 首发现猎手</span></span></button>
       <button class="menu-btn" id="pause-ach" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span data-i18n="ach">成就</span></button>
       <button class="menu-btn" id="pause-title" type="button"><svg class="icon"><use href="#i-home"/></svg><span data-i18n="exitTitle">回到标题</span></button>
     </nav>
@@ -2046,6 +2078,50 @@
     <div id="fd-body"></div>
     <div class="menu-list" style="margin-top:18px">
       <button class="menu-btn primary" id="fd-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay menu-overlay" id="race-overlay" role="dialog" aria-modal="true" aria-label="Daily Race">
+  <div class="menu-card">
+    <h3><svg class="icon" style="width:22px;height:22px"><use href="#i-flag"/></svg><span id="race-title">每日同题竞速</span></h3>
+    <div id="race-body"></div>
+    <div class="menu-list" style="margin-top:18px">
+      <button class="menu-btn primary" id="race-start" type="button"><svg class="icon"><use href="#i-play"/></svg><span id="race-start-label">开始竞速</span></button>
+      <button class="menu-btn" id="race-board-btn" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span id="race-board-label">排行榜</span></button>
+      <button class="menu-btn" id="race-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay menu-overlay" id="board-overlay" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="menu-card">
+    <h3><svg class="icon" style="width:22px;height:22px"><use href="#i-trophy"/></svg><span id="board-title">排行榜</span></h3>
+    <div class="lb-tabs" role="tablist">
+      <button class="lb-tab" id="lb-tab-race" type="button" role="tab">竞速</button>
+      <button class="lb-tab" id="lb-tab-puzzle" type="button" role="tab">解谜</button>
+      <button class="lb-tab" id="lb-tab-fd" type="button" role="tab">首发现</button>
+    </div>
+    <div id="board-body"></div>
+    <div class="menu-list" style="margin-top:18px">
+      <button class="menu-btn" id="board-refresh" type="button"><svg class="icon"><use href="#i-reset"/></svg><span id="board-refresh-label">刷新</span></button>
+      <button class="menu-btn primary" id="board-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay menu-overlay" id="race-result-overlay" role="dialog" aria-modal="true" aria-label="Daily Race Result">
+  <div class="menu-card challenge-result">
+    <div class="big" id="rr-emo">🏁</div>
+    <h3 id="rr-title" style="justify-content:center"></h3>
+    <div class="res-main" id="rr-main"></div>
+    <div class="res-sub" id="rr-sub"></div>
+    <div class="menu-list">
+      <button class="menu-btn primary" id="rr-share" type="button"><svg class="icon"><use href="#i-export"/></svg><span id="rr-share-label">分享成绩卡</span></button>
+      <button class="menu-btn" id="rr-board" type="button"><svg class="icon"><use href="#i-trophy"/></svg><span id="rr-board-label">排行榜</span></button>
+      <button class="menu-btn" id="rr-again" type="button"><svg class="icon"><use href="#i-play"/></svg><span id="rr-again-label">再刷一次</span></button>
+      <button class="menu-btn" id="rr-close" type="button"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="close">关闭</span></button>
     </div>
   </div>
 </div>
@@ -4019,6 +4095,7 @@ function renderLibrary(keepOrder){
             if (target && recipeMap.has([tk.item, target.item].sort().join("+"))) combine(tk, target);
             else if (target){ removeToken(tk); setSelected(target); sfx.fail();
               stats.fail++; combo = 0; renderCombo();
+              if (challenge && challenge.type === "race"){ challenge.steps++; updateChallengeBar(); }
               if (!challenge && stats.fail >= 10) unlockAch("fail10");
               toast(itemName(id) + " + " + itemName(target.item) + ": " + failMsg() + failHint(id, target.item), 3400);
               try{ kittyReact(stats.fail % 2 ? "fail" : "yawn", 2100); }catch(e){}
@@ -6132,10 +6209,12 @@ function tidyBench(){
   const cols = Math.max(1, Math.min(sorted.length, Math.floor((w - 24) / 150) || 1));
   const rows = Math.ceil(sorted.length / cols);
   const cellW = (w - 24) / cols;
-  const cellH = Math.max(52, Math.min(66, (h - 28) / Math.max(1, rows)));
+  const bar = document.getElementById("challenge-bar");
+  const topPad = (bar && !bar.hidden) ? bar.offsetHeight + 26 : 14;
+  const cellH = Math.max(52, Math.min(66, (h - topPad - 14) / Math.max(1, rows)));
   sorted.forEach((tk,i)=>{
     tk.x = 12 + (i % cols) * cellW + Math.max(0, (cellW - tk.el.offsetWidth) / 2);
-    tk.y = 14 + Math.floor(i / cols) * cellH;
+    tk.y = topPad + Math.floor(i / cols) * cellH;
     clampToken(tk); snapToken(tk);
   });
   save(); updateSelInfo();
@@ -6181,6 +6260,7 @@ function handleTap(tk){
       if (partner) combine(partner, tk);
     } else {
       stats.fail++; combo = 0; renderCombo();
+      if (challenge && challenge.type === "race"){ challenge.steps++; updateChallengeBar(); }
       if (!challenge && stats.fail >= 10) unlockAch("fail10");
       tk.el.classList.remove("shake"); void tk.el.offsetWidth; tk.el.classList.add("shake");
       sfx.fail();
@@ -9241,6 +9321,957 @@ window.FirstDiscovery = {
   flush: fdFlushQueue
 };
 fdSyncUI();
+
+/* ================= 每日同题竞速 + 排行榜（v8.2.0） =================
+   每日同题：以 UTC 日期为种子，从基础元素（不含 DLC）中确定性选出当日目标，
+   全服同一题；par 为 BFS 算出的最少成功步数（隔离库存、失败也计步）。
+   排行榜三榜整合：当日竞速（步数→用时）、解谜总星、首发现猎手；昵称沿用首发现昵称。
+   服务器接口（复用 FIRST_DISCOVERY_API 同一 Worker，服务端待更新）：
+     POST {API}/race/submit   body: {"date":"2026-12-14","nickname":"Rick","steps":8,"timeMs":65432,"target":"cat","par":5}
+       -> {"rank":3,"total":128,"board":[{"nickname":"...","steps":7,"timeMs":51234}, ...]}
+       服务端须：校验 date 为当日（±1 天容差）、steps>=par、timeMs 合理下限；
+       每昵称每日只保留最佳（步数小优先，步数同用时小优先）；昵称复检 + IP 限流。
+     GET  {API}/race/board?date=YYYY-MM-DD
+       -> {"date":"...","board":[{"nickname":"...","steps":7,"timeMs":51234}, ...]}（也接受裸数组）
+     POST {API}/puzzle/submit body: {"nickname":"Rick","stars":42}
+       -> {"rank":5,"total":300,"board":[{"nickname":"...","stars":58}, ...]}
+       服务端须：stars 0–60 校验，每昵称只保留最高星。
+     GET  {API}/puzzle/board -> {"board":[{"nickname":"...","stars":58}, ...]}（也接受裸数组）
+   服务器未更新（404/501）或离线时优雅降级为本地榜并标注，成绩进离线队列联网重试。 */
+const LB_UI = {
+zh:{title:"每日同题竞速",menuDesc:"全服同一题，比步数与用时",board:"排行榜",boardDesc:"竞速 · 解谜星数 · 首发现猎手",
+  tabRace:"🏁 今日竞速",tabPuzzle:"🧩 解谜总星",tabFd:"🏆 首发现",
+  todayTarget:"今日目标 · {date}（UTC）",par:"par {n} 步",myBest:"我的最佳",myRank:"当前排名",noBest:"今天还没跑过，第一名虚位以待",
+  start:"开始竞速",retry:"再刷一次（只保留最佳）",again:"再刷一次",share:"分享成绩卡",refresh:"刷新",
+  rules:"隔离库存：只用四个初始元素从零合起，失败也计步；先比步数，步数相同比用时。提示在竞速中禁用，计时不暂停。可以反复刷，每日只保留最佳成绩。",
+  resultTitle:"同题竞速完成",rankLine:"全服排名 #{rank} / {total}",rankLocal:"本地榜排名 #{rank}",
+  submitting:"成绩提交中…",pending:"待联网提交 {n} 条，联网后自动重试",localTag:"本地榜",
+  localMode:"服务器竞速接口未就绪或离线，先记在本地榜，联网后自动提交。",
+  onlineMode:"全服模式 · 已连接排行榜服务器",cachedMode:"离线 · 显示上次缓存的全服榜",
+  emptyRace:"今天还没有成绩。跑完一局，你就是榜首。",emptyPuzzle:"还没有解谜星数上榜。去谜题关卡拿星吧。",
+  emptyFd:"还没有首发现记录。合出一个新元素，抢下全服第一。",
+  puzzleMine:"我的总星",puzzleGo:"去谜题关卡",fdGo:"打开首发现榜",fdHunters:"首发现猎手榜",fdRecent:"最近首发现",
+  hintBlocked:"同题竞速禁用提示，靠自己合出来才算数",invalidScore:"成绩未通过校验（步数低于 par），未提交",
+  newBest:"今日新最佳！",bestKept:"未超过今日最佳，榜上保留最佳成绩",raceStart:"🏁 今日同题：合出「{name}」· par {par} 步",
+  shareRace:"🏁 同题竞速 {date} · {name} · {steps} 步 · {time}",shareRank:" · #{rank}"},
+tw:{title:"每日同題競速",menuDesc:"全服同一題，比步數與用時",board:"排行榜",boardDesc:"競速 · 解謎星數 · 首發現獵手",
+  tabRace:"🏁 今日競速",tabPuzzle:"🧩 解謎總星",tabFd:"🏆 首發現",
+  todayTarget:"今日目標 · {date}（UTC）",par:"par {n} 步",myBest:"我的最佳",myRank:"目前排名",noBest:"今天還沒跑過，第一名虛位以待",
+  start:"開始競速",retry:"再刷一次（只保留最佳）",again:"再刷一次",share:"分享成績卡",refresh:"重新整理",
+  rules:"隔離庫存：只用四個初始元素從零合起，失敗也計步；先比步數，步數相同比用時。提示在競速中禁用，計時不暫停。可以反覆刷，每日只保留最佳成績。",
+  resultTitle:"同題競速完成",rankLine:"全服排名 #{rank} / {total}",rankLocal:"本地榜排名 #{rank}",
+  submitting:"成績提交中…",pending:"待聯網提交 {n} 條，聯網後自動重試",localTag:"本地榜",
+  localMode:"伺服器競速介面未就緒或離線，先記在本地榜，聯網後自動提交。",
+  onlineMode:"全服模式 · 已連接排行榜伺服器",cachedMode:"離線 · 顯示上次快取的全服榜",
+  emptyRace:"今天還沒有成績。跑完一局，你就是榜首。",emptyPuzzle:"還沒有解謎星數上榜。去謎題關卡拿星吧。",
+  emptyFd:"還沒有首發現記錄。合出一個新元素，搶下全服第一。",
+  puzzleMine:"我的總星",puzzleGo:"去謎題關卡",fdGo:"打開首發現榜",fdHunters:"首發現獵手榜",fdRecent:"最近首發現",
+  hintBlocked:"同題競速禁用提示，靠自己合出來才算數",invalidScore:"成績未通過校驗（步數低於 par），未提交",
+  newBest:"今日新最佳！",bestKept:"未超過今日最佳，榜上保留最佳成績",raceStart:"🏁 今日同題：合出「{name}」· par {par} 步",
+  shareRace:"🏁 同題競速 {date} · {name} · {steps} 步 · {time}",shareRank:" · #{rank}"},
+en:{title:"Daily Same-Target Race",menuDesc:"One target for everyone — fewest steps, fastest time",board:"Leaderboards",boardDesc:"Race · Puzzle stars · First-hunters",
+  tabRace:"🏁 Today's Race",tabPuzzle:"🧩 Puzzle Stars",tabFd:"🏆 Firsts",
+  todayTarget:"Today's target · {date} (UTC)",par:"par {n} steps",myBest:"My best",myRank:"Current rank",noBest:"No run yet today — first place is open",
+  start:"Start race",retry:"Run again (best counts)",again:"Run again",share:"Share result card",refresh:"Refresh",
+  rules:"Isolated inventory: start from the four base elements, failed crafts count as steps. Ranked by steps, then time. Hints are off and the clock never pauses. Retry freely — only your daily best counts.",
+  resultTitle:"Daily race complete",rankLine:"Global rank #{rank} / {total}",rankLocal:"Local rank #{rank}",
+  submitting:"Submitting score…",pending:"{n} score(s) queued — auto-retry when online",localTag:"Local board",
+  localMode:"Race server not ready or offline — saved to the local board, will submit when online.",
+  onlineMode:"Global mode · connected to the leaderboard server",cachedMode:"Offline · showing the last cached global board",
+  emptyRace:"No scores yet today. Finish a run and take first place.",emptyPuzzle:"No puzzle stars on the board yet. Go earn some stars.",
+  emptyFd:"No first-discovery records yet. Craft something new and take the global first.",
+  puzzleMine:"My total stars",puzzleGo:"Open puzzle levels",fdGo:"Open firsts board",fdHunters:"Top first-hunters",fdRecent:"Recent firsts",
+  hintBlocked:"Hints are off in the daily race — craft it yourself",invalidScore:"Score failed validation (steps below par) — not submitted",
+  newBest:"New best today!",bestKept:"Didn't beat today's best — your best stays on the board",raceStart:"🏁 Today's target: craft {name} · par {par} steps",
+  shareRace:"🏁 Daily race {date} · {name} · {steps} steps · {time}",shareRank:" · #{rank}"},
+ja:{title:"デイリー同題レース",menuDesc:"全員同じ目標、手数と時間で勝負",board:"ランキング",boardDesc:"レース · パズル星 · 初発見ハンター",
+  tabRace:"🏁 今日のレース",tabPuzzle:"🧩 パズル星数",tabFd:"🏆 初発見",
+  todayTarget:"今日の目標 · {date}（UTC）",par:"par {n} 手",myBest:"自己ベスト",myRank:"現在の順位",noBest:"今日はまだ未挑戦。1位が空いています",
+  start:"レース開始",retry:"もう一度（ベストのみ記録）",again:"もう一度",share:"結果カードを共有",refresh:"更新",
+  rules:"隔離インベントリ：初期4元素からゼロで合成、失敗も手数に数えます。順位は手数→時間。ヒント無効、時計は止まりません。何度でも挑戦でき、1日のベストのみ記録されます。",
+  resultTitle:"同題レース完了",rankLine:"全体順位 #{rank} / {total}",rankLocal:"ローカル順位 #{rank}",
+  submitting:"スコア送信中…",pending:"同期待ち {n} 件、オンライン時に自動再送",localTag:"ローカル",
+  localMode:"レースサーバー未対応またはオフライン。ローカルに記録し、オンライン時に自動送信します。",
+  onlineMode:"全体モード · ランキングサーバー接続済み",cachedMode:"オフライン · 前回のキャッシュを表示",
+  emptyRace:"今日のスコアはまだありません。完走すれば1位です。",emptyPuzzle:"パズル星数がまだありません。星を取りに行きましょう。",
+  emptyFd:"まだ記録がありません。新しい元素を作って世界一を取ろう。",
+  puzzleMine:"自分の総星数",puzzleGo:"パズルを開く",fdGo:"初発見ランキングを開く",fdHunters:"初発見ハンター",fdRecent:"最近の初発見",
+  hintBlocked:"同題レースではヒント無効です",invalidScore:"スコア検証に失敗（par未満）— 未送信",
+  newBest:"今日の新ベスト！",bestKept:"今日のベストに届かず、ベストが残ります",raceStart:"🏁 今日の目標：「{name}」· par {par} 手",
+  shareRace:"🏁 同題レース {date} · {name} · {steps} 手 · {time}",shareRank:" · #{rank}"},
+ko:{title:"데일리 동제 레이스",menuDesc:"전 서버 같은 목표, 걸음 수와 시간 대결",board:"순위표",boardDesc:"레이스 · 퍼즐 별 · 최초 발견 사냥꾼",
+  tabRace:"🏁 오늘의 레이스",tabPuzzle:"🧩 퍼즐 총 별",tabFd:"🏆 최초 발견",
+  todayTarget:"오늘의 목표 · {date} (UTC)",par:"par {n}걸음",myBest:"내 최고 기록",myRank:"현재 순위",noBest:"오늘 아직 기록이 없습니다. 1위가 비어 있어요",
+  start:"레이스 시작",retry:"다시 도전 (최고 기록만 유지)",again:"다시 도전",share:"결과 카드 공유",refresh:"새로고침",
+  rules:"격리 인벤토리: 초기 원소 4개부터 시작하고 실패도 걸음 수에 셉니다. 순위는 걸음 수→시간 순. 힌트 비활성화, 시계는 멈추지 않습니다. 반복 도전 가능하며 하루 최고 기록만 남습니다.",
+  resultTitle:"동제 레이스 완료",rankLine:"전 서버 순위 #{rank} / {total}",rankLocal:"로컬 순위 #{rank}",
+  submitting:"점수 제출 중…",pending:"동기화 대기 {n}건, 온라인 시 자동 재시도",localTag:"로컬 순위",
+  localMode:"레이스 서버 미준비 또는 오프라인 — 로컬에 기록하고 온라인 시 자동 제출합니다.",
+  onlineMode:"전 서버 모드 · 순위 서버 연결됨",cachedMode:"오프라인 · 마지막 캐시 순위 표시",
+  emptyRace:"오늘 기록이 아직 없습니다. 완주하면 1등입니다.",emptyPuzzle:"퍼즐 별 기록이 아직 없습니다. 별을 따러 가세요.",
+  emptyFd:"아직 기록이 없습니다. 새 원소를 만들어 전 서버 1등을 차지하세요.",
+  puzzleMine:"내 총 별",puzzleGo:"퍼즐 레벨 열기",fdGo:"최초 발견 순위 열기",fdHunters:"최초 발견 사냥꾼",fdRecent:"최근 최초 발견",
+  hintBlocked:"동제 레이스에서는 힌트를 쓸 수 없습니다",invalidScore:"점수 검증 실패(par 미만) — 제출 안 됨",
+  newBest:"오늘의 신기록!",bestKept:"오늘 최고 기록을 넘지 못해 최고 기록이 유지됩니다",raceStart:"🏁 오늘의 목표: 「{name}」· par {par}걸음",
+  shareRace:"🏁 동제 레이스 {date} · {name} · {steps}걸음 · {time}",shareRank:" · #{rank}"},
+es:{title:"Carrera diaria al mismo objetivo",menuDesc:"Un objetivo para todos: menos pasos, menos tiempo",board:"Clasificaciones",boardDesc:"Carrera · Estrellas · Cazadores de primeros",
+  tabRace:"🏁 Carrera de hoy",tabPuzzle:"🧩 Estrellas",tabFd:"🏆 Primeros",
+  todayTarget:"Objetivo de hoy · {date} (UTC)",par:"par {n} pasos",myBest:"Mi mejor marca",myRank:"Puesto actual",noBest:"Aún sin marca hoy: el primer puesto está libre",
+  start:"Empezar carrera",retry:"Reintentar (cuenta la mejor)",again:"Reintentar",share:"Compartir tarjeta",refresh:"Actualizar",
+  rules:"Inventario aislado: desde los cuatro elementos base, los fallos cuentan como pasos. Orden: pasos y luego tiempo. Sin pistas y el reloj no se pausa. Reintenta cuanto quieras: solo cuenta tu mejor marca del día.",
+  resultTitle:"Carrera diaria completada",rankLine:"Puesto global #{rank} / {total}",rankLocal:"Puesto local #{rank}",
+  submitting:"Enviando marca…",pending:"{n} marca(s) en cola: reintento al conectar",localTag:"Tabla local",
+  localMode:"Servidor de carrera no listo o sin conexión: se guarda en local y se enviará al conectar.",
+  onlineMode:"Modo global · conectado al servidor de clasificaciones",cachedMode:"Sin conexión · mostrando la última tabla en caché",
+  emptyRace:"Aún no hay marcas hoy. Termina una carrera y sé el primero.",emptyPuzzle:"Aún no hay estrellas en la tabla. Ve a ganar estrellas.",
+  emptyFd:"Aún no hay registros. Crea algo nuevo y llévate el primer global.",
+  puzzleMine:"Mis estrellas totales",puzzleGo:"Abrir niveles de puzle",fdGo:"Abrir tabla de primeros",fdHunters:"Cazadores de primeros",fdRecent:"Primeros recientes",
+  hintBlocked:"Sin pistas en la carrera diaria: créalo tú mismo",invalidScore:"Marca no válida (pasos bajo par): no enviada",
+  newBest:"¡Nueva mejor marca de hoy!",bestKept:"No superaste tu mejor marca de hoy: se mantiene en la tabla",raceStart:"🏁 Objetivo de hoy: crea {name} · par {par} pasos",
+  shareRace:"🏁 Carrera diaria {date} · {name} · {steps} pasos · {time}",shareRank:" · #{rank}"},
+fr:{title:"Course quotidienne, même cible",menuDesc:"Une cible pour tous : moins de pas, moins de temps",board:"Classements",boardDesc:"Course · Étoiles · Chasseurs de premières",
+  tabRace:"🏁 Course du jour",tabPuzzle:"🧩 Étoiles puzzle",tabFd:"🏆 Premières",
+  todayTarget:"Cible du jour · {date} (UTC)",par:"par {n} pas",myBest:"Mon meilleur score",myRank:"Rang actuel",noBest:"Pas encore de course aujourd'hui : la première place est libre",
+  start:"Lancer la course",retry:"Réessayer (meilleur score gardé)",again:"Réessayer",share:"Partager la carte",refresh:"Actualiser",
+  rules:"Inventaire isolé : départ des quatre éléments de base, les échecs comptent comme pas. Classement par pas puis temps. Indices désactivés, le chrono ne se met jamais en pause. Réessayez librement : seul le meilleur score du jour compte.",
+  resultTitle:"Course quotidienne terminée",rankLine:"Rang mondial #{rank} / {total}",rankLocal:"Rang local #{rank}",
+  submitting:"Envoi du score…",pending:"{n} score(s) en file : renvoi dès la connexion",localTag:"Classement local",
+  localMode:"Serveur de course pas prêt ou hors ligne : enregistré en local, envoi dès la connexion.",
+  onlineMode:"Mode mondial · connecté au serveur de classement",cachedMode:"Hors ligne · dernier classement en cache",
+  emptyRace:"Aucun score aujourd'hui. Terminez une course et prenez la tête.",emptyPuzzle:"Aucune étoile au classement. Allez en gagner.",
+  emptyFd:"Aucun enregistrement pour l'instant. Créez du nouveau et prenez la première mondiale.",
+  puzzleMine:"Mes étoiles totales",puzzleGo:"Ouvrir les niveaux puzzle",fdGo:"Ouvrir le palmarès des premières",fdHunters:"Chasseurs de premières",fdRecent:"Premières récentes",
+  hintBlocked:"Indices désactivés en course quotidienne",invalidScore:"Score invalide (pas sous le par) : non envoyé",
+  newBest:"Nouveau meilleur score du jour !",bestKept:"Meilleur score du jour non battu : il reste au classement",raceStart:"🏁 Cible du jour : créez {name} · par {par} pas",
+  shareRace:"🏁 Course quotidienne {date} · {name} · {steps} pas · {time}",shareRank:" · #{rank}"},
+de:{title:"Tägliches Rennen, gleiches Ziel",menuDesc:"Ein Ziel für alle: wenigste Schritte, schnellste Zeit",board:"Bestenlisten",boardDesc:"Rennen · Puzzle-Sterne · Erstentdecker",
+  tabRace:"🏁 Rennen heute",tabPuzzle:"🧩 Puzzle-Sterne",tabFd:"🏆 Erstentdeckungen",
+  todayTarget:"Ziel heute · {date} (UTC)",par:"Par {n} Schritte",myBest:"Meine Bestleistung",myRank:"Aktueller Rang",noBest:"Heute noch kein Lauf — Platz 1 ist frei",
+  start:"Rennen starten",retry:"Nochmal (Bestleistung zählt)",again:"Nochmal",share:"Ergebniskarte teilen",refresh:"Aktualisieren",
+  rules:"Isoliertes Inventar: Start mit den vier Grundelementen, Fehlversuche zählen als Schritte. Rangfolge: Schritte, dann Zeit. Hinweise aus, die Uhr pausiert nie. Beliebig oft wiederholen — nur die Tagesbestleistung zählt.",
+  resultTitle:"Tagesrennen abgeschlossen",rankLine:"Globaler Rang #{rank} / {total}",rankLocal:"Lokaler Rang #{rank}",
+  submitting:"Ergebnis wird übermittelt…",pending:"{n} Ergebnis(se) in Warteschlange — automatischer Neuversuch online",localTag:"Lokale Liste",
+  localMode:"Renn-Server nicht bereit oder offline — lokal gespeichert, Übermittlung sobald online.",
+  onlineMode:"Globaler Modus · mit dem Bestenlisten-Server verbunden",cachedMode:"Offline · letzte zwischengespeicherte Liste",
+  emptyRace:"Heute noch keine Ergebnisse. Beende einen Lauf und führe die Liste an.",emptyPuzzle:"Noch keine Puzzle-Sterne in der Liste. Hol dir Sterne.",
+  emptyFd:"Noch keine Einträge. Erschaffe etwas Neues und hole die weltweite Erstentdeckung.",
+  puzzleMine:"Meine Sterne gesamt",puzzleGo:"Puzzle-Level öffnen",fdGo:"Erstentdeckungen öffnen",fdHunters:"Top-Entdecker",fdRecent:"Letzte Erstentdeckungen",
+  hintBlocked:"Hinweise sind im Tagesrennen deaktiviert",invalidScore:"Ergebnis ungültig (Schritte unter Par) — nicht übermittelt",
+  newBest:"Neue Tagesbestleistung!",bestKept:"Tagesbestleistung nicht geschlagen — sie bleibt in der Liste",raceStart:"🏁 Ziel heute: Erstelle {name} · Par {par} Schritte",
+  shareRace:"🏁 Tagesrennen {date} · {name} · {steps} Schritte · {time}",shareRank:" · #{rank}"}
+};
+function lbT(key, vars){
+  let str = (LB_UI[settings.lang] && LB_UI[settings.lang][key]) || LB_UI.zh[key] || key;
+  if (vars) for (const k in vars) str = str.split("{"+k+"}").join(vars[k]);
+  return str;
+}
+let lbState = { raceBest:{}, raceLocal:{}, puzzleLocal:{}, raceQueue:[], puzzleQueue:[],
+                raceCache:null, puzzleCache:null, puzzleSubmitted:0 };
+let lbTab = "race", lbFlushing = false, lbLastResult = null;
+const lbServer = { race:null, puzzle:null };
+const lbLastFetch = { race:0, puzzle:0 };
+let lbPoolCache = null;
+
+/* ---------- 日期种子出题：UTC 日期保证同一时刻全服同一题 ---------- */
+function lbDateStr(offsetDays, base){
+  const d = base ? new Date(base.getTime()) : new Date();
+  d.setUTCDate(d.getUTCDate() + (offsetDays || 0));
+  const p = n => String(n).padStart(2, "0");
+  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+}
+function lbPrevDateStr(dateStr){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
+  if (!m) return lbDateStr(-1);
+  return lbDateStr(-1, new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+}
+function lbBaseRecipes(){
+  const base = (typeof DLC_BASE !== "undefined" && DLC_BASE.itemIds) ? DLC_BASE.itemIds : null;
+  return RECIPES.filter(r => !base || (base.has(r[0]) && base.has(r[1]) && base.has(r[2])));
+}
+/* par：BFS 求最少成功步数（中间产物可复用，只数不同解锁） */
+function lbPar(target, recs){
+  const byRes = {};
+  for (const r of recs) (byRes[r[2]] = byRes[r[2]] || []).push(r);
+  const anc = new Set(), stack = [target];
+  while (stack.length){
+    const x = stack.pop();
+    if (anc.has(x) || INITIAL.includes(x)) continue;
+    anc.add(x);
+    for (const r of (byRes[x] || [])) stack.push(r[0], r[1]);
+  }
+  const rules = recs.filter(r => anc.has(r[2]));
+  const start = new Set(INITIAL);
+  const seen = new Set([[...start].sort().join(",")]);
+  let frontier = [start], steps = 0;
+  while (frontier.length){
+    steps++;
+    const next = [];
+    for (const s of frontier){
+      for (const [a,b,r] of rules){
+        if (s.has(r) || !s.has(a) || !s.has(b)) continue;
+        if (r === target) return steps;
+        const ns = new Set(s); ns.add(r);
+        const key = [...ns].sort().join(",");
+        if (!seen.has(key)){ seen.add(key); next.push(ns); }
+      }
+    }
+    frontier = next;
+    if (steps > 30) break;
+  }
+  return null;
+}
+function lbPool(){
+  if (lbPoolCache) return lbPoolCache;
+  const recs = lbBaseRecipes();
+  const depth = {};
+  INITIAL.forEach(id => depth[id] = 0);
+  let changed = true;
+  while (changed){
+    changed = false;
+    for (const [a,b,r] of recs){
+      if (depth[a] === undefined || depth[b] === undefined) continue;
+      const d = 1 + Math.max(depth[a], depth[b]);
+      if (depth[r] === undefined || d < depth[r]){ depth[r] = d; changed = true; }
+    }
+  }
+  const pool = Object.keys(depth)
+    .filter(id => ITEMS[id] && !INITIAL.includes(id) && depth[id] >= 5 && depth[id] <= 7)
+    .sort()
+    .map(id => ({ id, depth:depth[id], par:lbPar(id, recs) }))
+    .filter(x => x.par !== null && x.par >= 6 && x.par <= 10);
+  lbPoolCache = pool.length ? pool : [{ id:"cat", depth:5, par:5 }];
+  return lbPoolCache;
+}
+function dailyRaceInfo(dateStr){
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(dateStr || "") ? dateStr : lbDateStr(0);
+  const pool = lbPool();
+  let idx = hashSeed("daily-race-v1:" + date) % pool.length;
+  const prevIdx = hashSeed("daily-race-v1:" + lbPrevDateStr(date)) % pool.length;
+  if (pool.length > 1 && idx === prevIdx) idx = (idx + 1) % pool.length; /* 不与昨日同题 */
+  const pick = pool[idx];
+  return { date, target:pick.id, par:pick.par, depth:pick.depth };
+}
+function lbFmtTime(ms){
+  ms = Math.max(0, Math.round(ms || 0));
+  const s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+  return m + ":" + String(s % 60).padStart(2, "0") + "." + Math.floor((ms % 1000) / 100);
+}
+function lbBetterRace(a, b){ /* a 是否优于 b */
+  if (!b) return true;
+  return a.steps < b.steps || (a.steps === b.steps && a.timeMs < b.timeMs);
+}
+function lbValidRace(e){
+  return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") &&
+    typeof e.nickname === "string" && e.nickname.length >= 1 && e.nickname.length <= 32 &&
+    Number.isInteger(e.steps) && e.steps >= (e.par || 1) && e.steps <= 999 &&
+    typeof e.timeMs === "number" && isFinite(e.timeMs) &&
+    e.timeMs >= Math.max(3000, e.steps * 350) && e.timeMs <= 2 * 3600 * 1000;
+}
+
+/* ---------- 成绩提交：本地最佳 + 离线队列 + 服务器降级 ---------- */
+function lbRecordLocalRace(entry){
+  const day = lbState.raceLocal[entry.date] || (lbState.raceLocal[entry.date] = {});
+  const cur = day[entry.nickname];
+  if (lbBetterRace(entry, cur)) day[entry.nickname] = { steps:entry.steps, timeMs:entry.timeMs };
+  const dates = Object.keys(lbState.raceLocal).sort();
+  while (dates.length > 14) delete lbState.raceLocal[dates.shift()];
+}
+function lbQueueRace(entry){
+  if (!FIRST_DISCOVERY_API) return;
+  const i = lbState.raceQueue.findIndex(q => q.date === entry.date && q.nickname === entry.nickname);
+  if (i >= 0){ if (lbBetterRace(entry, lbState.raceQueue[i])) lbState.raceQueue[i] = entry; }
+  else lbState.raceQueue.push(entry);
+  if (lbState.raceQueue.length > 30) lbState.raceQueue = lbState.raceQueue.slice(-30);
+}
+function lbSubmitRace(entry){
+  if (entry && /^\d{4}-\d{2}-\d{2}$/.test(entry.date || "") && entry.nickname &&
+      Number.isInteger(entry.steps) && entry.steps >= 1 && isFinite(entry.timeMs))
+    lbRecordLocalRace(entry); /* 本地榜始终记录，校验只拦服务器提交 */
+  if (!lbValidRace(entry)) return false;
+  lbQueueRace(entry);
+  save();
+  lbFlushQueue();
+  return true;
+}
+function lbSubmitPuzzle(stars){
+  stars = Math.max(0, Math.min(60, Math.floor(stars) || 0));
+  if (stars <= 0) return false;
+  const nick = fdEnsureNick();
+  lbState.puzzleLocal[nick] = Math.max(lbState.puzzleLocal[nick] || 0, stars);
+  if (FIRST_DISCOVERY_API && stars > lbState.puzzleSubmitted){
+    const i = lbState.puzzleQueue.findIndex(q => q.nickname === nick);
+    if (i >= 0) lbState.puzzleQueue[i].stars = Math.max(lbState.puzzleQueue[i].stars, stars);
+    else lbState.puzzleQueue.push({ nickname:nick, stars });
+  }
+  save();
+  lbFlushQueue();
+  return true;
+}
+function lbRowsFrom(data){
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.board)) return data.board;
+  if (data && Array.isArray(data.rows)) return data.rows;
+  if (data && Array.isArray(data.entries)) return data.entries;
+  return null;
+}
+function lbSanitizeRaceRows(data){
+  const rows = lbRowsFrom(data);
+  if (!rows) return null;
+  return rows.map(r => {
+    if (!r || typeof r !== "object") return null;
+    const nickname = String(r.nickname || r.name || r.holder || "").slice(0, 32);
+    const steps = Math.floor(r.steps);
+    let timeMs = (typeof r.timeMs === "number" && isFinite(r.timeMs)) ? r.timeMs
+      : (typeof r.time === "number" && isFinite(r.time)) ? r.time : NaN;
+    if (!nickname || !(steps >= 1 && steps <= 999) || !(timeMs >= 0 && timeMs <= 2 * 3600 * 1000)) return null;
+    return { nickname, steps, timeMs:Math.round(timeMs) };
+  }).filter(Boolean).sort((a,b) => a.steps - b.steps || a.timeMs - b.timeMs).slice(0, 100);
+}
+function lbSanitizePuzzleRows(data){
+  const rows = lbRowsFrom(data);
+  if (!rows) return null;
+  return rows.map(r => {
+    if (!r || typeof r !== "object") return null;
+    const nickname = String(r.nickname || r.name || r.holder || "").slice(0, 32);
+    const stars = Math.floor(r.stars);
+    if (!nickname || !(stars >= 0 && stars <= 60)) return null;
+    return { nickname, stars };
+  }).filter(Boolean).sort((a,b) => b.stars - a.stars).slice(0, 100);
+}
+function lbRankFrom(data){
+  if (!data || typeof data !== "object") return null;
+  const rank = Math.floor(data.rank || data.position || data.place || 0);
+  const total = Math.floor(data.total || data.count || 0);
+  return rank >= 1 ? { rank, total: total >= rank ? total : rank } : null;
+}
+async function lbFlushQueue(){
+  if (lbFlushing || !FIRST_DISCOVERY_API) return;
+  if (!lbState.raceQueue.length && !lbState.puzzleQueue.length) return;
+  lbFlushing = true;
+  try{
+    while (lbState.raceQueue.length){
+      const q = lbState.raceQueue[0];
+      try{
+        const res = await fdFetch(fdApiBase() + "/race/submit", {
+          method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ date:q.date, nickname:q.nickname, steps:q.steps,
+                                 timeMs:q.timeMs, target:q.target, par:q.par })
+        });
+        if (!res.ok) throw new Error("http " + res.status);
+        const data = await res.json().catch(() => ({}));
+        lbState.raceQueue.shift();
+        lbServer.race = true;
+        const rows = lbSanitizeRaceRows(data);
+        if (rows) lbState.raceCache = { date:q.date, rows, at:Date.now() };
+        const rk = lbRankFrom(data);
+        const best = lbState.raceBest[q.date];
+        if (best && q.nickname === fdState.nickname && !lbBetterRace(q, best)){
+          best.online = true;
+          if (rk){ best.rank = rk.rank; best.total = rk.total; }
+          if (lbLastResult && lbLastResult.date === q.date){
+            lbLastResult.online = true;
+            if (rk){ lbLastResult.rank = rk.rank; lbLastResult.total = rk.total; }
+          }
+        }
+        save(); lbSyncOpen();
+        if (lbState.raceQueue.length || lbState.puzzleQueue.length) await fdSleep(600);
+      }catch(e){ lbServer.race = false; break; } /* 未更新/离线：留在队列重试 */
+    }
+    while (lbState.puzzleQueue.length){
+      const q = lbState.puzzleQueue[0];
+      try{
+        const res = await fdFetch(fdApiBase() + "/puzzle/submit", {
+          method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ nickname:q.nickname, stars:q.stars })
+        });
+        if (!res.ok) throw new Error("http " + res.status);
+        const data = await res.json().catch(() => ({}));
+        lbState.puzzleQueue.shift();
+        lbServer.puzzle = true;
+        lbState.puzzleSubmitted = Math.max(lbState.puzzleSubmitted, q.stars);
+        const rows = lbSanitizePuzzleRows(data);
+        if (rows) lbState.puzzleCache = { rows, at:Date.now() };
+        save(); lbSyncOpen();
+        if (lbState.puzzleQueue.length) await fdSleep(600);
+      }catch(e){ lbServer.puzzle = false; break; }
+    }
+  }finally{
+    lbFlushing = false;
+    lbSyncOpen();
+  }
+}
+async function lbFetchRaceBoard(force){
+  if (!FIRST_DISCOVERY_API){ lbServer.race = false; return; }
+  if (!force && Date.now() - lbLastFetch.race < 30000) return;
+  lbLastFetch.race = Date.now();
+  const date = lbDateStr(0);
+  try{
+    const res = await fdFetch(fdApiBase() + "/race/board?date=" + encodeURIComponent(date), { method:"GET" });
+    if (!res.ok) throw new Error("http " + res.status);
+    const data = await res.json();
+    const rows = lbSanitizeRaceRows(data);
+    if (!rows) throw new Error("bad board");
+    lbState.raceCache = { date, rows, at:Date.now() };
+    lbServer.race = true;
+    save();
+  }catch(e){ lbServer.race = false; }
+  lbSyncOpen();
+}
+async function lbFetchPuzzleBoard(force){
+  if (!FIRST_DISCOVERY_API){ lbServer.puzzle = false; return; }
+  if (!force && Date.now() - lbLastFetch.puzzle < 30000) return;
+  lbLastFetch.puzzle = Date.now();
+  try{
+    const res = await fdFetch(fdApiBase() + "/puzzle/board", { method:"GET" });
+    if (!res.ok) throw new Error("http " + res.status);
+    const data = await res.json();
+    const rows = lbSanitizePuzzleRows(data);
+    if (!rows) throw new Error("bad board");
+    lbState.puzzleCache = { rows, at:Date.now() };
+    lbServer.puzzle = true;
+    save();
+  }catch(e){ lbServer.puzzle = false; }
+  lbSyncOpen();
+}
+/* 展示行：服务器榜（或缓存）合并本地最佳，待提交的本地成绩也上榜 */
+function lbRaceRows(date){
+  const merged = {};
+  if (lbState.raceCache && lbState.raceCache.date === date)
+    for (const r of lbState.raceCache.rows) merged[r.nickname] = { ...r, online:true };
+  const local = lbState.raceLocal[date] || {};
+  for (const nick of Object.keys(local)){
+    const row = { nickname:nick, steps:local[nick].steps, timeMs:local[nick].timeMs, online:false };
+    if (!merged[nick] || lbBetterRace(row, merged[nick])) merged[nick] = row;
+  }
+  return Object.values(merged).sort((a,b) => a.steps - b.steps || a.timeMs - b.timeMs);
+}
+function lbPuzzleRows(){
+  const merged = {};
+  if (lbState.puzzleCache)
+    for (const r of lbState.puzzleCache.rows) merged[r.nickname] = { ...r, online:true };
+  for (const nick of Object.keys(lbState.puzzleLocal)){
+    const stars = lbState.puzzleLocal[nick];
+    if (!merged[nick] || stars > merged[nick].stars)
+      merged[nick] = { nickname:nick, stars, online:false };
+  }
+  return Object.values(merged).sort((a,b) => b.stars - a.stars);
+}
+function lbMyRaceRank(date){
+  const rows = lbRaceRows(date);
+  const i = rows.findIndex(r => r.nickname === fdState.nickname);
+  return i >= 0 ? { rank:i + 1, total:rows.length, online:!!rows[i].online } : null;
+}
+function lbModeHTML(kind){
+  const pending = kind === "race" ? lbState.raceQueue.length
+    : kind === "puzzle" ? lbState.puzzleQueue.length : 0;
+  const online = lbServer[kind] === true;
+  const hasCache = kind === "race"
+    ? !!(lbState.raceCache && lbState.raceCache.date === lbDateStr(0) && lbState.raceCache.rows.length)
+    : !!(lbState.puzzleCache && lbState.puzzleCache.rows.length);
+  let main;
+  if (online) main = fdEsc(lbT("onlineMode"));
+  else if (hasCache) main = '<span class="lb-local">' + fdEsc(lbT("localTag")) + '</span>' + fdEsc(lbT("cachedMode"));
+  else main = '<span class="lb-local">' + fdEsc(lbT("localTag")) + '</span>' + fdEsc(lbT("localMode"));
+  if (pending) main += "<br>" + fdEsc(lbT("pending", { n:pending }));
+  return '<p class="lb-mode">' + main + '</p>';
+}
+
+/* ---------- 渲染：竞速面板 / 三榜 ---------- */
+function lbNickRowHTML(){
+  return '<div class="fd-nick-row"><label class="fd-nick-label" for="lb-nick-input">' +
+    fdEsc(fdT("nickname")) + '</label>' +
+    '<input id="lb-nick-input" class="fd-nick-input" type="text" maxlength="24" autocomplete="off" ' +
+    'placeholder="' + fdEsc(fdT("nickPh")) + '" value="' + fdEsc(fdState.nickname) + '">' +
+    '<button class="btn primary fd-nick-save" id="lb-nick-save" type="button">' + fdEsc(fdT("save")) + '</button></div>';
+}
+function lbBindNickRow(){
+  const btn = document.getElementById("lb-nick-save");
+  const input = document.getElementById("lb-nick-input");
+  if (!btn || !input) return;
+  const apply = () => {
+    if (!fdSetNickname(input.value)) return;
+    /* 改名后把今日最佳与解谜星数以新昵称重新登记 */
+    const best = lbState.raceBest[lbDateStr(0)];
+    if (best) lbSubmitRace({ date:lbDateStr(0), nickname:fdState.nickname,
+      steps:best.steps, timeMs:best.timeMs, par:best.par, target:best.target });
+    if (puzzleTotalStars() > 0){ lbState.puzzleSubmitted = 0; lbSubmitPuzzle(puzzleTotalStars()); }
+    lbSyncOpen();
+  };
+  btn.addEventListener("click", apply);
+  input.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); apply(); } });
+}
+function lbRaceRowHTML(r, i){
+  const mine = r.nickname === fdState.nickname;
+  return '<div class="lb-row' + (mine ? " mine" : "") + (i < 3 ? " top" + (i + 1) : "") + '">' +
+    '<span class="lb-rank">' + (i + 1) + '</span>' +
+    '<span class="lb-main"><b>' + fdEsc(r.nickname) + '</b>' +
+    '<span class="lb-sub">' + fdEsc(t("stepsLabel", { n:r.steps })) + " · " + lbFmtTime(r.timeMs) + '</span></span>' +
+    '<span class="lb-score">' + r.steps + " / " + lbFmtTime(r.timeMs) + '</span></div>';
+}
+function lbTargetHTML(info){
+  return '<div class="lb-target" data-cat="' + ITEMS[info.target].c + '">' +
+    '<span class="emo">' + ITEMS[info.target].e + '</span><div>' +
+    '<div class="dt-main">' + fdEsc(itemName(info.target)) + '</div>' +
+    '<div class="dt-sub">' + fdEsc(lbT("todayTarget", { date:info.date })) + " · " +
+    fdEsc(lbT("par", { n:info.par })) + '</div></div></div>';
+}
+function lbMyBestHTML(info){
+  const best = lbState.raceBest[info.date];
+  if (!best) return '<p class="lb-mybest">' + fdEsc(lbT("noBest")) + '</p>';
+  const rk = lbMyRaceRank(info.date);
+  return '<p class="lb-mybest">' + fdEsc(lbT("myBest")) + ' <b>' + best.steps + " / " + lbFmtTime(best.timeMs) + '</b>' +
+    (rk ? " · " + fdEsc(lbT("myRank")) + ' <b>#' + rk.rank + " / " + rk.total + '</b>' : "") + '</p>';
+}
+function renderRacePanel(){
+  const body = document.getElementById("race-body");
+  if (!body) return;
+  const info = dailyRaceInfo();
+  const rows = lbRaceRows(info.date).slice(0, 5);
+  body.innerHTML = lbTargetHTML(info) + lbMyBestHTML(info) + lbModeHTML("race") +
+    (rows.length
+      ? '<div class="lb-list">' + rows.map(lbRaceRowHTML).join("") + '</div>'
+      : '<p class="lb-empty">' + fdEsc(lbT("emptyRace")) + '</p>') +
+    '<p class="lb-rules">' + fdEsc(lbT("rules")) + '</p>';
+  const startBtn = document.getElementById("race-start-label");
+  if (startBtn) startBtn.textContent = lbState.raceBest[info.date] ? lbT("retry") : lbT("start");
+}
+function renderBoard(){
+  const body = document.getElementById("board-body");
+  if (!body) return;
+  const nickInput = document.getElementById("lb-nick-input");
+  const nickDraft = (nickInput && document.activeElement === nickInput) ? nickInput.value : null;
+  for (const k of ["race","puzzle","fd"]){
+    const tab = document.getElementById("lb-tab-" + k);
+    if (tab){ tab.classList.toggle("on", lbTab === k); tab.setAttribute("aria-selected", lbTab === k ? "true" : "false"); }
+  }
+  let html = lbNickRowHTML();
+  if (lbTab === "race"){
+    const info = dailyRaceInfo();
+    const rows = lbRaceRows(info.date);
+    html += lbTargetHTML(info) + lbMyBestHTML(info) + lbModeHTML("race") +
+      (rows.length
+        ? '<div class="lb-list">' + rows.slice(0, 50).map(lbRaceRowHTML).join("") + '</div>'
+        : '<p class="lb-empty">' + fdEsc(lbT("emptyRace")) + '</p>') +
+      '<div class="menu-list" style="margin-top:14px"><button class="menu-btn primary" id="lb-go-race" type="button">' +
+      fdEsc(lbState.raceBest[info.date] ? lbT("retry") : lbT("start")) + '</button></div>';
+  } else if (lbTab === "puzzle"){
+    const rows = lbPuzzleRows();
+    html += '<p class="lb-mybest">' + fdEsc(lbT("puzzleMine")) + ' <b>★ ' + puzzleTotalStars() + " / 60</b></p>" +
+      lbModeHTML("puzzle") +
+      (rows.length
+        ? '<div class="lb-list">' + rows.slice(0, 50).map((r, i) =>
+            '<div class="lb-row' + (r.nickname === fdState.nickname ? " mine" : "") + (i < 3 ? " top" + (i + 1) : "") + '">' +
+            '<span class="lb-rank">' + (i + 1) + '</span><span class="lb-main"><b>' + fdEsc(r.nickname) + '</b></span>' +
+            '<span class="lb-score">★ ' + r.stars + " / 60</span></div>").join("") + '</div>'
+        : '<p class="lb-empty">' + fdEsc(lbT("emptyPuzzle")) + '</p>') +
+      '<div class="menu-list" style="margin-top:14px"><button class="menu-btn primary" id="lb-go-puzzle" type="button">' +
+      fdEsc(lbT("puzzleGo")) + '</button></div>';
+  } else {
+    const entries = Object.keys(fdState.board)
+      .map(id => ({ id, holder:fdState.board[id].holder, time:fdState.board[id].time }))
+      .filter(e => e.holder && e.time).sort((a,b) => b.time - a.time);
+    const byHolder = {};
+    for (const e of entries) byHolder[e.holder] = (byHolder[e.holder] || 0) + 1;
+    const hunters = Object.keys(byHolder).map(name => ({ name, n:byHolder[name] }))
+      .sort((a,b) => b.n - a.n).slice(0, 20);
+    html += '<p class="lb-mybest">' + fdEsc(fdT("myFirsts")) + ' <b>' + fdMyFirstCount() + '</b></p>' +
+      (hunters.length
+        ? '<h4 class="fd-sec">' + fdEsc(lbT("fdHunters")) + '</h4><div class="lb-list">' +
+          hunters.map((h, i) =>
+            '<div class="lb-row' + (h.name === fdState.nickname ? " mine" : "") + (i < 3 ? " top" + (i + 1) : "") + '">' +
+            '<span class="lb-rank">' + (i + 1) + '</span><span class="lb-main"><b>' + fdEsc(h.name) + '</b></span>' +
+            '<span class="lb-score">×' + h.n + '</span></div>').join("") + '</div>'
+        : '<p class="lb-empty">' + fdEsc(lbT("emptyFd")) + '</p>') +
+      (entries.length
+        ? '<h4 class="fd-sec">' + fdEsc(lbT("fdRecent")) + '</h4><div class="fd-list">' +
+          entries.slice(0, 20).map(e => {
+            const known = !!ITEMS[e.id];
+            return '<div class="fd-row"><span class="emo">' + (known ? ITEMS[e.id].e : "🏆") + '</span>' +
+              '<span class="fd-row-main"><b>' + fdEsc(known ? itemName(e.id) : e.id) + '</b>' +
+              '<span class="fd-row-sub">' + fdEsc(e.holder) + " · " + fdEsc(fdDate(e.time)) + '</span></span></div>';
+          }).join("") + '</div>'
+        : "") +
+      '<div class="menu-list" style="margin-top:14px"><button class="menu-btn" id="lb-go-fd" type="button">' +
+      fdEsc(lbT("fdGo")) + '</button></div>';
+  }
+  body.innerHTML = html;
+  lbBindNickRow();
+  if (nickDraft !== null){
+    const ni = document.getElementById("lb-nick-input");
+    if (ni){ ni.value = nickDraft; ni.focus({ preventScroll:true }); }
+  }
+  const goRace = document.getElementById("lb-go-race");
+  if (goRace) goRace.addEventListener("click", startDailyRace);
+  const goPuzzle = document.getElementById("lb-go-puzzle");
+  if (goPuzzle) goPuzzle.addEventListener("click", () => { closeOverlay("board-overlay"); openPuzzleList(); });
+  const goFd = document.getElementById("lb-go-fd");
+  if (goFd) goFd.addEventListener("click", () => { closeOverlay("board-overlay"); fdOpenBoard(); });
+}
+function lbSyncOpen(){
+  if (isOpen("race-overlay")) renderRacePanel();
+  if (isOpen("board-overlay")) renderBoard();
+  if (isOpen("race-result-overlay")) renderRaceResult();
+}
+function openRacePanel(){
+  fdEnsureNick();
+  renderRacePanel();
+  openOverlay("race-overlay");
+  lbFlushQueue();
+  lbFetchRaceBoard(false);
+}
+function openBoard(tab){
+  fdEnsureNick();
+  if (tab) lbTab = tab;
+  if (puzzleTotalStars() > 0) lbSubmitPuzzle(puzzleTotalStars());
+  renderBoard();
+  openOverlay("board-overlay");
+  lbFlushQueue();
+  lbFetchRaceBoard(false);
+  lbFetchPuzzleBoard(false);
+  fdFetchBoard(false);
+}
+
+/* ---------- 竞速局：复用隔离库存，type=race + daily 标记 ---------- */
+function startDailyRace(){
+  const info = dailyRaceInfo();
+  fdEnsureNick();
+  if (challenge) quitChallenge(true);
+  closeOverlay("race-overlay"); closeOverlay("board-overlay");
+  closeOverlay("race-result-overlay"); closeOverlay("daily-overlay");
+  if (isOpen("pause-overlay")) closePause();
+  enterChallenge();
+  challenge = { type:"race", daily:true, date:info.date, target:info.target, par:info.par,
+                startAt:Date.now(), steps:0, timer:null, done:false };
+  challenge.timer = setInterval(updateChallengeBar, 250);
+  updateChallengeBar(); renderQuest(); updateRP();
+  toast(lbT("raceStart", { name:itemName(info.target), par:info.par }) + " " + t("modeIsolated"), 5200);
+  if (soundOn) sfx.ok();
+}
+function renderRaceResult(){
+  const r = lbLastResult;
+  if (!r) return;
+  document.getElementById("rr-emo").textContent = ITEMS[r.target] ? ITEMS[r.target].e : "🏁";
+  document.getElementById("rr-title").textContent = lbT("resultTitle");
+  document.getElementById("rr-main").textContent =
+    itemName(r.target) + " · " + t("stepsLabel", { n:r.steps }) + " · " + lbFmtTime(r.timeMs) +
+    " · " + lbT("par", { n:r.par });
+  const rk = (r.rank && r.online) ? { rank:r.rank, total:r.total, online:true } : lbMyRaceRank(r.date);
+  let sub = r.isBest ? lbT("newBest") : lbT("bestKept");
+  if (rk) sub += "<br>" + fdEsc(rk.online
+    ? lbT("rankLine", { rank:rk.rank, total:rk.total })
+    : lbT("rankLocal", { rank:rk.rank }));
+  if (lbState.raceQueue.length) sub += "<br>" + fdEsc(lbT("pending", { n:lbState.raceQueue.length }));
+  else if (!r.online) sub += "<br>" + fdEsc(lbT("localMode"));
+  sub += "<br>" + fdEsc(t("rewardLine", { n:r.reward }));
+  document.getElementById("rr-sub").innerHTML = sub;
+}
+function finishDailyRace(){
+  if (!challenge || challenge.type !== "race" || !challenge.daily || challenge.done) return;
+  const ch = challenge;
+  const steps = ch.steps, par = ch.par;
+  const timeMs = Math.max(1, Date.now() - ch.startAt);
+  ch.done = true;
+  stopChallengeTimer();
+  challenge = null;
+  exitChallengeRestore();
+  updateChallengeBar();
+  const nick = fdEnsureNick();
+  const entry = { date:ch.date, nickname:nick, steps, timeMs, par, target:ch.target };
+  const prevBest = lbState.raceBest[ch.date];
+  const isBest = lbBetterRace(entry, prevBest);
+  if (isBest) lbState.raceBest[ch.date] = { target:ch.target, par, steps, timeMs,
+                                            rank:null, total:null, online:false };
+  const reward = Math.max(5, Math.min(25,
+    12 + Math.max(0, par - steps) * 2 + Math.max(0, 10 - Math.floor(timeMs / 30000))));
+  earnRP(reward);
+  unlockAch("race");
+  lastChallengeType = "race";
+  if (!records.raceBestTime || timeMs / 1000 < records.raceBestTime){
+    records.raceBestTime = Math.round(timeMs / 1000); records.raceBestSteps = steps;
+  }
+  lbLastResult = { date:ch.date, target:ch.target, par, steps, timeMs, reward, isBest,
+                   rank:null, total:null, online:false };
+  const best = lbState.raceBest[ch.date];
+  const submitted = lbSubmitRace({ date:ch.date, nickname:nick, steps:best.steps,
+                                   timeMs:best.timeMs, par, target:ch.target });
+  if (!submitted) toast(lbT("invalidScore"), 4200);
+  save(); renderProgress();
+  if (soundOn) sfx.discover();
+  setTimeout(() => {
+    if (challenge) return;
+    renderRaceResult();
+    openOverlay("race-result-overlay");
+    lbFetchRaceBoard(true);
+  }, 900);
+}
+
+/* ---------- 接入合成结算 / 挑战条 / 目标行 / 暂停 / 提示 ---------- */
+const _finishRaceLb = finishRace;
+finishRace = function(){
+  if (challenge && challenge.type === "race" && challenge.daily){ finishDailyRace(); return; }
+  _finishRaceLb();
+};
+const _finishPuzzleLb = finishPuzzle;
+finishPuzzle = function(won){
+  _finishPuzzleLb(won);
+  if (won) lbSubmitPuzzle(puzzleTotalStars());
+};
+const _updateChallengeBarLb = updateChallengeBar;
+updateChallengeBar = function(){
+  if (challenge && challenge.type === "race" && challenge.daily){
+    const bar = document.getElementById("challenge-bar");
+    bar.hidden = false;
+    const elapsed = Math.floor((Date.now() - challenge.startAt) / 1000);
+    document.getElementById("challenge-text").innerHTML =
+      "🏁 " + fdEsc(itemName(challenge.target)) + ' · <span class="ch-time">' + fmtDuration(elapsed) +
+      "</span> · " + challenge.steps + " / par " + challenge.par;
+    return;
+  }
+  _updateChallengeBarLb();
+};
+const _renderQuestLb = renderQuest;
+renderQuest = function(){
+  if (challenge && challenge.type === "race" && challenge.daily){
+    document.getElementById("quest-step").textContent = challenge.date;
+    document.getElementById("quest-emo").textContent = ITEMS[challenge.target].e;
+    document.getElementById("quest-main").textContent =
+      lbT("title") + " · " + t("raceTarget", { name:itemName(challenge.target) }) +
+      " · " + lbT("par", { n:challenge.par });
+    document.getElementById("quest-sub").textContent = t("modeIsolated");
+    return;
+  }
+  _renderQuestLb();
+};
+const _pauseChallengeLb = pauseChallenge;
+pauseChallenge = function(){
+  if (challenge && challenge.type === "race" && challenge.daily) return; /* 计时不暂停 */
+  _pauseChallengeLb();
+};
+document.addEventListener("click", e => {
+  if (challenge && challenge.type === "race" && challenge.daily &&
+      e.target.closest && e.target.closest("#btn-hint")){
+    e.preventDefault(); e.stopPropagation();
+    toast(lbT("hintBlocked"), 3200);
+  }
+}, true);
+document.addEventListener("keydown", e => {
+  if (challenge && challenge.type === "race" && challenge.daily &&
+      (e.key === "h" || e.key === "H")){
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT"){
+      e.preventDefault(); e.stopPropagation();
+      toast(lbT("hintBlocked"), 3200);
+    }
+  }
+}, true);
+
+/* ---------- 分享卡：当日竞速成绩与排名 ---------- */
+const _drawShareCardLb = drawShareCard;
+drawShareCard = function(itemId){
+  const cv = _drawShareCardLb(itemId);
+  try{
+    const date = lbDateStr(0);
+    const best = lbState.raceBest[date];
+    if (!best || !ITEMS[best.target]) return cv;
+    const rk = (best.rank && best.online) ? { rank:best.rank } : lbMyRaceRank(date);
+    let text = lbT("shareRace", { date, name:itemName(best.target),
+                                  steps:best.steps, time:lbFmtTime(best.timeMs) });
+    if (rk) text += lbT("shareRank", { rank:rk.rank });
+    const ctx = cv.getContext("2d");
+    ctx.save();
+    ctx.font = "700 34px 'Noto Sans SC','Noto Sans TC','Noto Sans JP','Noto Sans KR',sans-serif";
+    let label = text;
+    while (ctx.measureText(label).width > cv.width - 180 && label.length > 8) label = label.slice(0, -2);
+    if (label !== text) label += "…";
+    const w = ctx.measureText(label).width + 52;
+    const bx = (cv.width - w) / 2, by = 1286;
+    ctx.beginPath(); ctx.roundRect(bx, by, w, 52, 26);
+    ctx.fillStyle = "rgba(233,188,95,.92)"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,240,200,.85)"; ctx.stroke();
+    ctx.fillStyle = "#2a1f08"; ctx.textAlign = "center";
+    ctx.fillText(label, bx + w / 2, by + 37);
+    ctx.restore();
+  }catch(e){}
+  return cv;
+};
+
+/* ---------- 存档 / 语言 / 重置 ---------- */
+function lbSanitizeState(d){
+  const out = { raceBest:{}, raceLocal:{}, puzzleLocal:{}, raceQueue:[], puzzleQueue:[],
+                raceCache:null, puzzleCache:null, puzzleSubmitted:0 };
+  if (!d || typeof d !== "object" || Array.isArray(d)) return out;
+  const dateOk = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
+  if (d.raceBest && typeof d.raceBest === "object")
+    for (const date of Object.keys(d.raceBest).slice(-60)){
+      const b = d.raceBest[date];
+      if (!dateOk(date) || !b || !ITEMS[b.target]) continue;
+      const steps = Math.floor(b.steps), timeMs = Math.round(b.timeMs);
+      if (!(steps >= 1 && steps <= 999) || !(timeMs >= 0 && timeMs <= 2 * 3600 * 1000)) continue;
+      out.raceBest[date] = { target:b.target, par:Math.max(1, Math.floor(b.par) || 1),
+        steps, timeMs, rank:Math.floor(b.rank) || null, total:Math.floor(b.total) || null,
+        online:!!b.online };
+    }
+  if (d.raceLocal && typeof d.raceLocal === "object")
+    for (const date of Object.keys(d.raceLocal).sort().slice(-14)){
+      if (!dateOk(date) || !d.raceLocal[date] || typeof d.raceLocal[date] !== "object") continue;
+      const day = {};
+      for (const nick of Object.keys(d.raceLocal[date]).slice(0, 50)){
+        const r = d.raceLocal[date][nick];
+        if (!r) continue;
+        const steps = Math.floor(r.steps), timeMs = Math.round(r.timeMs);
+        if (nick && steps >= 1 && steps <= 999 && timeMs >= 0 && timeMs <= 2 * 3600 * 1000)
+          day[nick.slice(0, 32)] = { steps, timeMs };
+      }
+      if (Object.keys(day).length) out.raceLocal[date] = day;
+    }
+  if (d.puzzleLocal && typeof d.puzzleLocal === "object")
+    for (const nick of Object.keys(d.puzzleLocal).slice(0, 50)){
+      const stars = Math.floor(d.puzzleLocal[nick]);
+      if (nick && stars >= 0 && stars <= 60) out.puzzleLocal[nick.slice(0, 32)] = stars;
+    }
+  if (Array.isArray(d.raceQueue))
+    out.raceQueue = d.raceQueue.filter(q => q && lbValidRace(q)).slice(-30)
+      .map(q => ({ date:q.date, nickname:String(q.nickname).slice(0, 32), steps:q.steps,
+                   timeMs:Math.round(q.timeMs), par:Math.max(1, Math.floor(q.par) || 1),
+                   target:ITEMS[q.target] ? q.target : "" }));
+  if (Array.isArray(d.puzzleQueue))
+    out.puzzleQueue = d.puzzleQueue
+      .filter(q => q && typeof q.nickname === "string" && q.nickname && Math.floor(q.stars) >= 1)
+      .slice(-10)
+      .map(q => ({ nickname:q.nickname.slice(0, 32), stars:Math.min(60, Math.floor(q.stars)) }));
+  if (d.raceCache && dateOk(d.raceCache.date)){
+    const rows = lbSanitizeRaceRows(d.raceCache.rows);
+    if (rows) out.raceCache = { date:d.raceCache.date, rows,
+      at:(typeof d.raceCache.at === "number" && isFinite(d.raceCache.at)) ? d.raceCache.at : 0 };
+  }
+  if (d.puzzleCache){
+    const rows = lbSanitizePuzzleRows(d.puzzleCache.rows);
+    if (rows) out.puzzleCache = { rows,
+      at:(typeof d.puzzleCache.at === "number" && isFinite(d.puzzleCache.at)) ? d.puzzleCache.at : 0 };
+  }
+  out.puzzleSubmitted = Math.max(0, Math.min(60, Math.floor(d.puzzleSubmitted) || 0));
+  return out;
+}
+const _buildSaveDataLb = buildSaveData;
+buildSaveData = function(){
+  const d = _buildSaveDataLb();
+  d.lb = lbState;
+  return d;
+};
+const _applySaveDataLb = applySaveData;
+applySaveData = function(d){
+  _applySaveDataLb(d);
+  lbState = lbSanitizeState(d && d.lb);
+  lbSyncUI();
+  if (FIRST_DISCOVERY_API && (lbState.raceQueue.length || lbState.puzzleQueue.length))
+    setTimeout(() => lbFlushQueue(), 1800);
+};
+const _doResetLb = doReset;
+doReset = function(){
+  _doResetLb();
+  lbState = lbSanitizeState(null);
+  lbLastResult = null;
+  save();
+  lbSyncUI();
+};
+function lbSyncUI(){
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set("pause-daily-race-label", lbT("title"));
+  set("pause-daily-race-desc", lbT("menuDesc"));
+  set("pause-board-label", lbT("board"));
+  set("pause-board-desc", lbT("boardDesc"));
+  set("daily-race-go-label", lbT("title"));
+  set("daily-race-go-desc", lbT("menuDesc"));
+  set("race-title", lbT("title"));
+  set("race-board-label", lbT("board"));
+  set("board-title", lbT("board"));
+  set("board-refresh-label", lbT("refresh"));
+  set("lb-tab-race", lbT("tabRace"));
+  set("lb-tab-puzzle", lbT("tabPuzzle"));
+  set("lb-tab-fd", lbT("tabFd"));
+  set("rr-share-label", lbT("share"));
+  set("rr-board-label", lbT("board"));
+  set("rr-again-label", lbT("again"));
+  lbSyncOpen();
+}
+const _refreshV6I18nLb = refreshV6I18n;
+refreshV6I18n = function(){ _refreshV6I18nLb(); lbSyncUI(); };
+
+/* ---------- 按钮与弹窗绑定 ---------- */
+document.getElementById("pause-daily-race").addEventListener("click", openRacePanel);
+document.getElementById("pause-board").addEventListener("click", () => openBoard("race"));
+document.getElementById("daily-race-go").addEventListener("click", () => {
+  closeOverlay("daily-overlay"); openRacePanel();
+});
+document.getElementById("race-start").addEventListener("click", startDailyRace);
+document.getElementById("race-board-btn").addEventListener("click", () => {
+  closeOverlay("race-overlay"); openBoard("race");
+});
+document.getElementById("race-close").addEventListener("click", () => closeOverlay("race-overlay"));
+document.getElementById("race-overlay").addEventListener("click", e => {
+  if (e.target.id === "race-overlay") closeOverlay("race-overlay");
+});
+for (const k of ["race","puzzle","fd"])
+  document.getElementById("lb-tab-" + k).addEventListener("click", () => {
+    lbTab = k; renderBoard();
+    if (k === "race") lbFetchRaceBoard(false);
+    if (k === "puzzle") lbFetchPuzzleBoard(false);
+    if (k === "fd") fdFetchBoard(false);
+  });
+document.getElementById("board-refresh").addEventListener("click", () => {
+  lbFlushQueue();
+  lbFetchRaceBoard(true); lbFetchPuzzleBoard(true); fdFetchBoard(true);
+});
+document.getElementById("board-close").addEventListener("click", () => closeOverlay("board-overlay"));
+document.getElementById("board-overlay").addEventListener("click", e => {
+  if (e.target.id === "board-overlay") closeOverlay("board-overlay");
+});
+document.getElementById("rr-share").addEventListener("click", () => {
+  if (lbLastResult) openShareCard(lbLastResult.target);
+});
+document.getElementById("rr-board").addEventListener("click", () => {
+  closeOverlay("race-result-overlay"); openBoard("race");
+});
+document.getElementById("rr-again").addEventListener("click", startDailyRace);
+document.getElementById("rr-close").addEventListener("click", () => closeOverlay("race-result-overlay"));
+document.getElementById("race-result-overlay").addEventListener("click", e => {
+  if (e.target.id === "race-result-overlay") closeOverlay("race-result-overlay");
+});
+document.addEventListener("keydown", e => {
+  for (const id of ["race-result-overlay","board-overlay","race-overlay"]){
+    if (!isOpen(id)) continue;
+    if (e.key === "Escape"){
+      e.preventDefault(); e.stopPropagation();
+      closeOverlay(id);
+    } else if (["h","z","c","b"," "].includes(e.key.toLowerCase())){
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") e.stopPropagation();
+    }
+    return;
+  }
+}, true);
+window.addEventListener("online", () => { lbFlushQueue(); });
+setInterval(() => { lbFlushQueue(); }, 60000);
+
+/* 对外接口：调试 / 自动化测试用 */
+window.DailyRace = {
+  date: () => lbDateStr(0),
+  info: dateStr => dailyRaceInfo(dateStr),
+  pool: () => lbPool().map(x => ({ ...x })),
+  start: startDailyRace,
+  openRace: openRacePanel,
+  openBoard,
+  submitRace: lbSubmitRace,
+  submitPuzzle: lbSubmitPuzzle,
+  flush: lbFlushQueue,
+  fetchRaceBoard: lbFetchRaceBoard,
+  fetchPuzzleBoard: lbFetchPuzzleBoard,
+  rows: dateStr => lbRaceRows(dateStr || lbDateStr(0)),
+  puzzleRows: lbPuzzleRows,
+  state: () => JSON.parse(JSON.stringify(lbState)),
+  server: () => ({ ...lbServer })
+};
+lbSyncUI();
 
 
 /* ---------- 开局 ---------- */
