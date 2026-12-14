@@ -1,6 +1,6 @@
 {
   "name": "element-synthesis-desktop",
-  "version": "8.2.2",
+  "version": "8.3.0",
   "private": true,
   "description": "Tauri 2.x desktop packaging for Element Synthesis / 元素合成：从氢到宇宙 (Steam build)",
   "type": "module",
