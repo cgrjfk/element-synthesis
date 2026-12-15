@@ -5,7 +5,8 @@
   "permissions": [
     "core:default",
     "core:window:allow-set-fullscreen",
-    "core:window:allow-is-fullscreen"
+    "core:window:allow-is-fullscreen",
+    "dialog:allow-save"
   ],
   "windows": [
     "main"
