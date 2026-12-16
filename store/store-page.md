@@ -1,6 +1,7 @@
 # Steam 商店页文案 — 《元素合成：从氢到宇宙》
 
 > 用途：直接粘贴到 Steamworks「商店页面」对应语言字段。简短描述均控制在 Steam 上限 300 字符以内（已标注字符数，含标点与空格）。
+> 版本口径：v8.4.2（本体 371 元素 / 490 配方 + 免费 kitty 章 30 元素，默认可发现 401；2026-12-16 对齐）。
 > 注意：成就 / 云存档 / Steam Deck 等徽章只有在真接入后才能在文案中宣称，见 `pricing-tags.md` 的勾选清单；未接入前请删除本文中带 ⚠️ 的句子。
 
 ---
@@ -11,7 +12,7 @@
 元素合成：从氢到宇宙
 
 ### 简短描述（Short Description，300 字符以内）
-> 从一颗氢原子开始，把两种元素拖到一起，合成水、生命、文明乃至整个宇宙。371 种元素、483 条配方、五章目标链，还有一只会偷吃金鱼的猫在等你发现。轻松治愈，越合越上头。（85 字符）
+> 从一颗氢原子开始，靠逻辑和猜想把两种元素拖到一起，合成水、生命、文明乃至整个宇宙。本体 371 种元素、490 条配方，再加免费 kitty 章 30 个元素——还有一只偷吃金鱼的真猫在右下角监工。（99 字符）
 
 ### 详细介绍（About This Game）
 
@@ -21,8 +22,11 @@
 
 这是一款「一拖一合、停不下来」的合成小游戏。没有失败，没有倒计时压力（除非你主动挑战限时模式），只有不断解锁新元素时「原来还能这样！」的惊喜。
 
-**🧪 371 种元素，483 条配方**
-从氢、氧、碳、铁，到 DNA、火箭、黑洞——每一种元素都有自己的图鉴卡片与小知识。配方彼此交织，同一个元素往往有多条合成路径，图鉴完成度是收集党最甜蜜的负担。
+**🧪 本体 371 种元素，490 条配方 + 免费 kitty 章 30 个元素**
+从氢、氧、碳、铁，到 DNA、火箭、黑洞——每一种元素都有自己的图鉴卡片与小知识。配方大部分靠逻辑和猜想就能推出来，少部分神奇但合理；每一次尝试都有即时反馈，猜对拉满，猜错也不亏。配方彼此交织，同一个元素往往有多条合成路径，图鉴完成度是收集党最甜蜜的负担。
+
+**🐾 免费 kitty 章：从后院到躺平王朝**
+灵感来自开发者的真猫 kitty——她盯着泡沫箱里的金鱼看了好几天，最后吃了两条。于是她被塞进游戏打工：30 个专属元素，从后院、泡沫箱、金鱼幸存者、鸡肉肠工厂一路合到躺平王朝；她本人还蹲在右下角 LIVE 监工，合成了鼓掌，合错了翻白眼，闲置太久直接睡着。
 
 **📖 五章目标链**
 元素 → 化学 → 生命 → 文明 → 宇宙。跟着章节目标一步步推进，永远知道下一步该合什么；卡住时可以用研究点数兑换提示，提示会为你规划最短合成路径。
@@ -76,7 +80,7 @@
 Element Synthesis: From Hydrogen to the Universe
 
 ### Short Description (within Steam's 300-character limit)
-> Start with a single hydrogen atom. Drag two elements together to create water, life, civilization — even the whole universe. 371 elements, 483 recipes, five chapters of goals, and one goldfish-stealing cat to discover. (218 characters)
+> Start with a single hydrogen atom. Combine two elements by logic and guesswork to create water, life, civilization — even the whole universe. 371 base elements, 490 recipes, plus a free 30-element kitty chapter, supervised by a real goldfish-stealing cat. (255 characters)
 
 ### About This Game
 
@@ -86,8 +90,11 @@ You start with only the most basic elements. Drag two of them onto the workbench
 
 This is a cozy "drag, drop, discover" crafting game. No fail states, no timers breathing down your neck (unless you choose the timed modes) — just the constant delight of "wait, that makes THAT?"
 
-**🧪 371 elements, 483 recipes**
-From hydrogen, oxygen, carbon and iron to DNA, rockets and black holes. Every element has its own encyclopedia card with a bite-sized fact. Recipes interlock, and many elements can be reached by more than one path — completionists, you have been warned.
+**🧪 371 base elements, 490 recipes + a free 30-element kitty chapter**
+From hydrogen, oxygen, carbon and iron to DNA, rockets and black holes. Every element has its own encyclopedia card with a bite-sized fact. Most recipes follow logic you can actually guess — a few are magical but make sense in hindsight — and every attempt answers instantly, so even a wrong guess feels good. Recipes interlock, and many elements can be reached by more than one path — completionists, you have been warned.
+
+**🐾 Free kitty chapter: from the backyard to the Lying-Flat Dynasty**
+Inspired by the developer's real cat, kitty, who watched the goldfish in a foam box for days — then ate two of them. So she was put to work in the game: 30 exclusive elements, from Backyard and Foam Box to Goldfish Survivor and Chicken Sausage Factory, ending at the Lying-Flat Dynasty. She also supervises from a little LIVE window in the corner: she claps when you discover something, rolls her eyes when a combination fails, and falls asleep if you idle.
 
 **📖 A five-chapter goal chain**
 Elements → Chemistry → Life → Civilization → Universe. Chapter goals always give you a next target, and if you get stuck, spend Research Points on a hint that plans the shortest crafting path for you.
@@ -139,7 +146,7 @@ None. This game contains no violence, sexual content, strong language, gambling,
 元素合成：水素から宇宙へ
 
 ### 短い説明（Steam 上限 300 文字以内）
-> 水素原子ひとつから始めて、2つの元素を重ねて水、生命、文明、そして宇宙そのものを作り出そう。371種の元素、483のレシピ、5章の目標チェーン、そして金魚を狙う猫が隠れている。（88 文字）
+> 水素原子ひとつから始めて、論理と推理で2つの元素を組み合わせ、水、生命、文明、そして宇宙そのものを作り出そう。本編371種の元素、490のレシピに、無料のkitty章30元素を追加。金魚を狙う実在の猫が右下で監督している。（111 文字）
 
 ### ゲームについて
 
@@ -149,8 +156,11 @@ None. This game contains no violence, sexual content, strong language, gambling,
 
 これは「ドラッグして、重ねて、発見する」ほのぼの合成ゲーム。失敗も、追い立てるタイマーもありません（タイムアタック系モードを選ばない限り）。あるのは「えっ、それでそれができるの！？」という驚きの連続だけです。
 
-**🧪 371種の元素、483のレシピ**
-水素・酸素・炭素・鉄から、DNA、ロケット、ブラックホールまで。各元素には図鑑カードと豆知識付き。レシピ同士が絡み合い、同じ元素に複数の合成ルートがあることも。コンプリート派にはたまらない仕様です。
+**🧪 本編371種の元素、490のレシピ＋無料kitty章30元素**
+水素・酸素・炭素・鉄から、DNA、ロケット、ブラックホールまで。各元素には図鑑カードと豆知識付き。レシピの多くは論理と推理で導け、一部は不思議でも後から納得できるものばかり。試すたびに即座に反応が返るので、外れても楽しい。レシピ同士が絡み合い、同じ元素に複数の合成ルートがあることも。コンプリート派にはたまらない仕様です。
+
+**🐾 無料kitty章：裏庭から「寝そべり王朝」へ**
+開発者の実在の猫kittyがモデル。発泡スチロールの箱の金魚を何日も狙い、ついに2匹食べてしまったため、ゲームの中で働くことになった。裏庭、発泡スチロールの箱、金魚の生存者、チキンソーセージ工場から「寝そべり王朝」まで、専用元素30種。画面右下のLIVE小窓で監督し、発見すれば拍手、失敗すれば白目、放置すれば寝てしまう。
 
 **📖 5章の目標チェーン**
 元素 → 化学 → 生命 → 文明 → 宇宙。章ごとの目標が「次に何を作ればいいか」を示してくれます。詰まったら研究ポイントでヒントを購入でき、最短の合成ルートを教えてくれます。
