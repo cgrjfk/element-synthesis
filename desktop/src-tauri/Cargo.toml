@@ -1,6 +1,6 @@
 [package]
 name = "element-synthesis"
-version = "8.4.2"
+version = "8.4.3"
 description = "Element Synthesis: From Hydrogen to the Universe / 元素合成：从氢到宇宙"
 authors = ["cgrjfk"]
 edition = "2021"
